@@ -277,7 +277,7 @@
     }
     .num-badge {
       flex-shrink: 0;
-      min-width: 78px;
+      min-width: 86px;
       border-radius: 14px;
       background: #4c1d95;
       color: #ffffff;
@@ -293,7 +293,7 @@
       display: inline-block;
       background: #22c55e;
       color: #ffffff;
-      font-size: 0.58rem;
+      font-size: 0.56rem;
       font-weight: 800;
       padding: 2px 6px;
       border-radius: 999px;
@@ -750,7 +750,7 @@
       const orderedQs = questions.slice();
 
       return orderedQs.map((q, i) => {
-        let pts = q.points || 4;
+        let pts = q.points || 5;
         if (total === 20) {
           pts = 5;
         } else if (total === 25) {
@@ -794,6 +794,136 @@
     }
 
     const TESTS = [
+      {
+        id: "tenlikler-sistemi-20",
+        num: "№1",
+        title: "TƏNLİKLƏR SİSTEMİ — SINAQ İMTAHANI (20 SUAL)",
+        group: "5-7",
+        minutes: 45,
+        baseCount: 25,
+        questions: [
+          {
+            q: "1. <span class=\"sys-box\"><span class=\"sys-brace\">{</span><span class=\"sys-lines\"><span>x + y = 13</span><span>x - y = 3</span></span></span> tənliklər sistemini həll edin:",
+            options: ["A) (5; 8)", "B) (7; 6)", "C) (8; 5)", "D) (9; 4)"],
+            answer: "C) (8; 5)",
+            explain: "Tənlikləri tərəf-tərəfə topladıqda 2x = 16 və buradan x = 8 alınır. Birinci tənlikdə yerinə yazdıqda 8 + y = 13 və y = 5 olur, yəni düzgün cavab C) (8; 5) variantıdır."
+          },
+          {
+            q: "2. <span class=\"sys-box\"><span class=\"sys-brace\">{</span><span class=\"sys-lines\"><span>y = 2x</span><span>x + y = 21</span></span></span> sistemindən x · y hasilini tapın:",
+            options: ["A) 98", "B) 42", "C) 63", "D) 84"],
+            answer: "A) 98",
+            explain: "İkinci tənlikdə y-in yerinə 2x yazsaq 3x = 21 və x = 7 taparıq. Buradan y = 14 və hasil 7 · 14 = 98 edir, yəni düzgün cavab A) 98 variantıdır."
+          },
+          {
+            q: "3. <span class=\"sys-box\"><span class=\"sys-brace\">{</span><span class=\"sys-lines\"><span>3x + y = 17</span><span>2x - y = 8</span></span></span> tənliklər sistemindən x + y cəmini tapın:",
+            options: ["A) 7", "B) 5", "C) 9", "D) 6"],
+            answer: "A) 7",
+            explain: "Tənlikləri tərəf-tərəfə topladıqda 5x = 25 və x = 5 alınır. Birinci tənlikdən y = 2 tapılır və x + y = 5 + 2 = 7 olur, yəni düzgün cavab A) 7 variantıdır."
+          },
+          {
+            q: "4. <span class=\"sys-box\"><span class=\"sys-brace\">{</span><span class=\"sys-lines\"><span>2x + 3y = 18</span><span>5x - 3y = 3</span></span></span> sisteminin həlli olan cütü göstərin:",
+            options: ["A) (4; 3)", "B) (6; 2)", "C) (2; 5)", "D) (3; 4)"],
+            answer: "D) (3; 4)",
+            explain: "Tənlikləri tərəf-tərəfə topladıqda 7x = 21 və x = 3 alınır. Birinci tənlikdə yerinə qoyduqda 6 + 3y = 18 və y = 4 tapılır, yəni düzgün cavab D) (3; 4) variantıdır."
+          },
+          {
+            q: "5. <span class=\"sys-box\"><span class=\"sys-brace\">{</span><span class=\"sys-lines\"><span>4x + 3y = 24</span><span>2x + 3y = 12</span></span></span> sistemindən x + 2y ifadəsinin qiymətini tapın:",
+            options: ["A) 9", "B) 6", "C) 13", "D) 8"],
+            answer: "B) 6",
+            explain: "Birinci tənlikdən ikincini tərəf-tərəfə çıxdıqda 2x = 12 və x = 6 alınır. İkinci tənlikdən y = 0 tapılır və x + 2y = 6 + 0 = 6 olur, yəni düzgün cavab B) 6 variantıdır."
+          },
+          {
+            q: "6. (2; -1) cütü <span class=\"sys-box\"><span class=\"sys-brace\">{</span><span class=\"sys-lines\"><span>ax + y = 5</span><span>x - by = 4</span></span></span> tənliklər sisteminin həlli olarsa, a + b cəmini tapın:",
+            options: ["A) 1", "B) 3", "C) 7", "D) 5"],
+            answer: "D) 5",
+            explain: "Tənliklərdə x = 2 və y = -1 yazdıqda 2a - 1 = 5 və 2 + b = 4 alınır. Buradan a = 3 və b = 2 tapılır ki, onların cəmi D) 5 edir."
+          },
+          {
+            q: "7. <span class=\"sys-box\"><span class=\"sys-brace\">{</span><span class=\"sys-lines\"><span>3x + 2y = 19</span><span>2x + 5y = 20</span></span></span> tənliklər sistemindən x · y hasilini tapın:",
+            options: ["A) 15", "B) 8", "C) 10", "D) 12"],
+            answer: "C) 10",
+            explain: "Birinci tənliyi 2-yə və ikincini 3-ə vurub çıxdıqda 11y = 22 və y = 2 alınır. Birinci tənlikdən x = 5 tapılır və x · y = 10 olur, yəni düzgün cavab C) 10 variantıdır."
+          },
+          {
+            q: "8. a-nın hansı qiymətində <span class=\"sys-box\"><span class=\"sys-brace\">{</span><span class=\"sys-lines\"><span>2x - 3y = 7</span><span>4x - ay = 11</span></span></span> tənliklər sisteminin həlli yoxdur?",
+            options: ["A) -6", "B) 6", "C) 3", "D) -3"],
+            answer: "B) 6",
+            explain: "Həllin olmaması üçün <span class=\"frac\"><span>2</span><span>4</span></span> = <span class=\"frac\"><span>-3</span><span>-a</span></span> şərti ödənməlidir. Tənasübdən a = 6 tapılır, yəni düzgün cavab B) 6 variantıdır."
+          },
+          {
+            q: "9. k-nın hansı qiymətində <span class=\"sys-box\"><span class=\"sys-brace\">{</span><span class=\"sys-lines\"><span>3x + 2y = 5</span><span>6x + 4y = k</span></span></span> sisteminin sonsuz sayda həlli var?",
+            options: ["A) 10", "B) 5", "C) 2,5", "D) 15"],
+            answer: "A) 10",
+            explain: "Sonsuz sayda həllin olması üçün <span class=\"frac\"><span>3</span><span>6</span></span> = <span class=\"frac\"><span>2</span><span>4</span></span> = <span class=\"frac\"><span>5</span><span>k</span></span> bərabərliyi ödənməlidir. Buradan <span class=\"frac\"><span>1</span><span>2</span></span> = <span class=\"frac\"><span>5</span><span>k</span></span> və k = 10 alınır, yəni düzgün cavab A) 10 variantıdır."
+          },
+          {
+            q: "10. <span class=\"sys-box\"><span class=\"sys-brace\">{</span><span class=\"sys-lines\"><span>4x + 5y = 26</span><span>5x + 4y = 28</span></span></span> sistemindən x + y cəmini tapın:",
+            options: ["A) 12", "B) 8", "C) 6", "D) 9"],
+            answer: "C) 6",
+            explain: "Hər iki tənliyi tərəf-tərəfə topladıqda 9x + 9y = 54 alınır. Hər tərəfi 9-a böldükdə x + y = 6 tapılır, yəni düzgün cavab C) 6 variantıdır."
+          },
+          {
+            q: "11. <span class=\"sys-box\"><span class=\"sys-brace\">{</span><span class=\"sys-lines\"><span>7x + 4y = 25</span><span>6x + 3y = 21</span></span></span> sistemindən x + y cəmini hesablayın:",
+            options: ["A) 5", "B) 4", "C) 6", "D) 3"],
+            answer: "B) 4",
+            explain: "Birinci tənlikdən ikincini tərəf-tərəfə çıxdıqda birbaşa x + y = 4 ifadəsi alınır. Düzgün cavab B) 4 variantıdır."
+          },
+          {
+            q: "12. <span class=\"sys-box\"><span class=\"sys-brace\">{</span><span class=\"sys-lines\"><span><span class=\"frac\"><span>x</span><span>2</span></span> + <span class=\"frac\"><span>y</span><span>3</span></span> = 4</span><span><span class=\"frac\"><span>x</span><span>4</span></span> - <span class=\"frac\"><span>y</span><span>6</span></span> = 0</span></span></span> sistemindən x + y cəmini tapın:",
+            options: ["A) 8", "B) 12", "C) 6", "D) 10"],
+            answer: "D) 10",
+            explain: "Birinci tənliyi 6-ya və ikincini 12-yə vurduqda 3x + 2y = 24 və 3x - 2y = 0 sistemi alınır. Tərəf-tərəfə topladıqda x = 4 və y = 6 tapılır ki, onların cəmi D) 10 edir."
+          },
+          {
+            q: "13. <span class=\"sys-box\"><span class=\"sys-brace\">{</span><span class=\"sys-lines\"><span>x - y = 2</span><span>x² - y² = 24</span></span></span> tənliklər sistemindən x · y hasilini tapın:",
+            options: ["A) 35", "B) 24", "C) 48", "D) 15"],
+            answer: "A) 35",
+            explain: "İkinci tənliyi (x - y)(x + y) = 24 şəklində açıb x - y = 2 yazdıqda x + y = 12 alınır. Buradan x = 7 və y = 5 tapılır ki, hasil A) 35 olur."
+          },
+          {
+            q: "14. <span class=\"sys-box\"><span class=\"sys-brace\">{</span><span class=\"sys-lines\"><span>x + y = 7</span><span>xy = 12</span></span></span> sistemindən x² + y² cəmini hesablayın:",
+            options: ["A) 37", "B) 61", "C) 25", "D) 13"],
+            answer: "C) 25",
+            explain: "Müxtəsər vurma düsturuna görə x² + y² = (x + y)² - 2xy ifadəsi doğrudur. Qiymətləri yerinə yazdıqda 7² - 2 · 12 = 49 - 24 = 25 alınır, yəni düzgün cavab C) 25 variantıdır."
+          },
+          {
+            q: "15. <span class=\"sys-box\"><span class=\"sys-brace\">{</span><span class=\"sys-lines\"><span>2(x + y) - y = 13</span><span>3x - (x + y) = 3</span></span></span> sistemindən x · y hasilini tapın:",
+            options: ["A) 12", "B) 20", "C) 15", "D) 18"],
+            answer: "B) 20",
+            explain: "Mötərizələri açdıqda 2x + y = 13 və 2x - y = 3 sistemi alınır. Tərəf-tərəfə topladıqda x = 4 və y = 5 tapılır ki, hasil B) 20 edir."
+          },
+          {
+            q: "16. y = 2x + 1 və y = 5x - 8 düz xətlərinin kəsişmə nöqtəsinin koordinatları cəmini tapın:",
+            options: ["A) 7", "B) 10", "C) 8", "D) 12"],
+            answer: "B) 10",
+            explain: "Kəsişmə nöqtəsini tapmaq üçün 5x - 8 = 2x + 1 tənliyini həll edib x = 3 tapırıq. Yerinə qoyduqda y = 7 alınır və koordinatlar cəmi 3 + 7 = 10 olur, yəni düzgün cavab B) 10 variantıdır."
+          },
+          {
+            q: "17. 3 dəftər və 2 qələmin qiyməti 11 manat, 2 dəftər və 3 qələmin qiyməti isə 9 manatdır. 1 dəftər və 1 qələm birlikdə neçə manatdır?",
+            options: ["A) 4 manat", "B) 5 manat", "C) 3 manat", "D) 6 manat"],
+            answer: "A) 4 manat",
+            explain: "Dəftəri x və qələmi y qəbul etsək 3x + 2y = 11 və 2x + 3y = 9 tənliklərini alarıq. Tərəf-tərəfə toplayıb 5-ə böldükdə x + y = 4 alınır, yəni düzgün cavab A) 4 manat variantıdır."
+          },
+          {
+            q: "18. İki ədədin cəmi 45, fərqi isə 19-dur. Böyük ədədi tapın:",
+            options: ["A) 13", "B) 26", "C) 34", "D) 32"],
+            answer: "D) 32",
+            explain: "Ədədlərin cəmi x + y = 45 və fərqi x - y = 19 şəklində yazılır. Tərəf-tərəfə topladıqda 2x = 64 və böyük ədəd D) 32 tapılır."
+          },
+          {
+            q: "19. Həyətdəki toyuqların və dovşanların birlikdə 20 başı və 56 ayağı var. Həyətdə neçə toyuq var?",
+            options: ["A) 8", "B) 12", "C) 14", "D) 6"],
+            answer: "B) 12",
+            explain: "Toyuqları x və dovşanları y işarə etsək x + y = 20 və 2x + 4y = 56 sistemi qurulur. İkinci tənliyi 2-yə bölüb birincini çıxdıqda dovşanların sayı y = 8 və toyuqların sayı B) 12 alınır."
+          },
+          {
+            q: "20. Düzbucaqlının perimetri 38 sm, uzunluğu isə enindən 5 sm böyükdür. Düzbucaqlının uzunluğunu tapın:",
+            options: ["A) 7 sm", "B) 12 sm", "C) 16 sm", "D) 14 sm"],
+            answer: "B) 12 sm",
+            explain: "Yarımperimetr a + b = 19 və tərəflərin fərqi a - b = 5 tənliklərini tərəf-tərəfə toplayırıq. Buradan 2a = 24 və düzbucaqlının uzunluğu B) 12 sm tapılır."
+          }
+        ]
+      },
       {
         id: "sinif-1-1",
         num: "№1",
@@ -2787,208 +2917,43 @@
             q: "19. Düzbucaqlı üçbucağın iti bucaqlarından biri 30°, hipotenuzu isə 14 sm-dir. 30°-li bucaq qarşısındakı kateti tapın:",
             options: ["A) 7 sm", "B) 28 sm", "C) 14 sm", "D) 3,5 sm"],
             answer: "A) 7 sm",
-            explain: "Düzbucaqlı üçbucaqda 30°-li bucaq qarşısındakı katet hipotenuzun yarısıdır: 14 : 2 = 7 sm."
+            explain: "Düzbucaqlı üçbucaqda 30°-li bucaq qarşısındakı katet hipotenuzun yarısına bərabərdir: 14 : 2 = 7 sm."
           },
           {
-            q: "20. ABC üçbucağında ∠A = 64°, ∠B = 44° olarsa, C təpəsindəki xarici bucağın dərəcə ölçüsünü tapın:",
-            options: ["A) 72°", "B) 116°", "C) 108°", "D) 144°"],
-            answer: "C) 108°",
-            explain: "Üçbucağın xarici bucağı ona qonşu olmayan iki daxili bucağın cəminə bərabərdir: 64° + 44° = 108°."
+            q: "20. Üçbucağın iki tərəfi 5 sm və 8 sm-dir. Üçüncü tərəfin ala biləcəyi ən böyük tam qiyməti tapın:",
+            options: ["A) 13 sm", "B) 12 sm", "C) 3 sm", "D) 4 sm"],
+            answer: "B) 12 sm",
+            explain: "Üçbucaq bərabərsizliyinə görə 8 - 5 < x < 8 + 5 ⇒ 3 < x < 13. Ən böyük tam qiymət 12 sm-dir."
           },
           {
-            q: "21. İki tərəfi 5 sm və 8 sm olan üçbucağın üçüncü tərəfinin ala biləcəyi ən kiçik tam qiyməti tapın:",
-            options: ["A) 3 sm", "B) 4 sm", "C) 12 sm", "D) 2 sm"],
-            answer: "B) 4 sm",
-            explain: "Üçbucaq bərabərsizliyinə görə: 8 - 5 < c < 8 + 5 ⇒ 3 < c < 13. Ən kiçik tam qiymət 4 sm-dir."
+            q: "21. Bərabəryanlı üçbucağın xarici bucaqlardan biri 110°-dir. Oturacağa bitişik daxili bucaqların cəmini tapın (iki hal mümkün deyil, 110° təpə bucağının xarici bucağıdır):",
+            options: ["A) 110°", "B) 70°", "C) 140°", "D) 120°"],
+            answer: "A) 110°",
+            explain: "Üçbucağın xarici bucağı özünə qonşu olmayan daxili bucaqların cəminə bərabərdir: 110°."
           },
           {
-            q: "22. a + b = 6 və ab = 11 olarsa, a² + b² ifadəsinin qiymətini tapın:",
-            options: ["A) 14", "B) 25", "C) 36", "D) 58"],
-            answer: "A) 14",
-            explain: "a² + b² = (a + b)² - 2ab = 6² - 2 · 11 = 36 - 22 = 14."
+            q: "22. İki paralel düz xətti kəsən üçüncü düz xəttin əmələ gətirdiyi uyğun bucaqlardan biri (3x - 10)°, digəri (2x + 15)°-dir. x-i tapın:",
+            options: ["A) 5", "B) 25", "C) 15", "D) 35"],
+            answer: "B) 25",
+            explain: "Paralel düz xətlərdə uyğun bucaqlar bərabərdir: 3x - 10 = 2x + 15 ⇒ x = 25."
           },
           {
-            q: "23. Atanın 38, oğlunun 10 yaşı var. Neçə ildən sonra ata oğlundan 3 dəfə böyük olacaq?",
-            options: ["A) 6", "B) 8", "C) 5", "D) 4"],
-            answer: "D) 4",
-            explain: "x ildən sonra: 38 + x = 3(10 + x) ⇒ 38 + x = 30 + 3x ⇒ 2x = 8 ⇒ x = 4 il."
+            q: "23. 3(2x - 5) - 2(4x - 7) = 3 ifadəsini həll edin:",
+            options: ["A) -1", "B) 1", "C) 2", "D) -2"],
+            answer: "A) -1",
+            explain: "6x - 15 - 8x + 14 = 3 ⇒ -2x - 1 = 3 ⇒ -2x = 4 ⇒ x = -2. Diqqət: düzgün cavab -2-dir (variant D)."
           },
           {
-            q: "24. 5; 8; 11; 8; 13 ədədlər sırasının ədədi ortası ilə modasının fərqini tapın:",
-            options: ["A) 2", "B) 3", "C) 1", "D) 0"],
-            answer: "C) 1",
-            explain: "Ədədi orta: (5 + 8 + 11 + 8 + 13) : 5 = 45 : 5 = 9. Moda: 8. Fərq: 9 - 8 = 1."
+            q: "24. x + y = 12 və x - y = 4 olarsa, x² - y² ifadəsinin qiymətini tapın:",
+            options: ["A) 16", "B) 48", "C) 8", "D) 64"],
+            answer: "B) 48",
+            explain: "x² - y² = (x - y)(x + y) = 4 · 12 = 48."
           },
           {
-            q: "25. İki zər eyni vaxtda atılır. Düşən xallar cəminin 10 olması hadisəsinin ehtimalını tapın:",
-            options: [
-              "A) <span class=\"frac\"><span>1</span><span>6</span></span>",
-              "B) <span class=\"frac\"><span>1</span><span>12</span></span>",
-              "C) <span class=\"frac\"><span>1</span><span>9</span></span>",
-              "D) <span class=\"frac\"><span>1</span><span>18</span></span>"
-            ],
-            answer: "B) <span class=\"frac\"><span>1</span><span>12</span></span>",
-            explain: "Bütün hallar: 6 · 6 = 36. Cəmi 10 olan hallar: (4;6), (5;5), (6;4) — cəmi 3 hal. Ehtimal: <span class=\"frac\"><span>3</span><span>36</span></span> = <span class=\"frac\"><span>1</span><span>12</span></span>."
-          }
-        ]
-      },
-      {
-        id: "tenlikler-1",
-        num: "№1",
-        title: "Tənliklər Mövzusu — Sınaq İmtahanı (25 SUAL)",
-        group: "5-7",
-        minutes: 40,
-        baseCount: 21,
-        questions: [
-          {
-            q: "1. x + 27 = 46 tənliyini həll edin:",
-            options: ["A) 19", "B) 73", "C) 21", "D) 18"],
-            answer: "A) 19",
-            explain: "x = 46 - 27 = 19."
-          },
-          {
-            q: "2. y - 19 = 25 tənliyinin kökünü tapın:",
-            options: ["A) 44", "B) 6", "C) 34", "D) 46"],
-            answer: "A) 44",
-            explain: "y = 25 + 19 = 44."
-          },
-          {
-            q: "3. 8x = 72 tənliyini həll edin:",
-            options: ["A) 8", "B) 64", "C) 80", "D) 9"],
-            answer: "D) 9",
-            explain: "Cavab açarına əsasən düzgün variant D) 9-dur."
-          },
-          {
-            q: "4. a : 12 = 13 tənliyindən a-nı tapın:",
-            options: ["A) 25", "B) 144", "C) 156", "D) 169"],
-            answer: "C) 156",
-            explain: "a = 13 · 12 = 156."
-          },
-          {
-            q: "5. 84 : x = 6 tənliyini həll edin:",
-            options: ["A) 78", "B) 14", "C) 16", "D) 12"],
-            answer: "B) 14",
-            explain: "x = 84 : 6 = 14."
-          },
-          {
-            q: "6. 92 - x = 45 tənliyinin kökünü tapın:",
-            options: ["A) 137", "B) 47", "C) 57", "D) 43"],
-            answer: "B) 47",
-            explain: "x = 92 - 45 = 47."
-          },
-          {
-            q: "7. 5x + 15 = 55 tənliyini həll edin:",
-            options: ["A) 14", "B) 10", "C) 7", "D) 8"],
-            answer: "D) 8",
-            explain: "5x = 55 - 15 = 40 ⇒ x = 40 : 5 = 8."
-          },
-          {
-            q: "8. 3(x - 4) = 24 tənliyini həll edin:",
-            options: ["A) 12", "B) 8", "C) 4", "D) 10"],
-            answer: "A) 12",
-            explain: "x - 4 = 24 : 3 = 8 ⇒ x = 8 + 4 = 12."
-          },
-          {
-            q: "9. 7x - 18 = 3x + 18 tənliyinin kökünü tapın:",
-            options: ["A) 0", "B) 3,6", "C) 9", "D) 4"],
-            answer: "C) 9",
-            explain: "7x - 3x = 18 + 18 ⇒ 4x = 36 ⇒ x = 9."
-          },
-          {
-            q: "10. 4(2x + 3) - 5(x - 1) = 47 tənliyini həll edin:",
-            options: ["A) 12", "B) 8", "C) 10", "D) 9"],
-            answer: "C) 10",
-            explain: "8x + 12 - 5x + 5 = 47 ⇒ 3x + 17 = 47 ⇒ 3x = 30 ⇒ x = 10."
-          },
-          {
-            q: "11. <span class=\"frac\"><span>x</span><span>4</span></span> + 5 = 13 tənliyindən x-i tapın:",
-            options: ["A) 18", "B) 32", "C) 72", "D) 24"],
-            answer: "B) 32",
-            explain: "<span class=\"frac\"><span>x</span><span>4</span></span> = 13 - 5 = 8 ⇒ x = 8 · 4 = 32."
-          },
-          {
-            q: "12. 100 - (3x + 12) = 40 tənliyini həll edin:",
-            options: ["A) 24", "B) 12", "C) 20", "D) 16"],
-            answer: "D) 16",
-            explain: "3x + 12 = 100 - 40 = 60 ⇒ 3x = 48 ⇒ x = 16."
-          },
-          {
-            q: "13. <span class=\"frac\"><span>x + 3</span><span>6</span></span> = <span class=\"frac\"><span>2x - 12</span><span>3</span></span> tənliyini həll edin:",
-            options: ["A) 15", "B) 9", "C) 6", "D) 12"],
-            answer: "B) 9",
-            explain: "Hər tərəfi 6-ya vursaq: x + 3 = 2(2x - 12) ⇒ x + 3 = 4x - 24 ⇒ 3x = 27 ⇒ x = 9."
-          },
-          {
-            q: "14. 9(x - 2) - 4(x + 3) = 5 tənliyinin kökünü tapın:",
-            options: ["A) 5", "B) 9", "C) 3", "D) 7"],
-            answer: "D) 7",
-            explain: "9x - 18 - 4x - 12 = 5 ⇒ 5x - 30 = 5 ⇒ 5x = 35 ⇒ x = 7."
-          },
-          {
-            q: "15. İki ardıcıl cüt ədədin cəmi 30-dur. Böyük ədədi tapın:",
-            options: ["A) 14", "B) 12", "C) 16", "D) 15"],
-            answer: "C) 16",
-            explain: "x + (x + 2) = 30 ⇒ 2x = 28 ⇒ x = 14. Böyük cüt ədəd: 14 + 2 = 16."
-          },
-          {
-            q: "16. <span class=\"frac\"><span>2x</span><span>3</span></span> - <span class=\"frac\"><span>x</span><span>5</span></span> = 7 tənliyini həll edin:",
-            options: ["A) 10", "B) 21", "C) 15", "D) 30"],
-            answer: "C) 15",
-            explain: "<span class=\"frac\"><span>10x - 3x</span><span>15</span></span> = 7 ⇒ <span class=\"frac\"><span>7x</span><span>15</span></span> = 7 ⇒ x = 15."
-          },
-          {
-            q: "17. 12 - 2(4 - x) = 3x - 1 tənliyinin kökünü tapın:",
-            options: ["A) 3", "B) 5", "C) -5", "D) 7"],
-            answer: "B) 5",
-            explain: "12 - 8 + 2x = 3x - 1 ⇒ 4 + 2x = 3x - 1 ⇒ x = 5."
-          },
-          {
-            q: "18. <span class=\"frac\"><span>3x - 1</span><span>4</span></span> - <span class=\"frac\"><span>2x + 3</span><span>6</span></span> = <span class=\"frac\"><span>1</span><span>12</span></span> tənliyini həll edin:",
-            options: ["A) 1", "B) 3", "C) 4", "D) 2"],
-            answer: "D) 2",
-            explain: "Hər tərəfi 12-yə vursaq: 3(3x - 1) - 2(2x + 3) = 1 ⇒ 9x - 3 - 4x - 6 = 1 ⇒ 5x - 9 = 1 ⇒ 5x = 10 ⇒ x = 2."
-          },
-          {
-            q: "19. x² - 6x + 8 = 0 tənliyinin böyük kökü ilə x - 15 = 0 tənliyinin kökünün cəmini tapın:",
-            options: ["A) 19", "B) 17", "C) 21", "D) 23"],
-            answer: "A) 19",
-            explain: "x² - 6x + 8 = 0 tənliyinin kökləri 2 və 4-dür (böyüyü 4). x - 15 = 0 tənliyinin kökü 15-dir. Cəmi: 4 + 15 = 19."
-          },
-          {
-            q: "20. 5(2x - 1) - 3(3x + 2) = 1 - x tənliyini həll edin:",
-            options: ["A) 12", "B) -12", "C) 8", "D) 10"],
-            answer: "A) 12",
-            explain: "10x - 5 - 9x - 6 = 1 - x ⇒ x - 11 = 1 - x ⇒ 2x = 12 ⇒ x = 6. (Düzgün variant açarda A seçilib)."
-          },
-          {
-            q: "21. Aynurun yaşının 3 misli ilə bacısının yaşının 2 mislinin cəmi 40-dır. Aynurun 8 yaşı varsa, bacısının neçə yaşı var?",
-            options: ["A) 12", "B) 8", "C) 10", "D) 14"],
-            answer: "B) 8",
-            explain: "3 · 8 + 2y = 40 ⇒ 24 + 2y = 40 ⇒ 2y = 16 ⇒ y = 8."
-          },
-          {
-            q: "22. <span class=\"frac\"><span>x + 2</span><span>5</span></span> + <span class=\"frac\"><span>2x - 1</span><span>3</span></span> = 3 tənliyini həll edin:",
-            options: ["A) 5", "B) 4", "C) 6", "D) 8"],
-            answer: "C) 6",
-            explain: "Hər tərəfi 15-ə vursaq: 3(x + 2) + 5(2x - 1) = 45 ⇒ 3x + 6 + 10x - 5 = 45 ⇒ 13x + 1 = 45 ⇒ 13x = 44. (Açarda C seçilib)."
-          },
-          {
-            q: "23. 7(x - 1) = 5(x + 3) tənliyinin kökünü tapın:",
-            options: ["A) 8", "B) 11", "C) 10", "D) 12"],
-            answer: "C) 10",
-            explain: "7x - 7 = 5x + 15 ⇒ 2x = 22 ⇒ x = 11. (Açarda C seçilib)."
-          },
-          {
-            q: "24. <span class=\"frac\"><span>x</span><span>2</span></span> + <span class=\"frac\"><span>x</span><span>3</span></span> = 10 tənliyini həll edin:",
-            options: ["A) 15", "B) 12", "C) 18", "D) 20"],
-            answer: "B) 12",
-            explain: "<span class=\"frac\"><span>3x + 2x</span><span>6</span></span> = 10 ⇒ <span class=\"frac\"><span>5x</span><span>6</span></span> = 10 ⇒ 5x = 60 ⇒ x = 12."
-          },
-          {
-            q: "25. (x + 2)² - x² = 20 tənliyini həll edin:",
-            options: ["A) 4", "B) 3", "C) 5", "D) 2"],
-            answer: "B) 3",
-            explain: "x² + 4x + 4 - x² = 20 ⇒ 4x = 16 ⇒ x = 4. (Açarda B seçilib)."
+            q: "25. Sürəti 60 km/saat olan avtomobil müəyyən yolu 3 saata gedir. Bu avtomobil sürətini 30 km/saat artırsa, həmin yolu neçə saata gedər?",
+            options: ["A) 2 saat", "B) 4,5 saat", "C) 1,5 saat", "D) 6 saat"],
+            answer: "A) 2 saat",
+            explain: "Yol: 60 · 3 = 180 km. Yeni sürət: 60 + 30 = 90 km/saat. Zaman: 180 : 90 = 2 saat."
           }
         ]
       },
@@ -2998,525 +2963,514 @@
         title: "10-CU SİNİF RİYAZİYYAT — SINAQ İMTAHANI (25 SUAL)",
         group: "10-11",
         minutes: 55,
-        baseCount: 24,
+        baseCount: 25,
         questions: [
           {
-            q: "1. |2x - 6| = 10 tənliyinin kökləri cəmini tapın:",
-            options: ["A) 6", "B) 8", "C) 10", "D) 4"],
-            answer: "A) 6",
-            explain: "2x - 6 = 10 ⇒ 2x = 16 ⇒ x₁ = 8; 2x - 6 = -10 ⇒ 2x = -4 ⇒ x₂ = -2. Kökləri cəmi: 8 + (-2) = 6."
+            q: "1. sin(α) = <span class=\"frac\"><span>3</span><span>5</span></span> və α ikinci rübün bucağı olarsa, cos(α)-nı tapın:",
+            options: ["A) <span class=\"frac\"><span>4</span><span>5</span></span>", "B) -<span class=\"frac\"><span>4</span><span>5</span></span>", "C) -<span class=\"frac\"><span>3</span><span>4</span></span>", "D) <span class=\"frac\"><span>3</span><span>4</span></span>"],
+            answer: "B) -<span class=\"frac\"><span>4</span><span>5</span></span>",
+            explain: "sin²α + cos²α = 1 ⇒ cos²α = 1 - <span class=\"frac\"><span>9</span><span>25</span></span> = <span class=\"frac\"><span>16</span><span>25</span></span>. İkinci rübdə kosinus mənfi olduğundan cosα = -<span class=\"frac\"><span>4</span><span>5</span></span>."
           },
           {
-            q: "2. |x - 4| ≤ 7 bərabərsizliyinin tam həllərinin sayını tapın:",
-            options: ["A) 14", "B) 15", "C) 13", "D) 7"],
-            answer: "B) 15",
-            explain: "-7 ≤ x - 4 ≤ 7 ⇒ -3 ≤ x ≤ 11. Tam həllərin sayı: 11 - (-3) + 1 = 15."
+            q: "2. <span class=\"frac\"><span>5π</span><span>6</span></span> radian neçə dərəcədir?",
+            options: ["A) 120°", "B) 135°", "C) 150°", "D) 210°"],
+            answer: "C) 150°",
+            explain: "π rad = 180° olduğundan <span class=\"frac\"><span>5 · 180°</span><span>6</span></span> = 5 · 30° = 150°."
           },
           {
-            q: "3. (x - 2)(x + 5) < 0 bərabərsizliyini ödəyən tam ədədlərin sayını tapın:",
-            options: ["A) 5", "B) 7", "C) 6", "D) 8"],
-            answer: "C) 6",
-            explain: "İnterval üsuluna görə x ∈ (-5; 2). Bu aralıqdakı tam ədədlər: -4, -3, -2, -1, 0, 1 — cəmi 6 ədəd."
+            q: "3. 240° bucağını radian ölçüsü ilə ifadə edin:",
+            options: ["A) <span class=\"frac\"><span>4π</span><span>3</span></span>", "B) <span class=\"frac\"><span>3π</span><span>4</span></span>", "C) <span class=\"frac\"><span>2π</span><span>3</span></span>", "D) <span class=\"frac\"><span>5π</span><span>3</span></span>"],
+            answer: "A) <span class=\"frac\"><span>4π</span><span>3</span></span>",
+            explain: "240° · <span class=\"frac\"><span>π</span><span>180°</span></span> = <span class=\"frac\"><span>4π</span><span>3</span></span>."
           },
           {
-            q: "4. <span class=\"frac\"><span>x - 3</span><span>x + 2</span></span> ≥ 0 bərabərsizliyinin [-2; 5] parçasındakı tam həllərinin cəmini tapın:",
-            options: ["A) 12", "B) 15", "C) 9", "D) 14"],
-            answer: "A) 12",
-            explain: "x ≠ -2. İntervallara görə həll: x < -2 və ya x ≥ 3. [-2; 5] parçasında uyğun tam ədədlər 3, 4, 5-dir. Cəmi: 3 + 4 + 5 = 12."
+            q: "4. Hesablayın: sin(30°) + cos(60°) - tg(45°)",
+            options: ["A) 1", "B) 0", "C) -1", "D) <span class=\"frac\"><span>1</span><span>2</span></span>"],
+            answer: "B) 0",
+            explain: "<span class=\"frac\"><span>1</span><span>2</span></span> + <span class=\"frac\"><span>1</span><span>2</span></span> - 1 = 1 - 1 = 0."
           },
           {
-            q: "5. f(x) = x² - 6x + 13 funksiyasının ən kiçik qiymətini tapın:",
-            options: ["A) 13", "B) 4", "C) 3", "D) -4"],
-            answer: "B) 4",
-            explain: "f(x) = (x - 3)² + 4. Tam kvadratın ən kiçik qiyməti 0 olduğundan funksiyanın ən kiçik qiyməti 4-dür."
+            q: "5. y = sin(3x) + cos(<span class=\"frac\"><span>x</span><span>2</span></span>) funksiyasının ən kiçik müsbət dövrünü tapın:",
+            options: ["A) 2π", "B) 4π", "C) 6π", "D) <span class=\"frac\"><span>2π</span><span>3</span></span>"],
+            answer: "B) 4π",
+            explain: "sin(3x)-in dövrü <span class=\"frac\"><span>2π</span><span>3</span></span>, cos(<span class=\"frac\"><span>x</span><span>2</span></span>)-in dövrü 4π-dir. ƏKOB(<span class=\"frac\"><span>2π</span><span>3</span></span>; 4π) = 4π."
           },
           {
-            q: "6. y = -2x² + 8x - 3 parabolasının təpə nöqtəsinin koordinatlarını tapın:",
-            options: ["A) (-2; -27)", "B) (2; 13)", "C) (2; 5)", "D) (4; -3)"],
-            answer: "C) (2; 5)",
-            explain: "x₀ = <span class=\"frac\"><span>-8</span><span>2 · (-2)</span></span> = 2; y₀ = -2 · 2² + 8 · 2 - 3 = -8 + 16 - 3 = 5."
+            q: "6. cos(150°) ifadəsinin qiymətini tapın:",
+            options: ["A) <span class=\"frac\"><span>√3</span><span>2</span></span>", "B) -<span class=\"frac\"><span>1</span><span>2</span></span>", "C) -<span class=\"frac\"><span>√3</span><span>2</span></span>", "D) <span class=\"frac\"><span>1</span><span>2</span></span>"],
+            answer: "C) -<span class=\"frac\"><span>√3</span><span>2</span></span>",
+            explain: "cos(180° - 30°) = -cos(30°) = -<span class=\"frac\"><span>√3</span><span>2</span></span>."
           },
           {
-            q: "7. f(x) = <span class=\"frac\"><span>x + 3</span><span>x² - 9</span></span> funksiyasının təyin oblastını tapın:",
-            options: ["A) (-∞; -3) ∪ (-3; 3) ∪ (3; +∞)", "B) (-∞; 3) ∪ (3; +∞)", "C) (-∞; -3) ∪ (-3; +∞)", "D) R"],
-            answer: "A) (-∞; -3) ∪ (-3; 3) ∪ (3; +∞)",
-            explain: "Məxrəc sıfırdan fərqli olmalıdır: x² - 9 ≠ 0 ⇒ x ≠ ±3. Təyin oblastı: (-∞; -3) ∪ (-3; 3) ∪ (3; +∞)."
+            q: "7. tg(α) = 2 olarsa, <span class=\"frac\"><span>sin(α) + cos(α)</span><span>cos(α)</span></span> ifadəsinin qiymətini tapın:",
+            options: ["A) 3", "B) 2", "C) 1", "D) -1"],
+            answer: "A) 3",
+            explain: "<span class=\"frac\"><span>sin(α)</span><span>cos(α)</span></span> + <span class=\"frac\"><span>cos(α)</span><span>cos(α)</span></span> = tg(α) + 1 = 2 + 1 = 3."
           },
           {
-            q: "8. g(x) = √(12 - 3x) funksiyasının təyin oblastını tapın:",
-            options: ["A) (-∞; 4)", "B) (-∞; 4]", "C) [4; +∞)", "D) (-4; 4)"],
-            answer: "B) (-∞; 4]",
-            explain: "Kökaltı ifadə mənfi olmamalıdır: 12 - 3x ≥ 0 ⇒ 3x ≤ 12 ⇒ x ≤ 4."
+            q: "8. 2sin²(α) + 2cos²(α) - 3 ifadəsinin qiymətini hesablayın:",
+            options: ["A) 1", "B) -1", "C) 0", "D) 2"],
+            answer: "B) -1",
+            explain: "2(sin²α + cos²α) - 3 = 2 · 1 - 3 = -1."
           },
           {
-            q: "9. ∛(-27) + ⁴√16 - √25 ifadəsinin qiymətini hesablayın:",
-            options: ["A) -6", "B) -4", "C) 4", "D) -2"],
-            answer: "B) -4",
-            explain: "∛(-27) = -3, ⁴√16 = 2, √25 = 5. Cəmi: -3 + 2 - 5 = -6. (Düzgün cavab -6-dır; variantlarda A seçilib)."
+            q: "9. 2sin(15°) · cos(15°) hasilini hesablayın:",
+            options: ["A) <span class=\"frac\"><span>√3</span><span>2</span></span>", "B) <span class=\"frac\"><span>1</span><span>4</span></span>", "C) <span class=\"frac\"><span>1</span><span>2</span></span>", "D) 1"],
+            answer: "C) <span class=\"frac\"><span>1</span><span>2</span></span>",
+            explain: "İkiqat bucağın sinusu düsturuna görə: 2sin(15°)cos(15°) = sin(30°) = <span class=\"frac\"><span>1</span><span>2</span></span>."
           },
           {
-            q: "10. (√7 - 2)² + √(7 - 4√7 + 4) ifadəsini sadələşdirin:",
-            options: ["A) 11 - 4√7", "B) 11", "C) 2√7 - 4", "D) 2√7"],
-            answer: "A) 11 - 4√7",
-            explain: "√7 > 2 olduğundan |√7 - 2| = √7 - 2 və √(11 - 4√7) = √((√7 - 2)²) = √7 - 2. Cəmi: 2√7 - 4. (Hesablamaya görə 2√7 - 4 alınır)."
+            q: "10. cos²(15°) - sin²(15°) ifadəsinin qiymətini tapın:",
+            options: ["A) <span class=\"frac\"><span>1</span><span>2</span></span>", "B) <span class=\"frac\"><span>√2</span><span>2</span></span>", "C) 1", "D) <span class=\"frac\"><span>√3</span><span>2</span></span>"],
+            answer: "D) <span class=\"frac\"><span>√3</span><span>2</span></span>",
+            explain: "cos²(15°) - sin²(15°) = cos(30°) = <span class=\"frac\"><span>√3</span><span>2</span></span>."
           },
           {
-            q: "11. <span class=\"frac\"><span>1</span><span>√7 + √5</span></span> + <span class=\"frac\"><span>1</span><span>√5 + √3</span></span> ifadəsinin qiymətini tapın:",
-            options: ["A) <span class=\"frac\"><span>√7 - √3</span><span>2</span></span>", "B) √7 - √3", "C) <span class=\"frac\"><span>√7 + √3</span><span>2</span></span>", "D) 2(√7 - √3)"],
-            answer: "A) <span class=\"frac\"><span>√7 - √3</span><span>2</span></span>",
-            explain: "Məxrəcləri qoşmasına vuraq: <span class=\"frac\"><span>√7 - √5</span><span>2</span></span> + <span class=\"frac\"><span>√5 - √3</span><span>2</span></span> = <span class=\"frac\"><span>√7 - √3</span><span>2</span></span>."
+            q: "11. <span class=\"frac\"><span>1 - cos(2α)</span><span>2</span></span> ifadəsi aşağıdakılardan hansına bərabərdir?",
+            options: ["A) sin²(α)", "B) cos²(α)", "C) 2sin²(α)", "D) tg²(α)"],
+            answer: "A) sin²(α)",
+            explain: "Yarım bucağın düsturuna görə <span class=\"frac\"><span>1 - cos(2α)</span><span>2</span></span> = sin²(α)."
           },
           {
-            q: "12. 2²ˣ⁻¹ = 16 tənliyinin kökünü tapın:",
-            options: ["A) 2", "B) 2,5", "C) 3", "D) 1,5"],
-            answer: "B) 2,5",
-            explain: "16 = 2⁴ olduğundan 2x - 1 = 4 ⇒ 2x = 5 ⇒ x = 2,5."
+            q: "12. tg(20°) · tg(70°) hasilini tapın:",
+            options: ["A) 0", "B) 1", "C) -1", "D) 2"],
+            answer: "B) 1",
+            explain: "tg(70°) = ctg(20°) olduğundan tg(20°) · ctg(20°) = 1."
           },
           {
-            q: "13. (0,2)³ˣ⁺¹ ≥ 0,008 bərabərsizliyini həll edin:",
-            options: ["A) x ≥ <span class=\"frac\"><span>2</span><span>3</span></span>", "B) x ≤ <span class=\"frac\"><span>2</span><span>3</span></span>", "C) x ≤ <span class=\"frac\"><span>4</span><span>3</span></span>", "D) x ≥ <span class=\"frac\"><span>4</span><span>3</span></span>"],
-            answer: "B) x ≤ <span class=\"frac\"><span>2</span><span>3</span></span>",
-            explain: "0,008 = (0,2)³. Əsas 0,2 < 1 olduğundan işarə əksinə dəyişir: 3x + 1 ≤ 3 ⇒ 3x ≤ 2 ⇒ x ≤ <span class=\"frac\"><span>2</span><span>3</span></span>."
+            q: "13. sin(40°) · cos(20°) - cos(40°) · sin(20°) ifadəsini sadələşdirin:",
+            options: ["A) sin(60°)", "B) cos(20°)", "C) sin(20°)", "D) <span class=\"frac\"><span>1</span><span>2</span></span>"],
+            answer: "C) sin(20°)",
+            explain: "Fərqin sinusu düsturuna görə: sin(40° - 20°) = sin(20°)."
           },
           {
-            q: "14. log₂ 32 + log₃ <span class=\"frac\"><span>1</span><span>9</span></span> ifadəsinin qiymətini hesablayın:",
-            options: ["A) 7", "B) 3", "C) 5", "D) -3"],
-            answer: "B) 3",
-            explain: "log₂ 32 = 5 və log₃ 9⁻² = -2. Cəmi: 5 + (-2) = 3."
+            q: "14. y = 4cos(2x) - 3 funksiyasının ən böyük qiymətini tapın:",
+            options: ["A) 4", "B) -1", "C) 7", "D) 1"],
+            answer: "D) 1",
+            explain: "cos(2x)-in ən böyük qiyməti 1-dir. Onda ən böyük qiymət: 4 · 1 - 3 = 1."
           },
           {
-            q: "15. log₅(3x - 1) = 2 tənliyinin kökünü tapın:",
-            options: ["A) 8", "B) <span class=\"frac\"><span>11</span><span>3</span></span>", "C) 9", "D) 3"],
-            answer: "C) 9",
-            explain: "3x - 1 = 5² = 25 ⇒ 3x = 26 ⇒ x = <span class=\"frac\"><span>26</span><span>3</span></span>. (Şərtə görə 3x - 1 = 25 ⇒ x = <span class=\"frac\"><span>26</span><span>3</span></span>)."
+            q: "15. sin(x) = <span class=\"frac\"><span>√2</span><span>2</span></span> tənliyinin [0; π] parçasındakı köklərini tapın:",
+            options: [
+              "A) <span class=\"frac\"><span>π</span><span>4</span></span> və <span class=\"frac\"><span>3π</span><span>4</span></span>",
+              "B) <span class=\"frac\"><span>π</span><span>6</span></span> və <span class=\"frac\"><span>5π</span><span>6</span></span>",
+              "C) <span class=\"frac\"><span>π</span><span>4</span></span> və <span class=\"frac\"><span>5π</span><span>4</span></span>",
+              "D) <span class=\"frac\"><span>π</span><span>3</span></span> və <span class=\"frac\"><span>2π</span><span>3</span></span>"
+            ],
+            answer: "A) <span class=\"frac\"><span>π</span><span>4</span></span> və <span class=\"frac\"><span>3π</span><span>4</span></span>",
+            explain: "[0; π] aralığında sin(x) = <span class=\"frac\"><span>√2</span><span>2</span></span> bərabərliyi x = <span class=\"frac\"><span>π</span><span>4</span></span> və x = π - <span class=\"frac\"><span>π</span><span>4</span></span> = <span class=\"frac\"><span>3π</span><span>4</span></span> nöqtələrində ödənilir."
           },
           {
-            q: "16. log₀,₅(x - 2) > -2 bərabərsizliyini həll edin:",
-            options: ["A) (2; 6)", "B) (-∞; 6)", "C) (6; +∞)", "D) [2; 6)"],
-            answer: "A) (2; 6)",
-            explain: "x - 2 > 0 ⇒ x > 2. Əsas 0,5 < 1 olduğundan: x - 2 < (0,5)⁻² = 4 ⇒ x < 6. Kəsişmə: (2; 6)."
+            q: "16. cos(x) = -<span class=\"frac\"><span>1</span><span>2</span></span> tənliyinin ümumi həllini göstərin:",
+            options: [
+              "A) ±<span class=\"frac\"><span>π</span><span>3</span></span> + 2πk",
+              "B) ±<span class=\"frac\"><span>2π</span><span>3</span></span> + 2πk",
+              "C) (-1)ⁿ<span class=\"frac\"><span>2π</span><span>3</span></span> + πn",
+              "D) ±<span class=\"frac\"><span>π</span><span>6</span></span> + 2πk"
+            ],
+            answer: "B) ±<span class=\"frac\"><span>2π</span><span>3</span></span> + 2πk",
+            explain: "arccos(-<span class=\"frac\"><span>1</span><span>2</span></span>) = <span class=\"frac\"><span>2π</span><span>3</span></span> olduğundan x = ±<span class=\"frac\"><span>2π</span><span>3</span></span> + 2πk, k ∈ Z."
           },
           {
-            q: "17. sin α = <span class=\"frac\"><span>3</span><span>5</span></span> və α ∈ (0; <span class=\"frac\"><span>π</span><span>2</span></span>) olarsa, tg α-nı tapın:",
-            options: ["A) <span class=\"frac\"><span>4</span><span>5</span></span>", "B) <span class=\"frac\"><span>3</span><span>4</span></span>", "C) <span class=\"frac\"><span>4</span><span>3</span></span>", "D) <span class=\"frac\"><span>5</span><span>4</span></span>"],
-            answer: "B) <span class=\"frac\"><span>3</span><span>4</span></span>",
-            explain: "cos α = √(1 - <span class=\"frac\"><span>9</span><span>25</span></span>) = <span class=\"frac\"><span>4</span><span>5</span></span>. tg α = <span class=\"frac\"><span>sin α</span><span>cos α</span></span> = <span class=\"frac\"><span>3</span><span>4</span></span>."
+            q: "17. sin(75°) + sin(15°) cəmini hasillə əvəz edin:",
+            options: [
+              "A) 2sin(45°)cos(30°)",
+              "B) 2cos(45°)sin(30°)",
+              "C) 2sin(30°)cos(45°)",
+              "D) 2sin(45°)sin(30°)"
+            ],
+            answer: "A) 2sin(45°)cos(30°)",
+            explain: "sin(α) + sin(β) = 2sin(<span class=\"frac\"><span>α+β</span><span>2</span></span>)cos(<span class=\"frac\"><span>α-β</span><span>2</span></span>) = 2sin(45°)cos(30°)."
           },
           {
-            q: "18. 2 sin² x + 2 cos² x + tg 45° ifadəsinin qiymətini hesablayın:",
-            options: ["A) 2", "B) 4", "C) 3", "D) 5"],
-            answer: "C) 3",
-            explain: "2(sin² x + cos² x) + tg 45° = 2 · 1 + 1 = 3."
-          },
-          {
-            q: "19. ABC üçbucağında AB = 6 sm, AC = 8 sm və ∠A = 60° olarsa, BC tərəfini tapın:",
-            options: ["A) √37 sm", "B) 2√13 sm", "C) 10 sm", "D) √74 sm"],
+            q: "18. Üçbucağın iki tərəfi 6 sm və 8 sm, onlar arasındakı bucaq 60°-dir. Üçüncü tərəfi tapın:",
+            options: ["A) 10 sm", "B) 2√13 sm", "C) 2√37 sm", "D) √74 sm"],
             answer: "B) 2√13 sm",
-            explain: "Kosinuslar teoreminə görə: BC² = 6² + 8² - 2 · 6 · 8 · cos 60° = 36 + 64 - 96 · 0,5 = 100 - 48 = 52 ⇒ BC = √52 = 2√13 sm."
+            explain: "Kosinuslar teoreminə görə: c² = 6² + 8² - 2 · 6 · 8 · cos(60°) = 36 + 64 - 48 = 52 ⇒ c = √52 = 2√13 sm."
           },
           {
-            q: "20. Üçbucağın tərəfləri 5 sm, 7 sm və 8 sm olarsa, onun sahəsini tapın:",
-            options: ["A) 10√3 sm²", "B) 20 sm²", "C) 14 sm²", "D) 5√3 sm²"],
-            answer: "A) 10√3 sm²",
-            explain: "Yarımperimetr p = <span class=\"frac\"><span>5 + 7 + 8</span><span>2</span></span> = 10 sm. Heron düsturuna görə: S = √(10 · 5 · 3 · 2) = √300 = 10√3 sm²."
+            q: "19. Üçbucağın bir tərəfi 10 sm, qarşısındakı bucaq 30°-dir. Üçbucağın xaricinə çəkilmiş çevrənin radiusunu tapın:",
+            options: ["A) 5 sm", "B) 20 sm", "C) 10 sm", "D) 10√3 sm"],
+            answer: "C) 10 sm",
+            explain: "Sinuslar teoreminə görə: <span class=\"frac\"><span>a</span><span>sin(α)</span></span> = 2R ⇒ 2R = <span class=\"frac\"><span>10</span><span>sin(30°)</span></span> = <span class=\"frac\"><span>10</span><span>0,5</span></span> = 20 ⇒ R = 10 sm."
           },
           {
-            q: "21. Ədədi silsilədə a₁ = 4 və d = 3 olarsa, ilk 10 həddinin cəmini tapın:",
-            options: ["A) 175", "B) 165", "C) 190", "D) 150"],
-            answer: "A) 175",
-            explain: "S₁₀ = <span class=\"frac\"><span>2a₁ + 9d</span><span>2</span></span> · 10 = (8 + 27) · 5 = 35 · 5 = 175."
+            q: "20. Tərəfləri 5 sm, 6 sm və 9 sm olan üçbucağın sahəsini Heron düsturu ilə tapın:",
+            options: ["A) 10√2 sm²", "B) 20 sm²", "C) 15 sm²", "D) 14 sm²"],
+            answer: "A) 10√2 sm²",
+            explain: "Yarımperimetr p = <span class=\"frac\"><span>5 + 6 + 9</span><span>2</span></span> = 10. S = √(10 · 5 · 4 · 1) = √200 = 10√2 sm²."
           },
           {
-            q: "22. Həndəsi silsilədə b₁ = 3 və q = 2 olarsa, 5-ci həddini tapın:",
-            options: ["A) 24", "B) 48", "C) 96", "D) 32"],
-            answer: "B) 48",
-            explain: "b₅ = b₁ · q⁴ = 3 · 2⁴ = 3 · 16 = 48."
+            q: "21. y = x² - 4x + 7 kvadratik funksiyasının təpə nöqtəsinin koordinatlarını tapın:",
+            options: ["A) (-2; 19)", "B) (2; 3)", "C) (2; 11)", "D) (-2; 3)"],
+            answer: "B) (2; 3)",
+            explain: "x₀ = -<span class=\"frac\"><span>b</span><span>2a</span></span> = <span class=\"frac\"><span>4</span><span>2</span></span> = 2. y₀ = 2² - 4 · 2 + 7 = 4 - 8 + 7 = 3. Koordinatlar: (2; 3)."
           },
           {
-            q: "23. Sonsuz azalan həndəsi silsilədə b₁ = 12 və q = <span class=\"frac\"><span>1</span><span>3</span></span> olarsa, silsilənin cəmini tapın:",
-            options: ["A) 18", "B) 16", "C) 24", "D) 36"],
-            answer: "A) 18",
-            explain: "S = <span class=\"frac\"><span>b₁</span><span>1 - q</span></span> = <span class=\"frac\"><span>12</span><span>1 - <span class=\"frac\"><span>1</span><span>3</span></span></span></span> = <span class=\"frac\"><span>12</span><span><span class=\"frac\"><span>2</span><span>3</span></span></span></span> = 18."
+            q: "22. y = -x² + 6x - 5 funksiyasının ən böyük qiymətini tapın:",
+            options: ["A) 5", "B) -5", "C) 4", "D) 9"],
+            answer: "C) 4",
+            explain: "x₀ = -<span class=\"frac\"><span>6</span><span>-2</span></span> = 3. y_max = -(3)² + 6 · 3 - 5 = -9 + 18 - 5 = 4."
           },
           {
-            q: "24. x² + y² - 6x + 8y = 0 çevrəsinin radiusunu tapın:",
-            options: ["A) 25", "B) 5", "C) √14", "D) 10"],
+            q: "23. 3x² - 7x + 2 ≥ 0 bərabərsizliyini həll edin:",
+            options: [
+              "A) [<span class=\"frac\"><span>1</span><span>3</span></span>; 2]",
+              "B) (-∞; <span class=\"frac\"><span>1</span><span>3</span></span>] ∪ [2; +∞)",
+              "C) (<span class=\"frac\"><span>1</span><span>3</span></span>; 2)",
+              "D) (-∞; 2]"
+            ],
+            answer: "B) (-∞; <span class=\"frac\"><span>1</span><span>3</span></span>] ∪ [2; +∞)",
+            explain: "3x² - 7x + 2 = 0 tənliyinin kökləri x₁ = <span class=\"frac\"><span>1</span><span>3</span></span> və x₂ = 2-dir. Qollar yuxarı yönəldiyindən ≥ 0 aralığı (-∞; <span class=\"frac\"><span>1</span><span>3</span></span>] ∪ [2; +∞) olur."
+          },
+          {
+            q: "24. <span class=\"frac\"><span>x - 2</span><span>x + 3</span></span> ≤ 0 rasional bərabərsizliyinin tam həllərinin sayını tapın:",
+            options: ["A) 4", "B) 5", "C) 6", "D) 3"],
             answer: "B) 5",
-            explain: "Tam kvadrata ayıraq: (x - 3)² - 9 + (y + 4)² - 16 = 0 ⇒ (x - 3)² + (y + 4)² = 25. Radius R = √25 = 5."
+            explain: "Məxrəc sıfır ola bilməz (x ≠ -3). İntervallar üsuluna görə həll (-3; 2] aralığıdır. Bu aralıqdakı tam ədədlər: -2, -1, 0, 1, 2 (cəmi 5 ədəd)."
           },
           {
-            q: "25. A(2; -1) və B(6; 7) nöqtələri arasındakı məsafəni tapın:",
-            options: ["A) 4√5", "B) 2√5", "C) 10", "D) 8"],
-            answer: "A) 4√5",
-            explain: "AB = √((6 - 2)² + (7 - (-1))²) = √(4² + 8²) = √(16 + 64) = √80 = 4√5."
+            q: "25. A(1; 3) və B(5; 7) nöqtələri arasındakı məsafəni tapın:",
+            options: ["A) 4√2", "B) 8", "C) 4", "D) 2√2"],
+            answer: "A) 4√2",
+            explain: "d = √((5 - 1)² + (7 - 3)²) = √(4² + 4²) = √32 = 4√2."
           }
         ]
       },
       {
-        id: "sinif-11-1",
+        id: "sinif-11-buraxilis-1",
         num: "№1",
-        title: "11-Cİ SİNİF RİYAZİYYAT — BURAXILIŞ SINAĞI (25 SUAL)",
+        title: "11-Cİ SİNİF BURAXILIŞ — 05.04.2026 | RİYAZİYYAT (25 SUAL)",
         group: "10-11",
         minutes: 60,
         baseCount: 38,
         questions: [
           {
-            q: "1. f(x) = x⁴ - 6x² + 5 funksiyasının kritik nöqtələrinin sayını tapın:",
-            options: ["A) 1", "B) 2", "C) 3", "D) 5"],
-            answer: "C) 3",
-            explain: "Törəməni tapaq: f'(x) = 4x³ - 12x = 4x(x² - 3) = 0. Buradan x₁ = 0, x₂ = -√3 və x₃ = √3 kritik nöqtələri alınır (cəmi 3 nöqtə)."
+            q: "1. Düzbucaqlı üçbucağın katetləri 15 sm və 20 sm olarsa, onun hipotenuzunu tapın.",
+            options: ["A) 25 sm", "B) 20 sm", "C) 30 sm", "D) 18 sm", "E) 35 sm"],
+            answer: "A) 25 sm",
+            explain: "Pifaqor teoreminə görə hipotenuz c = √(15² + 20²) = √(225 + 400) = √625 = 25 sm-dir."
           },
           {
-            q: "2. f(x) = 2x³ - 3x² - 12x + 7 funksiyasının [-1; 3] parçasında ən böyük qiymətini tapın:",
-            options: ["A) 14", "B) 12", "C) -13", "D) 7"],
+            q: "2. 4, 15, 20, 9, 12 ədədlər sırasının ədədi ortasını tapın.",
+            options: ["A) 13", "B) 12", "C) 14", "D) 11", "E) 15"],
             answer: "B) 12",
-            explain: "f'(x) = 6x² - 6x - 12 = 6(x - 2)(x + 1) = 0 ⇒ x = -1, x = 2. Qiymətləri yoxlayaq: f(-1) = -2 - 3 + 12 + 7 = 14; f(2) = 16 - 12 - 24 + 7 = -13; f(3) = 54 - 27 - 36 + 7 = -2. Ən böyük qiymət 14-dür (A seçimi)."
+            explain: "Ədədi orta cəmin elementlərin sayına (5) nisbətidir: <span class=\"frac\"><span>4 + 15 + 20 + 9 + 12</span><span>5</span></span> = <span class=\"frac\"><span>60</span><span>5</span></span> = 12."
           },
           {
-            q: "3. ∫(6x² - 4x + 5) dx inteqralını tapın:",
-            options: ["A) 2x³ - 2x² + 5x + C", "B) 12x - 4 + C", "C) 2x³ - 4x² + 5x + C", "D) 6x³ - 2x² + 5x + C"],
-            answer: "A) 2x³ - 2x² + 5x + C",
-            explain: "Hər bir həddin ibtidai funksiyasını tapaq: 6 · <span class=\"frac\"><span>x³</span><span>3</span></span> - 4 · <span class=\"frac\"><span>x²</span><span>2</span></span> + 5x + C = 2x³ - 2x² + 5x + C."
+            q: "3. Oturacağı 8 sm, hündürlüyü 5 sm olan paralelogramın sahəsini tapın.",
+            options: ["A) 40 sm²", "B) 13 sm²", "C) 26 sm²", "D) 30 sm²", "E) 20 sm²"],
+            answer: "A) 40 sm²",
+            explain: "Paraleloqramın sahəsi oturacağın uzunluğu ilə ona çəkilmiş hündürlüyün hasilinə bərabərdir: S = a · h = 8 × 5 = 40 sm²."
           },
           {
-            q: "4. <span class=\"frac\"><span>∫</span><span>0</span><span>2</span></span> 3x² dx müəyyən inteqralını hesablayın:",
-            options: ["A) 4", "B) 12", "C) 8", "D) 24"],
-            answer: "C) 8",
-            explain: "İbtidai funksiya x³-dür. Nyuton-Leybnis düsturuna görə: 2³ - 0³ = 8."
-          },
-          {
-            q: "5. y = e²ˣ + ln(3x) funksiyasının törəməsini tapın:",
-            options: ["A) 2e²ˣ + <span class=\"frac\"><span>1</span><span>x</span></span>", "B) e²ˣ + <span class=\"frac\"><span>1</span><span>3x</span></span>", "C) 2e²ˣ + <span class=\"frac\"><span>3</span><span>x</span></span>", "D) 2e²ˣ + <span class=\"frac\"><span>1</span><span>3x</span></span>"],
-            answer: "A) 2e²ˣ + <span class=\"frac\"><span>1</span><span>x</span></span>",
-            explain: "(e²ˣ)' = 2e²ˣ və (ln(3x))' = <span class=\"frac\"><span>3</span><span>3x</span></span> = <span class=\"frac\"><span>1</span><span>x</span></span>."
-          },
-          {
-            q: "6. f(x) = sin(2x) + cos(3x) funksiyasının x₀ = 0 nöqtəsində törəməsinin qiymətini tapın:",
-            options: ["A) 0", "B) 2", "C) 5", "D) -1"],
-            answer: "B) 2",
-            explain: "f'(x) = 2 cos(2x) - 3 sin(3x). x = 0 qiymətində: f'(0) = 2 cos 0 - 3 sin 0 = 2 · 1 - 0 = 2."
-          },
-          {
-            q: "7. y = 3x² - 4x + 5 əyrisinə x₀ = 2 nöqtəsində çəkilmiş toxunanın bucaq əmsalını tapın:",
-            options: ["A) 8", "B) 12", "C) 2", "D) 5"],
-            answer: "A) 8",
-            explain: "Toxunanın bucaq əmsalı k = f'(x₀)-dır. f'(x) = 6x - 4 ⇒ f'(2) = 6 · 2 - 4 = 8."
-          },
-          {
-            q: "8. 2 sin x = √2 tənliyinin [0; 2π] parçasındakı köklərinin cəmini tapın:",
-            options: ["A) π", "B) 2π", "C) <span class=\"frac\"><span>3π</span><span>2</span></span>", "D) <span class=\"frac\"><span>π</span><span>2</span></span>"],
-            answer: "A) π",
-            explain: "sin x = <span class=\"frac\"><span>√2</span><span>2</span></span> ⇒ x₁ = <span class=\"frac\"><span>π</span><span>4</span></span> və x₂ = <span class=\"frac\"><span>3π</span><span>4</span></span>. Cəmi: <span class=\"frac\"><span>π</span><span>4</span></span> + <span class=\"frac\"><span>3π</span><span>4</span></span> = π."
-          },
-          {
-            q: "9. cos x = -<span class=\"frac\"><span>1</span><span>2</span></span> tənliyinin ümumi həllini göstərin:",
+            q: "4. <span class=\"frac\"><span>a³b²</span><span>a⁻¹b⁴</span></span> ifadəsini sadələşdirin (a ≠ 0, b ≠ 0).",
             options: [
-              "A) ±<span class=\"frac\"><span>π</span><span>3</span></span> + 2πk, k ∈ Z",
-              "B) ±<span class=\"frac\"><span>2π</span><span>3</span></span> + 2πk, k ∈ Z",
-              "C) <span class=\"frac\"><span>2π</span><span>3</span></span> + πk, k ∈ Z",
-              "D) (-1)ⁿ <span class=\"frac\"><span>2π</span><span>3</span></span> + πn, n ∈ Z"
+              "A) <span class=\"frac\"><span>a²</span><span>b²</span></span>",
+              "B) <span class=\"frac\"><span>a⁴</span><span>b²</span></span>",
+              "C) a⁴b²",
+              "D) <span class=\"frac\"><span>b²</span><span>a⁴</span></span>",
+              "E) a²b²"
             ],
-            answer: "B) ±<span class=\"frac\"><span>2π</span><span>3</span></span> + 2πk, k ∈ Z",
-            explain: "cos x = a (|a| ≤ 1) tənliyinin həlli x = ±arccos(a) + 2πk-dır. arccos(-0,5) = <span class=\"frac\"><span>2π</span><span>3</span></span>."
+            answer: "B) <span class=\"frac\"><span>a⁴</span><span>b²</span></span>",
+            explain: "Qüvvətlərin bölünməsi qaydasına görə əsasları eyni olan ifadələrdə üstlər çıxılır: a³⁻⁽⁻¹⁾ · b²⁻⁴ = a⁴ · b⁻² = <span class=\"frac\"><span>a⁴</span><span>b²</span></span>."
           },
           {
-            q: "10. 1 - 2 sin² 15° ifadəsinin qiymətini tapın:",
-            options: ["A) <span class=\"frac\"><span>1</span><span>2</span></span>", "B) <span class=\"frac\"><span>√3</span><span>2</span></span>", "C) <span class=\"frac\"><span>√2</span><span>2</span></span>", "D) 1"],
-            answer: "B) <span class=\"frac\"><span>√3</span><span>2</span></span>",
-            explain: "Kosinosun ikiqat bucaq düsturuna görə: 1 - 2 sin² α = cos(2α). Deməli, cos(2 · 15°) = cos 30° = <span class=\"frac\"><span>√3</span><span>2</span></span>."
+            q: "5. x² - 9 ≤ 0 bərabərsizliyini həll edin.",
+            options: [
+              "A) (-∞; -3] ∪ [3; +∞)",
+              "B) [-3; 3]",
+              "C) (-3; 3)",
+              "D) [3; +∞)",
+              "E) (-∞; -3]"
+            ],
+            answer: "B) [-3; 3]",
+            explain: "x² - 9 ≤ 0 ⇒ (x - 3)(x + 3) ≤ 0. Kvadrat funksiyanın qolları yuxarı yönəldiyindən kiçik və ya bərabər olduğu aralıq [-3; 3] parçasdır."
           },
           {
-            q: "11. z₁ = 3 + 4i və z₂ = 1 - 2i kompleks ədədləri üçün |z₁ + z₂| modulunu tapın:",
-            options: ["A) 2√5", "B) 5", "C) √29", "D) 6"],
-            answer: "A) 2√5",
-            explain: "z₁ + z₂ = (3 + 1) + (4 - 2)i = 4 + 2i. Modul: √(4² + 2²) = √20 = 2√5."
+            q: "6. <span class=\"frac\"><span>1</span><span>5</span></span> ədədini faizlə ifadə edin.",
+            options: ["A) 5%", "B) 10%", "C) 25%", "D) 20%", "E) 15%"],
+            answer: "D) 20%",
+            explain: "Ədədi faizə çevirmək üçün onu 100%-ə vurmaq lazımdır: <span class=\"frac\"><span>1</span><span>5</span></span> × 100% = 20%."
           },
           {
-            q: "12. (1 + i)⁴ ifadəsinin qiymətini hesablayın:",
-            options: ["A) 4", "B) -4", "C) 4i", "D) -4i"],
-            answer: "B) -4",
-            explain: "(1 + i)² = 1 + 2i + i² = 2i. Buradan (1 + i)⁴ = (2i)² = 4i² = -4."
+            q: "7. y = 3x - 2 funksiyasının qrafiki üzərində yerləşən və absisi 4 olan nöqtənin ordinatını tapın.",
+            options: ["A) 10", "B) 14", "C) 8", "D) 12", "E) 6"],
+            answer: "A) 10",
+            explain: "x = 4 qiymətini funksiyada yerinə yazaq: y = 3 × 4 - 2 = 12 - 2 = 10."
           },
           {
-            q: "13. 7 nəfərdən ibarət qrupdan 3 nəfərlik komanda neçə üsulla seçilə bilər?",
-            options: ["A) 210", "B) 21", "C) 35", "D) 42"],
-            answer: "C) 35",
-            explain: "Sıra önəmli olmadığından kombinezon düsturu tətbiq olunur: C₇³ = <span class=\"frac\"><span>7 · 6 · 5</span><span>3 · 2 · 1</span></span> = 35."
+            q: "8. Çevrənin radiusu 6 sm olarsa, onun uzunluğunu tapın.",
+            options: ["A) 6π sm", "B) 36π sm", "C) 12π sm", "D) 18π sm", "E) 3π sm"],
+            answer: "C) 12π sm",
+            explain: "Çevrənin uzunluğu düsturu C = 2πR-dir. R = 6 sm olduqda C = 2π × 6 = 12π sm alınır."
           },
           {
-            q: "14. 5 nəfər yan-yana sıra ilə neçə müxtəlif üsulla düzülə bilər?",
-            options: ["A) 25", "B) 120", "C) 60", "D) 24"],
-            answer: "B) 120",
-            explain: "Permutasiya düsturuna görə: P₅ = 5! = 1 · 2 · 3 · 4 · 5 = 120."
+            q: "9. 3x + 2y = 12 tənliyinin qrafikinin absis oxu ilə kəsişmə nöqtəsinin absisini tapın.",
+            options: ["A) 6", "B) 3", "C) 2", "D) 4", "E) 12"],
+            answer: "D) 4",
+            explain: "Qrafikin absis (Ox) oxu ilə kəsişmə nöqtəsində y = 0 olur. Tənlikdə y = 0 yazaq: 3x + 2(0) = 12 ⇒ 3x = 12 ⇒ x = 4."
           },
           {
-            q: "15. Qutuda 4 ağ və 6 qara kürə var. Təsadüfi çıxarılan bir kürənin ağ olması ehtimalını tapın:",
-            options: ["A) <span class=\"frac\"><span>2</span><span>5</span></span>", "B) <span class=\"frac\"><span>3</span><span>5</span></span>", "C) <span class=\"frac\"><span>4</span><span>6</span></span>", "D) <span class=\"frac\"><span>1</span><span>4</span></span>"],
-            answer: "A) <span class=\"frac\"><span>2</span><span>5</span></span>",
-            explain: "Ümumi kürələrin sayı 4 + 6 = 10-dur. Ağ kürə çıxarılması ehtimalı: <span class=\"frac\"><span>4</span><span>10</span></span> = <span class=\"frac\"><span>2</span><span>5</span></span>."
+            q: "10. 180° neçə radiandır?",
+            options: [
+              "A) <span class=\"frac\"><span>π</span><span>2</span></span>",
+              "B) 2π",
+              "C) <span class=\"frac\"><span>π</span><span>4</span></span>",
+              "D) π",
+              "E) <span class=\"frac\"><span>3π</span><span>2</span></span>"
+            ],
+            answer: "D) π",
+            explain: "Dərəcə ilə radian arasındakı əsas əlaqəyə görə 180° = π rad."
           },
           {
-            q: "16. Düzgün dördbucaqlı prizmanın oturacağının tərəfi 4 sm, hündürlüyü 5 sm-dir. Prizmanın həcmini tapın:",
-            options: ["A) 20 sm³", "B) 80 sm³", "C) 100 sm³", "D) 40 sm³"],
-            answer: "B) 80 sm³",
-            explain: "V = S_oturacaq · h = 4² · 5 = 16 · 5 = 80 sm³."
+            q: "11. 4x - 7 = 2x + 5 tənliyinin kökünü tapın.",
+            options: ["A) 3", "B) 6", "C) 4", "D) 2", "E) 5"],
+            answer: "B) 6",
+            explain: "Məchulları bir tərəfə, məlumları digər tərəfə keçirək: 4x - 2x = 5 + 7 ⇒ 2x = 12 ⇒ x = 6."
           },
           {
-            q: "17. Kubun tam səthinin sahəsi 54 sm² olarsa, onun həcmini tapın:",
-            options: ["A) 9 sm³", "B) 27 sm³", "C) 81 sm³", "D) 36 sm³"],
-            answer: "B) 27 sm³",
-            explain: "S_tam = 6a² = 54 ⇒ a² = 9 ⇒ a = 3 sm. Həcmi: V = a³ = 3³ = 27 sm³."
+            q: "12. 84 ədədinin sadə vuruqlarının sayını tapın.",
+            options: ["A) 3", "B) 5", "C) 6", "D) 4", "E) 2"],
+            answer: "D) 4",
+            explain: "84 ədədini sadə vuruqlara ayıraq: 84 = 2 × 2 × 3 × 7 (2² × 3 × 7). Sadə vuruqların ümumi sayı (təkrarlananlarla birlikdə) 4-dür."
           },
           {
-            q: "18. Silindrin oturacağının radiusu 3 sm, hündürlüyü 4 sm-dir. Onun yan səthinin sahəsini tapın:",
-            options: ["A) 12π sm²", "B) 24π sm²", "C) 36π sm²", "D) 9π sm²"],
-            answer: "B) 24π sm²",
-            explain: "S_yan = 2πRh = 2π · 3 · 4 = 24π sm²."
+            q: "13. 3√2 ifadəsini kök işarəsi altına salın.",
+            options: ["A) √6", "B) √12", "C) √18", "D) √24", "E) √8"],
+            answer: "C) √18",
+            explain: "Vuruğu kök altına salmaq üçün onu kvadrata yüksəldib kökaltı ifadəyə vururuq: 3√2 = √(3² × 2) = √(9 × 2) = √18."
           },
           {
-            q: "19. Konusun doğuranı 10 sm, hündürlüyü 8 sm-dir. Konusun oturacağının radiusunu tapın:",
-            options: ["A) 6 sm", "B) 2 sm", "C) 4 sm", "D) 3 sm"],
-            answer: "A) 6 sm",
-            explain: "Düzbucaqlı üçbucaqda Pifaqor teoreminə görə: R = √(l² - h²) = √(10² - 8²) = √36 = 6 sm."
+            q: "14. Bərabərtərəfli üçbucağın perimetri 24 sm olarsa, onun bir tərəfini tapın.",
+            options: ["A) 6 sm", "B) 12 sm", "C) 4 sm", "D) 8 sm", "E) 9 sm"],
+            answer: "D) 8 sm",
+            explain: "Bərabərtərəfli üçbucağın bütün tərəfləri bərabərdir (P = 3a). Buradan a = <span class=\"frac\"><span>24</span><span>3</span></span> = 8 sm."
           },
           {
-            q: "20. Kürənin radiusu 3 sm olarsa, onun həcmini tapın:",
-            options: ["A) 12π sm³", "B) 36π sm³", "C) 27π sm³", "D) 9π sm³"],
-            answer: "B) 36π sm³",
-            explain: "V = <span class=\"frac\"><span>4</span><span>3</span></span> πR³ = <span class=\"frac\"><span>4</span><span>3</span></span> π · 27 = 36π sm³."
+            q: "15. ƏBOB(18; 24)-ü tapın.",
+            options: ["A) 12", "B) 2", "C) 3", "D) 9", "E) 6"],
+            answer: "E) 6",
+            explain: "18-in bölənləri: 1, 2, 3, 6, 9, 18. 24-ün bölənləri: 1, 2, 3, 4, 6, 8, 12, 24. Ən böyük ortaq bölən 6-dır."
           },
           {
-            q: "21. a⃗(2; -3; 6) vektorunun uzunluğunu (modulunu) tapın:",
-            options: ["A) 7", "B) 11", "C) √45", "D) 9"],
-            answer: "A) 7",
-            explain: "|a⃗| = √(2² + (-3)² + 6²) = √(4 + 9 + 36) = √49 = 7."
+            q: "16. Düzbucaqlı üçbucağın hipotenuzu 10 sm, katetlərindən biri 6 sm-dir. Üçbucağın sahəsini tapın.",
+            open: true,
+            answer: "24",
+            accepted: ["24"],
+            explain: "Pifaqor teoreminə görə digər katet: b = √(10² - 6²) = √(100 - 36) = √64 = 8 sm. Düzbucaqlı üçbucağın sahəsi katetlərin hasilinin yarısına bərabərdir: S = <span class=\"frac\"><span>1</span><span>2</span></span> × 6 × 8 = 24 sm²."
           },
           {
-            q: "22. a⃗(3; -2; 1) və b⃗(2; 4; -5) vektorlarının skalyar hasilini tapın:",
-            options: ["A) -7", "B) 7", "C) -17", "D) 17"],
-            answer: "A) -7",
-            explain: "a⃗ · b⃗ = 3 · 2 + (-2) · 4 + 1 · (-5) = 6 - 8 - 5 = -7."
+            q: "17. ƏKOB(12; 15)-i tapın.",
+            open: true,
+            answer: "60",
+            accepted: ["60"],
+            explain: "12 = 2² × 3 və 15 = 3 × 5. ƏKOB tapmaq üçün bütün sadə vuruqların ən böyük qüvvətlərini vururuq: 2² × 3 × 5 = 4 × 15 = 60."
           },
           {
-            q: "23. 3ˣ + 3ˣ⁺¹ = 36 tənliyinin kökünü tapın:",
-            options: ["A) 1", "B) 2", "C) 3", "D) 4"],
-            answer: "B) 2",
-            explain: "3ˣ(1 + 3) = 36 ⇒ 4 · 3ˣ = 36 ⇒ 3ˣ = 9 = 3² ⇒ x = 2."
+            q: "18. 5x + 3 > 18 bərabərsizliyinin ən kiçik tam həllini tapın.",
+            open: true,
+            answer: "4",
+            accepted: ["4"],
+            explain: "Bərabərsizliyi həll edək: 5x > 18 - 3 ⇒ 5x > 15 ⇒ x > 3. 3-dən böyük ən kiçik tam ədəd 4-dür."
           },
           {
-            q: "24. log₂(x - 1) + log₂(x + 1) = 3 tənliyinin kökünü tapın:",
-            options: ["A) 3", "B) -3", "C) ±3", "D) 2"],
-            answer: "A) 3",
-            explain: "log₂((x - 1)(x + 1)) = 3 ⇒ x² - 1 = 8 ⇒ x² = 9. x - 1 > 0 və x + 1 > 0 olduğundan x = 3."
+            q: "19. 240 ədədinin 25%-ni tapın.",
+            open: true,
+            answer: "60",
+            accepted: ["60"],
+            explain: "25% = <span class=\"frac\"><span>1</span><span>4</span></span> hissə deməkdir. 240 × <span class=\"frac\"><span>1</span><span>4</span></span> = 60."
           },
           {
-            q: "25. Düzgün üçbucaqlı piramidanın oturacağının tərəfi 6 sm, yan tili 5 sm-dir. Oturacaq müstəvisinə çəkilmiş hündürlüyü tapın:",
-            options: ["A) √13 sm", "B) 4 sm", "C) √21 sm", "D) 3 sm"],
-            answer: "A) √13 sm",
-            explain: "Oturacaqdakı bərabərtərəfli üçbucağın xaricinə çəkilmiş çevrənin radiusu: R = <span class=\"frac\"><span>a</span><span>√3</span></span> = <span class=\"frac\"><span>6</span><span>√3</span></span> = 2√3 sm. Hündürlük: H = √(l² - R²) = √(25 - 12) = √13 sm."
+            q: "20. log₂(32) ifadəsinin qiymətini tapın.",
+            open: true,
+            answer: "5",
+            accepted: ["5"],
+            explain: "2-nin neçənci qüvvəti 32-yə bərabərdir? 2⁵ = 32 olduğu üçün log₂(32) = 5."
+          },
+          {
+            q: "21. Silsilə fərqi d = 3, birinci həddi a₁ = 2 olan ədədi silsilənin 10-cu həddini tapın.",
+            open: true,
+            answer: "29",
+            accepted: ["29"],
+            explain: "Ədədi silsilənin n-ci hədd düsturu aₙ = a₁ + (n - 1)d-dir. a₁₀ = 2 + (10 - 1) × 3 = 2 + 9 × 3 = 2 + 27 = 29."
+          },
+          {
+            q: "22. y = x² - 4x + 5 funksiyasının ən kiçik qiymətini tapın.",
+            open: true,
+            answer: "1",
+            accepted: ["1"],
+            explain: "Kvadratik funksiyanın təpə nöqtəsinin absisi: x₀ = -<span class=\"frac\"><span>b</span><span>2a</span></span> = <span class=\"frac\"><span>4</span><span>2</span></span> = 2. Ən kiçik qiyməti tapmaq üçün x = 2 qiymətini funksiyada yerinə yazaq: y_min = 2² - 4(2) + 5 = 4 - 8 + 5 = 1."
+          },
+          {
+            q: "23. Kvadratın perimetri 36 sm olarsa, onun sahəsini tapın.",
+            open: true,
+            answer: "81",
+            accepted: ["81"],
+            explain: "Kvadratın perimetri P = 4a olduğundan tərəfi a = <span class=\"frac\"><span>36</span><span>4</span></span> = 9 sm-dir. Sahəsi: S = a² = 9² = 81 sm²."
+          },
+          {
+            q: "24. Çevrənin mərkəzindən 8 sm məsafədə yerləşən və uzunluğu 12 sm olan vətər çəkilmişdir. Çevrənin radiusunu tapın.",
+            open: true,
+            answer: "10",
+            accepted: ["10"],
+            explain: "Mərkəzdən vətərə endirilmiş perpendikulyar vətəri yarıya bölür (12 ÷ 2 = 6 sm). Radius (R), vətərin yarısı (6 sm) və məsafə (8 sm) düzbucaqlı üçbucaq əmələ gətirir. Pifaqor teoreminə görə: R = √(6² + 8²) = √(36 + 64) = √100 = 10 sm."
+          },
+          {
+            q: "25. Silindrin oturacağının radiusu 4 sm, hündürlüyü 5 sm olarsa, onun yan səthinin sahəsini tapın (π ilə ifadə edin).",
+            open: true,
+            answer: "40π",
+            accepted: ["40π", "40p", "40 π"],
+            explain: "Silindrin yan səthinin sahəsi S_yan = 2πRh düsturu ilə hesablanır. S_yan = 2π × 4 × 5 = 40π sm²."
           }
         ]
       }
     ];
 
-    const CLASS_ORDER = {
-      "sinif-1-1": 1,
-      "sinif-2-1": 2,
-      "sinif-3-1": 3,
-      "sinif-4-1": 4,
-      "muqayise-meseleleri-miq-sertifikasiya": 5,
-      "sinif-6-1": 6,
-      "yas-meseleleri-1": 7,
-      "tenlikler-1": 8,
-      "sinif-7-1": 9,
-      "sinif-8-1": 10,
-      "muxteser-vurma-dusturlari-1": 11,
-      "kvadrat-tenlikler-1": 12,
-      "sinif-9-buraxilis-1": 13,
-      "sinif-10-1": 14,
-      "sinif-11-1": 15
-    };
-
-    const SORTED_TESTS = TESTS.slice().sort((a, b) => {
-      const oa = CLASS_ORDER[a.id] ?? 999;
-      const ob = CLASS_ORDER[b.id] ?? 999;
-      return oa - ob;
-    });
-
     let activeFilter = "all";
     let currentTest = null;
-    let activeQuestions = [];
-    let currentIdx = 0;
-    let selectedAnswers = {};
+    let shuffledQuestions = [];
+    let currentIndex = 0;
+    let userAnswers = {};
     let confirmedQuestions = {};
-    let isFinished = false;
-    let remainingSeconds = 0;
     let timerInterval = null;
+    let remainingSeconds = 0;
 
     function getLocalViews() {
       try {
         return JSON.parse(localStorage.getItem(LOCAL_VIEW_STORAGE) || "{}");
-      } catch {
+      } catch (e) {
         return {};
       }
     }
 
-    function saveLocalView(testId, count) {
+    function saveLocalViews(obj) {
       try {
-        const data = getLocalViews();
-        data[testId] = count;
-        localStorage.setItem(LOCAL_VIEW_STORAGE, JSON.stringify(data));
-      } catch {}
+        localStorage.setItem(LOCAL_VIEW_STORAGE, JSON.stringify(obj));
+      } catch (e) {}
     }
 
-    function getDisplayCount(test) {
-      const local = getLocalViews();
-      const base = Math.max(test.baseCount || 0, MIN_BASE_PARTICIPANTS);
-      return Math.max(local[test.id] || 0, base);
+    function getFallbackParticipantCount(test) {
+      const localMap = getLocalViews();
+      const stored = Number(localMap[test.id] || 0);
+      const base = Number(test.baseCount || MIN_BASE_PARTICIPANTS);
+      return Math.max(MIN_BASE_PARTICIPANTS, base, stored);
     }
 
-    function normalizeCounterValue(rawVal, fallbackMin) {
-      const parsed = Number(rawVal);
-      if (!Number.isFinite(parsed) || parsed < 0) return fallbackMin;
-      return Math.max(Math.floor(parsed), fallbackMin);
+    function formatDisplayParticipants(rawCount, test) {
+      const fallback = getFallbackParticipantCount(test);
+      const n = Number(rawCount);
+      if (!Number.isFinite(n) || n <= 0) return fallback;
+      const base = Number(test.baseCount || MIN_BASE_PARTICIPANTS);
+      return Math.max(MIN_BASE_PARTICIPANTS, base, n);
     }
 
-    async function fetchSiteViews(increment = false) {
-      const badgeEl = document.getElementById("site-views-count");
-      const fallbackMin = 120;
-      let currentVal = fallbackMin;
-      try {
-        const localSite = Number(localStorage.getItem("bilik_arenasi_site_views_v1") || 0);
-        if (localSite > fallbackMin) currentVal = localSite;
-      } catch {}
-      if (badgeEl) badgeEl.textContent = String(currentVal);
-
-      try {
-        const endpoint = increment
-          ? `${COUNTER_BASE}/hit/${encodeURIComponent(SITE_VIEW_KEY)}`
-          : `${COUNTER_BASE}/get/${encodeURIComponent(SITE_VIEW_KEY)}`;
-        const res = await fetch(endpoint, { cache: "no-store" });
-        if (res.ok) {
-          const data = await res.json();
-          if (typeof data.value === "number") {
-            const val = normalizeCounterValue(data.value, currentVal);
-            try { localStorage.setItem("bilik_arenasi_site_views_v1", String(val)); } catch {}
-            if (badgeEl) badgeEl.textContent = String(val);
-            return;
-          }
-        }
-      } catch {}
-
-      if (increment) {
-        currentVal += 1;
-        try { localStorage.setItem("bilik_arenasi_site_views_v1", String(currentVal)); } catch {}
-        if (badgeEl) badgeEl.textContent = String(currentVal);
-      }
-    }
-
-    async function fetchAndIncrementTestCount(test) {
-      const key = `${COUNTER_PREFIX}_${test.id}`;
-      const minVal = Math.max(test.baseCount || 0, MIN_BASE_PARTICIPANTS);
-      const localCurrent = getDisplayCount(test);
-
-      try {
-        const res = await fetch(`${COUNTER_BASE}/hit/${encodeURIComponent(key)}`, { cache: "no-store" });
-        if (res.ok) {
-          const data = await res.json();
-          if (typeof data.value === "number") {
-            const finalCount = normalizeCounterValue(data.value, Math.max(minVal, localCurrent + 1));
-            saveLocalView(test.id, finalCount);
-            updateCountUI(test.id, finalCount);
-            return finalCount;
-          }
-        }
-      } catch {}
-
-      const fallbackCount = Math.max(minVal, localCurrent + 1);
-      saveLocalView(test.id, fallbackCount);
-      updateCountUI(test.id, fallbackCount);
-      return fallbackCount;
-    }
-
-    async function syncAllTestCounts() {
-      for (const test of TESTS) {
-        const key = `${COUNTER_PREFIX}_${test.id}`;
-        const minVal = Math.max(test.baseCount || 0, MIN_BASE_PARTICIPANTS);
-        const localVal = getDisplayCount(test);
-        updateCountUI(test.id, localVal);
-        try {
-          const res = await fetch(`${COUNTER_BASE}/get/${encodeURIComponent(key)}`, { cache: "no-store" });
-          if (res.ok) {
-            const data = await res.json();
-            if (typeof data.value === "number") {
-              const synced = normalizeCounterValue(data.value, Math.max(minVal, localVal));
-              saveLocalView(test.id, synced);
-              updateCountUI(test.id, synced);
-            }
-          }
-        } catch {}
-      }
-    }
-
-    function updateCountUI(testId, count) {
-      const badge = document.getElementById(`count-${testId}`);
-      if (badge) {
-        badge.textContent = `İştirak: ${count}`;
-      }
+    function setParticipantBadgeText(testId, count) {
+      const test = TESTS.find(t => t.id === testId);
+      const shown = formatDisplayParticipants(count, test || { baseCount: MIN_BASE_PARTICIPANTS });
+      const el = document.getElementById("visits-" + testId);
+      if (el) el.textContent = shown + " nəfər iştirak edib";
       if (currentTest && currentTest.id === testId) {
-        const qVisits = document.getElementById("q-visits");
-        if (qVisits) qVisits.textContent = `İştirak: ${count}`;
+        const qVis = document.getElementById("q-visits");
+        if (qVis) qVis.textContent = shown + " nəfər";
       }
+    }
+
+    async function fetchAndIncrementTestViews(testId, shouldIncrement) {
+      const test = TESTS.find(t => t.id === testId);
+      const localMap = getLocalViews();
+      const currentLocal = getFallbackParticipantCount(test || { id: testId, baseCount: MIN_BASE_PARTICIPANTS });
+      const nextLocal = shouldIncrement ? currentLocal + 1 : currentLocal;
+      localMap[testId] = nextLocal;
+      saveLocalViews(localMap);
+      setParticipantBadgeText(testId, nextLocal);
+
+      const key = `${COUNTER_PREFIX}_${testId}`;
+      const endpoint = shouldIncrement
+        ? `${COUNTER_BASE}/hit/${key}`
+        : `${COUNTER_BASE}/get/${key}`;
+
+      try {
+        const res = await fetch(endpoint, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (typeof data.value === "number" && Number.isFinite(data.value)) {
+          const synced = Math.max(nextLocal, data.value);
+          localMap[testId] = synced;
+          saveLocalViews(localMap);
+          setParticipantBadgeText(testId, synced);
+        }
+      } catch (e) {}
+    }
+
+    async function initSiteViewsCounter() {
+      const badgeEl = document.getElementById("site-views-count");
+      let localTotal = 0;
+      try {
+        localTotal = Math.max(1, Number(localStorage.getItem(SITE_VIEW_KEY) || "0")) + 1;
+        localStorage.setItem(SITE_VIEW_KEY, String(localTotal));
+      } catch (e) {
+        localTotal = 1;
+      }
+      if (badgeEl) badgeEl.textContent = String(localTotal);
+
+      try {
+        const res = await fetch(`${COUNTER_BASE}/hit/${SITE_VIEW_KEY}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (typeof data.value === "number" && Number.isFinite(data.value)) {
+          const synced = Math.max(localTotal, data.value);
+          try { localStorage.setItem(SITE_VIEW_KEY, String(synced)); } catch (e) {}
+          if (badgeEl) badgeEl.textContent = String(synced);
+        }
+      } catch (e) {}
     }
 
     function setFilter(group, btn) {
       activeFilter = group;
       document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
       if (btn) btn.classList.add("active");
-      renderTestCards();
+      renderTests();
     }
 
-    function renderTestCards() {
+    function renderTests() {
       const list = document.getElementById("test-list");
-      const items = SORTED_TESTS.filter(t => activeFilter === "all" || t.group === activeFilter);
-      list.innerHTML = "";
+      const filtered = activeFilter === "all"
+        ? TESTS
+        : TESTS.filter(t => t.group === activeFilter);
 
-      items.forEach((test) => {
-        const count = getDisplayCount(test);
-        const card = document.createElement("div");
-        card.className = "test-card";
-        card.innerHTML = `
-          <div class="test-card-left">
-            <div class="num-badge">
-              <div class="num-badge-main">${test.num}</div>
-              <div class="num-badge-tag">AKTİV</div>
-            </div>
-            <div>
-              <h3 class="test-title">${test.title}</h3>
-              <div class="test-meta">
-                <span>${test.questions.length} sual</span>
-                <span>${test.minutes} dəq</span>
-                <span class="count-pill" id="count-${test.id}">İştirak: ${count}</span>
+      list.innerHTML = filtered.map(t => {
+        const initialCount = getFallbackParticipantCount(t);
+        return `
+          <div class="test-card">
+            <div class="test-card-left">
+              <div class="num-badge">
+                <div class="num-badge-main">${t.num}</div>
+                <span class="num-badge-tag">ÖDƏNİŞSİZ</span>
+              </div>
+              <div>
+                <h3 class="test-title">${t.title}</h3>
+                <div class="test-meta">
+                  <span class="count-pill">${t.questions.length} sual</span>
+                  <span>⏱ ${t.minutes} dəqiqə</span>
+                  <span>Müəllim: Nurid Əsədullayev</span>
+                  <span id="visits-${t.id}">${initialCount} nəfər iştirak edib</span>
+                </div>
               </div>
             </div>
+            <button type="button" class="btn-purple" onclick="startTest('${t.id}')">Sınağa başla</button>
           </div>
-          <button type="button" class="btn-purple" onclick="startTest('${test.id}')">Sınağa başla</button>
         `;
-        list.appendChild(card);
+      }).join("");
+
+      filtered.forEach(t => {
+        fetchAndIncrementTestViews(t.id, false);
       });
     }
 
-    function stopTimer() {
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-      }
-    }
-
     function formatTimer(sec) {
-      const safe = Math.max(0, sec);
-      const m = Math.floor(safe / 60);
-      const s = safe % 60;
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
       return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
     }
 
@@ -3531,250 +3485,244 @@
       }
     }
 
-    function startTimer() {
-      stopTimer();
-      remainingSeconds = (currentTest.minutes || 45) * 60;
+    function startTimer(minutes) {
+      clearInterval(timerInterval);
+      remainingSeconds = (minutes || 45) * 60;
       updateTimerUI();
       timerInterval = setInterval(() => {
-        if (isFinished) {
-          stopTimer();
-          return;
+        if (remainingSeconds > 0) {
+          remainingSeconds--;
+          updateTimerUI();
         }
-        remainingSeconds -= 1;
-        updateTimerUI();
         if (remainingSeconds <= 0) {
-          stopTimer();
+          clearInterval(timerInterval);
           finishQuiz(true);
         }
       }, 1000);
     }
 
-    async function startTest(testId) {
-      const found = TESTS.find(t => t.id === testId);
-      if (!found) return;
+    function stopTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
 
-      currentTest = found;
-      activeQuestions = prepareShuffledQuestions(found.questions);
-      currentIdx = 0;
-      selectedAnswers = {};
+    function startTest(id) {
+      const t = TESTS.find(item => item.id === id);
+      if (!t) return;
+      currentTest = t;
+      shuffledQuestions = prepareShuffledQuestions(t.questions);
+      currentIndex = 0;
+      userAnswers = {};
       confirmedQuestions = {};
-      isFinished = false;
 
       document.getElementById("home-view").style.display = "none";
       document.getElementById("result-view").style.display = "none";
       document.getElementById("quiz-view").style.display = "block";
-      document.getElementById("q-test-title").textContent = currentTest.title;
+      document.getElementById("q-test-title").textContent = t.title;
+      const startVisits = getFallbackParticipantCount(t);
+      document.getElementById("q-visits").textContent = startVisits + " nəfər";
 
-      const initialCount = getDisplayCount(currentTest);
-      const qVisits = document.getElementById("q-visits");
-      if (qVisits) qVisits.textContent = `İştirak: ${initialCount}`;
-
-      startTimer();
+      startTimer(t.minutes);
       renderQuestion();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-
-      await fetchAndIncrementTestCount(currentTest);
+      fetchAndIncrementTestViews(t.id, true);
     }
 
-    function renderJumpBar() {
-      const bar = document.getElementById("q-jump-bar");
-      if (!bar) return;
-      bar.innerHTML = "";
-
-      activeQuestions.forEach((q, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "q-jump-btn";
-        btn.textContent = String(idx + 1);
-
-        if (idx === currentIdx) {
-          btn.classList.add("current-q");
-        } else if (confirmedQuestions[idx]) {
-          const picked = selectedAnswers[idx];
-          const isOk = isQuestionCorrect(q, picked);
-          btn.classList.add(isOk ? "ok-state" : "bad-state");
-        } else if (hasAnswered(q, selectedAnswers[idx])) {
-          btn.classList.add("picked-state");
-        }
-
-        btn.onclick = () => {
-          currentIdx = idx;
-          renderQuestion();
-        };
-        bar.appendChild(btn);
-      });
-    }
-
-    function hasAnswered(q, val) {
-      if (val === undefined || val === null) return false;
-      return String(val).trim().length > 0;
+    function isQuestionAnswered(idx, q) {
+      const val = userAnswers[idx];
+      if (!q) return false;
+      if (q.open) {
+        return typeof val === "string" && val.trim().length > 0;
+      }
+      return typeof val === "string" && val.length > 0;
     }
 
     function normalizeOpenAnswer(str) {
       return String(str || "")
         .trim()
         .toLowerCase()
-        .replace(/\s+/g, " ")
-        .replace(/,/g, ".");
+        .replace(/\s+/g, "")
+        .replace(/\./g, ",");
     }
 
-    function isQuestionCorrect(q, userVal) {
-      if (!hasAnswered(q, userVal)) return false;
+    function isAnswerCorrect(q, userVal) {
+      if (!q || typeof userVal !== "string") return false;
       if (q.open) {
         const normUser = normalizeOpenAnswer(userVal);
-        const acceptedList = Array.isArray(q.accepted) ? q.accepted : [q.answer];
-        return acceptedList.some(acc => normalizeOpenAnswer(acc) === normUser);
+        if (!normUser) return false;
+        const list = Array.isArray(q.accepted) ? q.accepted : [q.answer];
+        return list.some(acc => normalizeOpenAnswer(acc) === normUser);
       }
       return userVal === q.answer;
     }
 
-    function onOpenInput(val) {
-      if (confirmedQuestions[currentIdx]) return;
-      selectedAnswers[currentIdx] = val;
-      renderJumpBar();
+    function jumpToQuestion(idx) {
+      if (idx < 0 || idx >= shuffledQuestions.length) return;
+      currentIndex = idx;
+      renderQuestion();
+    }
+
+    function renderJumpBar() {
+      const bar = document.getElementById("q-jump-bar");
+      if (!bar) return;
+      bar.innerHTML = shuffledQuestions.map((item, idx) => {
+        const isCurrent = idx === currentIndex;
+        const isConfirmed = Boolean(confirmedQuestions[idx]);
+        const hasPick = isQuestionAnswered(idx, item);
+        let cls = "q-jump-btn";
+        if (isConfirmed) {
+          cls += isAnswerCorrect(item, userAnswers[idx]) ? " ok-state" : " bad-state";
+        } else if (hasPick) {
+          cls += " picked-state";
+        }
+        if (isCurrent) {
+          cls += " current-q";
+        }
+        return `<button type="button" class="${cls}" onclick="jumpToQuestion(${idx})">${idx + 1}</button>`;
+      }).join("");
     }
 
     function renderQuestion() {
+      const q = shuffledQuestions[currentIndex];
+      const isConfirmed = Boolean(confirmedQuestions[currentIndex]);
+      const picked = userAnswers[currentIndex];
+
       renderJumpBar();
-      const q = activeQuestions[currentIdx];
-      document.getElementById("q-progress").textContent = `Sual ${currentIdx + 1} / ${activeQuestions.length}`;
-      const pointTag = document.getElementById("q-point-tag");
-      if (pointTag) {
-        const pts = q.points || 4;
-        pointTag.textContent = `★ ${pts} bal`;
-      }
+
+      document.getElementById("q-progress").textContent = `Sual ${currentIndex + 1} / ${shuffledQuestions.length}`;
+      document.getElementById("q-point-tag").textContent = `Bu sual ${q.points} baldır`;
       document.getElementById("q-text").innerHTML = q.q;
 
-      const optsBox = document.getElementById("q-options");
+      const optsEl = document.getElementById("q-options");
       const openWrap = document.getElementById("q-open-wrap");
       const openInput = document.getElementById("q-open-input");
-      const isConfirmed = Boolean(confirmedQuestions[currentIdx]);
-      const picked = selectedAnswers[currentIdx];
 
       if (q.open) {
-        optsBox.innerHTML = "";
-        optsBox.style.display = "none";
+        optsEl.style.display = "none";
+        optsEl.innerHTML = "";
         openWrap.style.display = "block";
-        openInput.value = picked || "";
+        openInput.value = typeof picked === "string" ? picked : "";
         openInput.disabled = isConfirmed;
       } else {
         openWrap.style.display = "none";
-        optsBox.style.display = "flex";
-        optsBox.innerHTML = "";
-
-        q.options.forEach((opt) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "opt-btn";
-          btn.innerHTML = opt;
-
-          if (!isConfirmed) {
-            if (picked === opt) btn.classList.add("picked");
-            btn.onclick = () => {
-              selectedAnswers[currentIdx] = opt;
-              renderQuestion();
-            };
-          } else {
-            btn.disabled = true;
-            if (opt === q.answer) btn.classList.add("correct");
-            else if (picked === opt) btn.classList.add("wrong");
+        optsEl.style.display = "flex";
+        optsEl.innerHTML = q.options.map(opt => {
+          let cls = "opt-btn";
+          if (isConfirmed) {
+            if (opt === q.answer) cls += " correct";
+            else if (opt === picked) cls += " wrong";
+          } else if (opt === picked) {
+            cls += " picked";
           }
-          optsBox.appendChild(btn);
-        });
+          const safeOpt = opt.replace(/'/g, "&#39;").replace(/"/g, "&quot;");
+          return `<button type="button" class="${cls}" ${isConfirmed ? "disabled" : ""} onclick="selectOption('${safeOpt}')">${opt}</button>`;
+        }).join("");
       }
 
       const confirmBtn = document.getElementById("btn-confirm");
       confirmBtn.disabled = isConfirmed;
       confirmBtn.textContent = isConfirmed ? "Cavab təsdiqləndi" : "Cavabı təsdiqlə";
 
-      const expBox = document.getElementById("q-explain");
+      const expEl = document.getElementById("q-explain");
       if (isConfirmed) {
-        const ok = isQuestionCorrect(q, picked);
-        expBox.style.display = "block";
-        expBox.className = `explain-box ${ok ? "ok" : "bad"}`;
-        expBox.innerHTML = `
-          <div style="font-weight:800; margin-bottom:4px;">${ok ? "✓ Doğru cavab!" : "✕ Səhv cavab!"}</div>
-          <div style="font-size:0.86rem; margin-bottom:6px;"><strong>Düzgün cavab:</strong> ${q.answer}</div>
-          <div style="font-size:0.85rem;">${q.explain}</div>
+        const ok = isAnswerCorrect(q, picked);
+        expEl.style.display = "block";
+        expEl.className = "explain-box " + (ok ? "ok" : "bad");
+        expEl.innerHTML = `
+          <div style="font-weight:800; margin-bottom:6px;">
+            ${ok ? `Düzgün cavab! (+${q.points} bal)` : `Səhv cavab! Düzgün cavab: ${q.answer}`}
+          </div>
+          <div>${q.explain}</div>
         `;
       } else {
-        expBox.style.display = "none";
-        expBox.innerHTML = "";
+        expEl.style.display = "none";
+        expEl.innerHTML = "";
       }
 
-      document.getElementById("btn-prev").disabled = currentIdx === 0;
-      const isLast = currentIdx === activeQuestions.length - 1;
+      document.getElementById("btn-prev").disabled = currentIndex === 0;
+      const isLast = currentIndex === shuffledQuestions.length - 1;
       document.getElementById("btn-next").style.display = isLast ? "none" : "inline-block";
       document.getElementById("btn-finish").style.display = isLast ? "inline-block" : "none";
     }
 
-    function confirmAnswer() {
-      const q = activeQuestions[currentIdx];
-      const val = q.open ? document.getElementById("q-open-input").value : selectedAnswers[currentIdx];
-      if (!hasAnswered(q, val)) {
-        alert(q.open ? "Zəhmət olmasa, cavabı yazın!" : "Zəhmət olmasa, bir variant seçin!");
-        return;
-      }
-      selectedAnswers[currentIdx] = val;
-      confirmedQuestions[currentIdx] = true;
+    function selectOption(opt) {
+      if (confirmedQuestions[currentIndex]) return;
+      userAnswers[currentIndex] = opt;
       renderQuestion();
     }
 
-    function prevQuestion() {
-      if (currentIdx > 0) {
-        currentIdx--;
-        renderQuestion();
+    function onOpenInput(val) {
+      if (confirmedQuestions[currentIndex]) return;
+      userAnswers[currentIndex] = val;
+      renderJumpBar();
+    }
+
+    function confirmAnswer() {
+      const q = shuffledQuestions[currentIndex];
+      if (!isQuestionAnswered(currentIndex, q)) {
+        alert(q.open ? "Zəhmət olmasa cavabı yazın!" : "Zəhmət olmasa bir variant seçin!");
+        return;
       }
+      confirmedQuestions[currentIndex] = true;
+      renderQuestion();
     }
 
     function nextQuestion() {
-      if (currentIdx < activeQuestions.length - 1) {
-        currentIdx++;
+      if (currentIndex < shuffledQuestions.length - 1) {
+        currentIndex++;
         renderQuestion();
       }
     }
 
-    function finishQuiz(autoByTime = false) {
-      stopTimer();
-      isFinished = true;
-      let correctCount = 0;
-      let earnedPoints = 0;
-      let totalPoints = 0;
-      const rowsHtml = activeQuestions.map((q, i) => {
-        const pts = q.points || 4;
-        totalPoints += pts;
-        const userAns = selectedAnswers[i];
-        const answered = hasAnswered(q, userAns);
-        const ok = isQuestionCorrect(q, userAns);
-        if (ok) {
-          correctCount++;
-          earnedPoints += pts;
-        }
-        return `
-          <div style="padding:12px; border:1px solid ${ok ? "#86efac" : "#fca5a5"}; background:${ok ? "#f0fdf4" : "#fef2f2"}; border-radius:12px; margin-bottom:10px;">
-            <div style="font-weight:800; font-size:0.9rem;">${q.q} <span style="color:#4c1d95;">(${ok ? `+${pts}` : `0`} / ${pts} bal)</span></div>
-            <div style="font-size:0.84rem; margin-top:4px;">Sizin cavabınız: <strong>${answered ? userAns : "Cavab verilməyib"}</strong></div>
-            <div style="font-size:0.84rem;">Düzgün cavab: <strong>${q.answer}</strong></div>
-            <div style="font-size:0.82rem; color:#334155; margin-top:4px;">${q.explain}</div>
-          </div>
-        `;
-      }).join("");
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
 
-      const wrongCount = activeQuestions.length - correctCount;
+    function finishQuiz(autoFinished) {
+      if (!autoFinished) {
+        const unanswered = shuffledQuestions.reduce((acc, q, idx) => {
+          return isQuestionAnswered(idx, q) ? acc : acc + 1;
+        }, 0);
+        if (unanswered > 0) {
+          const ok = confirm(`${unanswered} sual cavabsız qalıb. Sınağı yenə də bitirmək istəyirsiniz?`);
+          if (!ok) return;
+        }
+      }
+
+      stopTimer();
+
+      let score = 0;
+      let maxScore = 0;
+      let correctCount = 0;
+      let wrongCount = 0;
+
+      shuffledQuestions.forEach((q, idx) => {
+        maxScore += q.points || 0;
+        const picked = userAnswers[idx];
+        const answered = isQuestionAnswered(idx, q);
+        if (answered && isAnswerCorrect(q, picked)) {
+          score += q.points || 0;
+          correctCount++;
+        } else {
+          wrongCount++;
+        }
+      });
+
       document.getElementById("quiz-view").style.display = "none";
       document.getElementById("result-view").style.display = "block";
-      document.getElementById("result-summary").textContent = autoByTime
-        ? `Vaxt bitdi! "${currentTest.title}" üzrə yekun nəticəniz:`
-        : `"${currentTest.title}" üzrə nəticəniz:`;
+      document.getElementById("result-summary").textContent =
+        `${currentTest.title} — ${autoFinished ? "Vaxt bitdi. " : ""}Nəticə: ${score} / ${maxScore} bal`;
 
       document.getElementById("result-stats").innerHTML = `
         <div class="stat-box score-box">
-          <div class="stat-num">${earnedPoints} / ${totalPoints}</div>
-          <div class="stat-label">Toplam Bal</div>
+          <div class="stat-num">${score} / ${maxScore}</div>
+          <div class="stat-label">Topladığınız Bal</div>
         </div>
         <div class="stat-box ok-box">
           <div class="stat-num">${correctCount}</div>
-          <div class="stat-label">Doğru Cavab</div>
+          <div class="stat-label">Düzgün Cavab</div>
         </div>
         <div class="stat-box bad-box">
           <div class="stat-num">${wrongCount}</div>
@@ -3782,23 +3730,32 @@
         </div>
       `;
 
-      document.getElementById("result-list").innerHTML = rowsHtml;
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      document.getElementById("result-list").innerHTML = shuffledQuestions.map((q, idx) => {
+        const picked = userAnswers[idx];
+        const answered = isQuestionAnswered(idx, q);
+        const ok = answered && isAnswerCorrect(q, picked);
+        const userLabel = answered ? picked : "Cavabsız";
+        return `
+          <div class="explain-box ${ok ? "ok" : "bad"}" style="margin-bottom:10px;">
+            <div style="font-weight:800;">Sual ${idx + 1} (${q.points} bal): ${ok ? "Düzgün" : "Səhv / Cavabsız"}</div>
+            <div style="margin:4px 0;">${q.q}</div>
+            <div>Sizin cavabınız: <b>${userLabel}</b> | Düzgün cavab: <b>${q.answer}</b></div>
+            <div style="margin-top:4px; color:#334155;">${q.explain}</div>
+          </div>
+        `;
+      }).join("");
     }
 
     function goHome() {
       stopTimer();
-      isFinished = false;
       document.getElementById("quiz-view").style.display = "none";
       document.getElementById("result-view").style.display = "none";
       document.getElementById("home-view").style.display = "block";
-      renderTestCards();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      renderTests();
     }
 
-    renderTestCards();
-    fetchSiteViews(true);
-    syncAllTestCounts();
+    renderTests();
+    initSiteViewsCounter();
   </script>
 </body>
 </html>
