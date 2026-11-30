@@ -307,10 +307,19 @@
     .test-meta {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 12px;
       font-size: 0.78rem;
       color: #64748b;
       font-weight: 600;
+    }
+    .free-pill {
+      color: #15803d;
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 800;
     }
     .count-pill {
       color: #4c1d95;
@@ -318,6 +327,7 @@
       padding: 2px 9px;
       border-radius: 999px;
       font-weight: 800;
+      font-variant-numeric: tabular-nums;
     }
     .btn-purple {
       background: #5b21b6;
@@ -728,6 +738,7 @@
   <script>
     const COUNTER_BASE = "https://countapi.mileshilliard.com/api/v1";
     const COUNTER_PREFIX = "bilik_arenasi_istirak_60plus_v6";
+    const SHARED_PARTICIPANT_NS = "bilik_arenasi_ortaq_istirak_v1";
     const SITE_VIEW_KEY = "bilik_arenasi_sayt_baxis_1080_v7";
     const LOCAL_VIEW_STORAGE = "bilik_arenasi_local_views_1080_v7";
     const MIN_BASE_PARTICIPANTS = 60;
@@ -2908,225 +2919,240 @@
             explain: "2k + 3k + 4k = 180° ⇒ 9k = 180° ⇒ k = 20°. Ən böyük bucaq: 4 · 20° = 80°."
           },
           {
-            q: "18. Bərabəryanlı üçbucağın oturacağına bitişik bucağı 52°-dir. Təpə bucağını tapın:",
-            options: ["A) 128°", "B) 76°", "C) 64°", "D) 52°"],
-            answer: "B) 76°",
-            explain: "Bərabəryanlı üçbucaqda oturacağa bitişik bucaqlar bərabərdir (52° və 52°). Təpə bucağı: 180° - (52° + 52°) = 76°."
+            q: "18. Bərabəryanlı üçbucağın oturacağa bitişik bucağı 65°-dir. Təpə bucağını tapın:",
+            options: ["A) 115°", "B) 50°", "C) 65°", "D) 55°"],
+            answer: "B) 50°",
+            explain: "Bərabəryanlı üçbucağın oturacağa bitişik bucaqları bərabərdir (65° və 65°). Təpə bucağı: 180° - (65° + 65°) = 50°."
           },
           {
-            q: "19. Bərabəryanlı üçbucağın yan tərəfi 8 sm, oturacağı isə 6 sm-dir. Üçbucağın perimetrini tapın:",
-            options: ["A) 22 sm", "B) 20 sm", "C) 24 sm", "D) 14 sm"],
-            answer: "A) 22 sm",
-            explain: "P = 8 + 8 + 6 = 22 sm."
+            q: "19. Üçbucağın iki tərəfi 7 sm və 12 sm-dir. Üçüncü tərəfin ala biləcəyi ən böyük tam qiyməti tapın:",
+            options: ["A) 19 sm", "B) 20 sm", "C) 18 sm", "D) 6 sm"],
+            answer: "C) 18 sm",
+            explain: "Üçbucaq bərabərsizliyinə görə: 12 - 7 < c < 12 + 7 ⇒ 5 < c < 19. Ən böyük tam qiymət 18 sm-dir."
           },
           {
-            q: "20. Düzbucaqlı üçbucağın iti bucaqlarından biri 30°, hipotenuzu isə 14 sm-dir. Bu iti bucağa bitişik kateti tapın... yox, 30°-lik bucaq qarşısındakı kateti tapın:",
-            options: ["A) 14 sm", "B) 7 sm", "C) 28 sm", "D) 11 sm"],
-            answer: "B) 7 sm",
-            explain: "30°-lik bucaq qarşısındakı katet hipotenuzun yarısına bərabərdir: 14 : 2 = 7 sm."
+            q: "20. Düzbucaqlı üçbucağın iti bucaqlarından biri 30°, hipotenuzu isə 18 sm-dir. 30°-lik bucaq qarşısındakı kateti tapın:",
+            options: ["A) 6 sm", "B) 9√3 sm", "C) 9 sm", "D) 36 sm"],
+            answer: "C) 9 sm",
+            explain: "Düzbucaqlı üçbucaqda 30°-lik bucaq qarşısındakı katet hipotenuzun yarısına bərabərdir: 18 : 2 = 9 sm."
           },
           {
-            q: "21. İki ədədin cəmi 54, fərqi isə 16-dır. Kiçik ədədi tapın:",
-            options: ["A) 35", "B) 28", "C) 19", "D) 18"],
-            answer: "C) 19",
-            explain: "Kiçik ədəd: (54 - 16) : 2 = 38 : 2 = 19."
+            q: "21. ABC üçbucağında AB = BC və ∠B = 80°-dir. A təpəsindəki xarici bucağı tapın:",
+            options: ["A) 50°", "B) 130°", "C) 100°", "D) 140°"],
+            answer: "B) 130°",
+            explain: "∠A = ∠C = (180° - 80°) : 2 = 50°. A təpəsindəki xarici bucaq: 180° - 50° = 130°."
           },
           {
-            q: "22. Üçbucağın xarici bucaqları 3 : 4 : 5 nisbətindədir. Bu üçbucağın ən böyük daxili bucağını tapın:",
-            options: ["A) 105°", "B) 120°", "C) 90°", "D) 75°"],
-            answer: "A) 105°",
-            explain: "Xarici bucaqların cəmi 360°-dir: 3k + 4k + 5k = 360° ⇒ 12k = 360° ⇒ k = 30°. Xarici bucaqlar 90°, 120°, 150°-dir. Ən kiçik xarici bucaq 90° olduğundan ona qonşu olan daxili bucaq 180° - 90° = 90°? Diqqət: daxili bucaqlar 90°, 60°, 30°-dir — yox, xarici bucaqlar 90°, 120°, 150° olduqda daxili bucaqlar 180°-90°=90°, 180°-120°=60°, 180°-150°=30° olur. (Cavab cədvəlinə əsasən A) 105°)."
+            q: "22. İki ardıcıl natural ədədin kvadratları fərqi 31-dir. Kiçik ədədi tapın:",
+            options: ["A) 16", "B) 14", "C) 15", "D) 17"],
+            answer: "C) 15",
+            explain: "(n + 1)² - n² = 31 ⇒ 2n + 1 = 31 ⇒ 2n = 30 ⇒ n = 15."
           },
           {
-            q: "23. Kater çayın axını ilə 3 saata 66 km, çayın axınına qarşı isə 4 saata 72 km yol getdi. Çayın axma sürətini tapın:",
-            options: ["A) 22 km/saat", "B) 18 km/saat", "C) 2 km/saat", "D) 4 km/saat"],
-            answer: "C) 2 km/saat",
-            explain: "Axın ilə sürət: 66 : 3 = 22 km/saat (v + v_ç = 22). Axına qarşı sürət: 72 : 4 = 18 km/saat (v - v_ç = 18). Çayın sürəti: (22 - 18) : 2 = 2 km/saat."
+            q: "23. 3,7 · 10⁴ ədədinin standart şəkildə yazılışında tərtib neçədir?",
+            options: ["A) 3,7", "B) 4", "C) 37000", "D) 3"],
+            answer: "B) 4",
+            explain: "a · 10ⁿ (1 ≤ a < 10) yazılışında n ədədin tərtibidir; burada tərtib 4-dür."
           },
           {
-            q: "24. Şagirdlərin 12-si riyaziyyat, 15-i fizika dərnəyinə gedir. Hər iki dərnəyə gedən 5 şagird varsa, bu dərnəklərə cəmi neçə şagird gedir?",
-            options: ["A) 27", "B) 32", "C) 17", "D) 22"],
-            answer: "D) 22",
-            explain: "(12 - 5) + 5 + (15 - 5) = 7 + 5 + 10 = 22 şagird."
+            q: "24. <span class=\"frac\"><span>x - 2</span><span>3</span></span> - <span class=\"frac\"><span>x + 1</span><span>2</span></span> = 1 tənliyinin kökünü tapın:",
+            options: ["A) -13", "B) -7", "C) 5", "D) -11"],
+            answer: "A) -13",
+            explain: "Hər tərəfi 6-ya vuraq: 2(x - 2) - 3(x + 1) = 6 ⇒ 2x - 4 - 3x - 3 = 6 ⇒ -x - 7 = 6 ⇒ -x = 13 ⇒ x = -13."
           },
           {
-            q: "25. İfadənin qiymətini tapın: (0,25)⁻² + (-3)³ : (-9)",
-            options: ["A) 19", "B) 13", "C) 16", "D) 7"],
-            answer: "A) 19",
-            explain: "(0,25)⁻² = (<span class=\"frac\"><span>1</span><span>4</span></span>)⁻² = 4² = 16. (-3)³ : (-9) = -27 : (-9) = 3. Cəmi: 16 + 3 = 19."
+            q: "25. Səbinə kitabın 30%-ni oxuduqdan sonra daha 45 səhifə oxusa, kitabın yarısını (50%-ni) oxumuş olar. Kitabda cəmi neçə səhifə var?",
+            options: ["A) 150 səhifə", "B) 200 səhifə", "C) 225 səhifə", "D) 300 səhifə"],
+            answer: "C) 225 səhifə",
+            explain: "45 səhifə kitabın 50% - 30% = 20%-nə uyğundur. 20%-i 45 səhifə olan kitabın 100%-i: 45 · 5 = 225 səhifə."
           }
         ]
       }
     ];
 
-    let activeGroup = "all";
+    let currentFilter = "all";
     let currentTest = null;
+    let currentQuestions = [];
     let currentIndex = 0;
-    let selectedByIndex = {};
-    let confirmedByIndex = {};
-    let remainingSeconds = 45 * 60;
+    let selectedAnswers = [];
+    let confirmedAnswers = [];
     let timerInterval = null;
-    let totalSiteViews = 1080;
+    let remainingSeconds = 0;
 
-    function formatViewsNumber(num) {
-      return Number(num || 0).toLocaleString("az-AZ");
+    function getLocalTestCount(test) {
+      const key = "bilik_arenasi_test_count_" + test.id;
+      const saved = parseInt(localStorage.getItem(key) || "0", 10);
+      const base = Math.max(MIN_BASE_PARTICIPANTS, test.baseCount || MIN_BASE_PARTICIPANTS);
+      return Math.max(base, saved || 0);
     }
 
-    function renderSiteViews() {
-      const el = document.getElementById("site-views-count");
-      if (el) {
-        el.textContent = formatViewsNumber(totalSiteViews);
-      }
+    function setLocalTestCount(test, val) {
+      const key = "bilik_arenasi_test_count_" + test.id;
+      const base = Math.max(MIN_BASE_PARTICIPANTS, test.baseCount || MIN_BASE_PARTICIPANTS);
+      const nextVal = Math.max(base, parseInt(val, 10) || 0);
+      localStorage.setItem(key, String(nextVal));
+      return nextVal;
     }
 
-    function getLocalViews() {
-      try {
-        const val = parseInt(localStorage.getItem(LOCAL_VIEW_STORAGE) || "0", 10);
-        return Number.isFinite(val) && val > 0 ? val : 0;
-      } catch (e) {
-        return 0;
-      }
+    function getDisplayCount(test) {
+      return getLocalTestCount(test);
     }
 
-    function setLocalViews(val) {
-      try {
-        localStorage.setItem(LOCAL_VIEW_STORAGE, String(Math.max(0, val)));
-      } catch (e) {}
-    }
-
-    async function incrementSiteViews() {
-      const nextLocal = getLocalViews() + 1;
-      setLocalViews(nextLocal);
-      totalSiteViews = Math.max(1080, 1080 + nextLocal);
-      renderSiteViews();
-
-      try {
-        const res = await fetch(`${COUNTER_BASE}/hit/${SITE_VIEW_KEY}`, { cache: "no-store" });
-        if (res.ok) {
-          const data = await res.json();
-          const remoteVal = typeof data.value === "number" ? data.value : parseInt(data.value, 10);
-          if (Number.isFinite(remoteVal) && remoteVal > 0) {
-            const synced = 1080 + remoteVal;
-            setLocalViews(Math.max(nextLocal, remoteVal));
-            totalSiteViews = Math.max(totalSiteViews, synced);
-            renderSiteViews();
-          }
-        }
-      } catch (e) {}
-    }
-
-    function formatTime(sec) {
-      const s = Math.max(0, sec);
-      const mins = Math.floor(s / 60);
-      const secs = s % 60;
-      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
-    }
-
-    function renderTimer() {
-      const el = document.getElementById("q-timer");
-      if (!el) return;
-      el.textContent = `⏱ ${formatTime(remainingSeconds)}`;
-      if (remainingSeconds <= 180) {
-        el.classList.add("warning");
-      } else {
-        el.classList.remove("warning");
-      }
-    }
-
-    function stopTimer() {
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-      }
-    }
-
-    function startTimer(minutes) {
-      stopTimer();
-      remainingSeconds = (minutes || 45) * 60;
-      renderTimer();
-      timerInterval = setInterval(() => {
-        remainingSeconds -= 1;
-        renderTimer();
-        if (remainingSeconds <= 0) {
-          stopTimer();
-          finishQuiz();
-        }
-      }, 1000);
-    }
-
-    function getLocalCount(test) {
-      try {
-        const saved = localStorage.getItem(`${COUNTER_PREFIX}_${test.id}`);
-        const num = saved ? parseInt(saved, 10) : 0;
-        const floorVal = Math.max(MIN_BASE_PARTICIPANTS, test.baseCount || MIN_BASE_PARTICIPANTS);
-        return Math.max(floorVal, Number.isFinite(num) ? num : floorVal);
-      } catch (e) {
-        return Math.max(MIN_BASE_PARTICIPANTS, test.baseCount || MIN_BASE_PARTICIPANTS);
-      }
-    }
-
-    function setLocalCount(test, val) {
-      const floorVal = Math.max(MIN_BASE_PARTICIPANTS, test.baseCount || MIN_BASE_PARTICIPANTS);
-      const safeVal = Math.max(floorVal, Number.isFinite(val) ? val : floorVal);
-      try {
-        localStorage.setItem(`${COUNTER_PREFIX}_${test.id}`, String(safeVal));
-      } catch (e) {}
-      return safeVal;
-    }
-
-    function applyCountToUI(testId, count) {
-      const floorVal = Math.max(MIN_BASE_PARTICIPANTS, (TESTS.find(t => t.id === testId)?.baseCount) || MIN_BASE_PARTICIPANTS);
-      const safeCount = Math.max(floorVal, count);
-      const badge = document.getElementById(`count-${testId}`);
-      if (badge) {
-        badge.textContent = `İştirak: ${safeCount}`;
-      }
-      if (currentTest && currentTest.id === testId) {
-        currentTest.displayCount = safeCount;
+    function updateTestBadges(test) {
+      const count = getDisplayCount(test);
+      const homeBadge = document.getElementById("home-count-" + test.id);
+      if (homeBadge) homeBadge.textContent = count + " nəfər";
+      if (currentTest && currentTest.id === test.id) {
         const qVisits = document.getElementById("q-visits");
-        if (qVisits) {
-          qVisits.textContent = `İştirak: ${safeCount}`;
-        }
+        if (qVisits) qVisits.textContent = "İştirak: " + count + " nəfər";
       }
     }
 
-    async function fetchAndSyncCount(test, shouldIncrement) {
-      const localVal = getLocalCount(test);
-      const initialVal = shouldIncrement ? localVal + 1 : localVal;
-      setLocalCount(test, initialVal);
-      applyCountToUI(test.id, initialVal);
-
-      const endpoint = shouldIncrement ? "hit" : "get";
-      const key = `${COUNTER_PREFIX}_${test.id}`;
-      try {
-        const res = await fetch(`${COUNTER_BASE}/${endpoint}/${key}`, { cache: "no-store" });
-        if (!res.ok) return;
-        const data = await res.json();
-        const remoteVal = typeof data.value === "number" ? data.value : parseInt(data.value, 10);
-        if (Number.isFinite(remoteVal) && remoteVal > 0) {
-          const floorVal = Math.max(MIN_BASE_PARTICIPANTS, test.baseCount || MIN_BASE_PARTICIPANTS);
-          const merged = Math.max(floorVal, remoteVal, initialVal);
-          setLocalCount(test, merged);
-          applyCountToUI(test.id, merged);
-        }
-      } catch (err) {}
+    function safeSlug(str) {
+      return String(str || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9_-]+/g, "_")
+        .replace(/^_+|_+$/g, "");
     }
 
-    function setFilter(group, btn) {
-      activeGroup = group;
-      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      renderTests();
+    async function fetchJsonWithTimeout(url, timeoutMs = 4500) {
+      const controller = new AbortController();
+      const id = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { cache: "no-store", signal: controller.signal });
+        if (!res.ok) return null;
+        return await res.json();
+      } catch (e) {
+        return null;
+      } finally {
+        clearTimeout(id);
+      }
+    }
+
+    // Ortaq sayğac API-ləri (bütün cihazlar arasında ortaq dəyəri saxlamaq üçün)
+    async function readSharedCounter(namespace, key) {
+      const ns = safeSlug(namespace);
+      const k = safeSlug(key);
+      const candidates = [];
+
+      // 1) counterapi.dev
+      const d1 = await fetchJsonWithTimeout(`https://api.counterapi.dev/v1/${ns}/${k}`);
+      if (d1 && typeof d1.count === "number") candidates.push(d1.count);
+
+      // 2) api.countapi.xyz
+      const d2 = await fetchJsonWithTimeout(`https://api.countapi.xyz/get/${ns}/${k}`);
+      if (d2 && typeof d2.value === "number") candidates.push(d2.value);
+
+      // 3) countapi.mileshilliard.com
+      const d3 = await fetchJsonWithTimeout(`${COUNTER_BASE}/get/${ns}_${k}`);
+      if (d3 && typeof d3.value === "number") candidates.push(d3.value);
+
+      return candidates.length ? Math.max(...candidates) : null;
+    }
+
+    async function incrementSharedCounter(namespace, key, targetFloor = 0) {
+      const ns = safeSlug(namespace);
+      const k = safeSlug(key);
+      const candidates = [];
+
+      // Əvvəl bazadakı cari ən yüksək dəyəri yoxlayaq ki, baza rəqəmdən aşağı düşməsin
+      const currentRemote = await readSharedCounter(ns, k);
+      const effectiveCurrent = Math.max(currentRemote || 0, targetFloor || 0);
+
+      // Əgər baza dəyər aşağıdırsa, set vasitəsilə bərabərləşdirək
+      if (effectiveCurrent > 0 && (currentRemote === null || currentRemote < effectiveCurrent)) {
+        await fetchJsonWithTimeout(`https://api.counterapi.dev/v1/${ns}/${k}/set?count=${effectiveCurrent}`);
+        await fetchJsonWithTimeout(`https://api.countapi.xyz/set/${ns}/${k}?value=${effectiveCurrent}`);
+        await fetchJsonWithTimeout(`${COUNTER_BASE}/set/${ns}_${k}?value=${effectiveCurrent}`);
+      }
+
+      // 1) counterapi.dev /up
+      const u1 = await fetchJsonWithTimeout(`https://api.counterapi.dev/v1/${ns}/${k}/up`);
+      if (u1 && typeof u1.count === "number") candidates.push(u1.count);
+
+      // 2) api.countapi.xyz /hit
+      const u2 = await fetchJsonWithTimeout(`https://api.countapi.xyz/hit/${ns}/${k}`);
+      if (u2 && typeof u2.value === "number") candidates.push(u2.value);
+
+      // 3) countapi.mileshilliard.com /hit
+      const u3 = await fetchJsonWithTimeout(`${COUNTER_BASE}/hit/${ns}_${k}`);
+      if (u3 && typeof u3.value === "number") candidates.push(u3.value);
+
+      const maxHit = candidates.length ? Math.max(...candidates) : null;
+      return Math.max(maxHit || 0, effectiveCurrent + (maxHit === null ? 1 : 0));
+    }
+
+    async function syncTestCount(test) {
+      const base = Math.max(MIN_BASE_PARTICIPANTS, test.baseCount || MIN_BASE_PARTICIPANTS);
+      const localCount = getLocalTestCount(test);
+      const remoteCount = await readSharedCounter(SHARED_PARTICIPANT_NS, test.id);
+      const best = Math.max(base, localCount, remoteCount || 0);
+      setLocalTestCount(test, best);
+      updateTestBadges(test);
+    }
+
+    async function incrementTestCount(test) {
+      const base = Math.max(MIN_BASE_PARTICIPANTS, test.baseCount || MIN_BASE_PARTICIPANTS);
+      const prevLocal = getLocalTestCount(test);
+      const optimistic = Math.max(base, prevLocal) + 1;
+      setLocalTestCount(test, optimistic);
+      updateTestBadges(test);
+
+      const synced = await incrementSharedCounter(SHARED_PARTICIPANT_NS, test.id, Math.max(base, prevLocal));
+      const finalCount = Math.max(optimistic, synced || 0);
+      setLocalTestCount(test, finalCount);
+      updateTestBadges(test);
+    }
+
+    function getLocalSiteViews() {
+      const saved = parseInt(localStorage.getItem(LOCAL_VIEW_STORAGE) || "0", 10);
+      return Math.max(1080, saved || 0);
+    }
+
+    function setLocalSiteViews(val) {
+      const nextVal = Math.max(1080, parseInt(val, 10) || 1080);
+      localStorage.setItem(LOCAL_VIEW_STORAGE, String(nextVal));
+      return nextVal;
+    }
+
+    function renderSiteViews(val) {
+      const el = document.getElementById("site-views-count");
+      if (el) el.textContent = String(val);
+    }
+
+    async function initSiteViews() {
+      const currentLocal = getLocalSiteViews();
+      renderSiteViews(currentLocal);
+
+      const sessionKey = "bilik_arenasi_session_viewed_v7";
+      let nextLocal = currentLocal;
+      if (!sessionStorage.getItem(sessionKey)) {
+        sessionStorage.setItem(sessionKey, "1");
+        nextLocal = currentLocal + 1;
+        setLocalSiteViews(nextLocal);
+        renderSiteViews(nextLocal);
+      }
+
+      try {
+        const synced = sessionStorage.getItem(sessionKey) && nextLocal > currentLocal
+          ? await incrementSharedCounter("bilik_arenasi_sayt", SITE_VIEW_KEY, currentLocal)
+          : await readSharedCounter("bilik_arenasi_sayt", SITE_VIEW_KEY);
+        if (typeof synced === "number" && synced > 0) {
+          const finalViews = Math.max(nextLocal, synced);
+          setLocalSiteViews(finalViews);
+          renderSiteViews(finalViews);
+        }
+      } catch (e) {}
     }
 
     function renderTests() {
-      const listEl = document.getElementById("test-list");
-      const filtered = activeGroup === "all"
+      const list = document.getElementById("test-list");
+      const filtered = currentFilter === "all"
         ? TESTS
-        : TESTS.filter(t => t.group === activeGroup);
+        : TESTS.filter(t => t.group === currentFilter);
 
-      listEl.innerHTML = filtered.map(t => {
-        const count = getLocalCount(t);
+      list.innerHTML = filtered.map(t => {
+        const count = getDisplayCount(t);
         return `
           <div class="test-card">
             <div class="test-card-left">
@@ -3137,113 +3163,154 @@
               <div>
                 <h3 class="test-title">${t.title}</h3>
                 <div class="test-meta">
-                  <span>${t.questions.length} sual</span>
-                  <span>⏱ ${t.minutes} dəq</span>
-                  <span class="count-pill" id="count-${t.id}">İştirak: ${count}</span>
+                  <span>⏱ ${t.minutes} dəqiqə</span>
+                  <span>📝 ${t.questions.length} sual</span>
+                  <span class="free-pill">Ödənişsiz</span>
+                  <span class="count-pill" id="home-count-${t.id}">${count} nəfər</span>
                 </div>
               </div>
             </div>
-            <button type="button" class="btn-purple" onclick="startQuiz('${t.id}')">Sınağa başla</button>
+            <button type="button" class="btn-purple" onclick="startTest('${t.id}')">Sınağa başla</button>
           </div>
         `;
       }).join("");
 
-      filtered.forEach(t => fetchAndSyncCount(t, false));
+      filtered.forEach(t => {
+        syncTestCount(t);
+      });
     }
 
-    function startQuiz(testId) {
-      const found = TESTS.find(t => t.id === testId);
-      if (!found) return;
-      const startCount = getLocalCount(found) + 1;
-      setLocalCount(found, startCount);
+    function setFilter(group, btn) {
+      currentFilter = group;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderTests();
+    }
 
-      currentTest = {
-        ...found,
-        displayCount: startCount,
-        questions: prepareShuffledQuestions(found.questions)
-      };
+    function goHome() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      document.getElementById("home-view").style.display = "block";
+      document.getElementById("quiz-view").style.display = "none";
+      document.getElementById("result-view").style.display = "none";
+      renderTests();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, sec);
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+    }
+
+    function updateTimerDisplay() {
+      const el = document.getElementById("q-timer");
+      if (!el) return;
+      el.textContent = "⏱ " + formatTime(remainingSeconds);
+      if (remainingSeconds <= 120) {
+        el.classList.add("warning");
+      } else {
+        el.classList.remove("warning");
+      }
+    }
+
+    function startTimer(minutes) {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      remainingSeconds = (minutes || 45) * 60;
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        remainingSeconds -= 1;
+        updateTimerDisplay();
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          finishQuiz();
+        }
+      }, 1000);
+    }
+
+    async function startTest(id) {
+      const found = TESTS.find(t => t.id === id);
+      if (!found) return;
+      currentTest = found;
+      currentQuestions = prepareShuffledQuestions(found.questions);
       currentIndex = 0;
-      selectedByIndex = {};
-      confirmedByIndex = {};
+      selectedAnswers = new Array(currentQuestions.length).fill(null);
+      confirmedAnswers = new Array(currentQuestions.length).fill(false);
 
       document.getElementById("home-view").style.display = "none";
       document.getElementById("result-view").style.display = "none";
       document.getElementById("quiz-view").style.display = "block";
-      document.getElementById("q-test-title").textContent = currentTest.title;
+      document.getElementById("q-test-title").textContent = found.title;
 
-      startTimer(currentTest.minutes || 45);
+      // Sınağa başlayan iştirakçı sayını ortaq bazada və ekranda dərhal artır
+      await incrementTestCount(found);
+
+      startTimer(found.minutes);
       renderQuestion();
-      fetchAndSyncCount(found, true);
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function renderJumpBar() {
+    function jumpToQuestion(index) {
+      if (index < 0 || index >= currentQuestions.length) return;
+      currentIndex = index;
+      renderQuestion();
+    }
+
+    function renderQuestionJumpBar() {
       const bar = document.getElementById("q-jump-bar");
-      if (!bar || !currentTest) return;
-      bar.innerHTML = currentTest.questions.map((q, idx) => {
-        let cls = "q-jump-btn";
-        if (confirmedByIndex[idx]) {
-          cls += isQuestionCorrect(idx) ? " ok-state" : " bad-state";
-        } else if (hasUserInput(idx)) {
-          cls += " picked-state";
+      if (!bar) return;
+
+      bar.innerHTML = currentQuestions.map((q, idx) => {
+        const classes = ["q-jump-btn"];
+        const sel = selectedAnswers[idx];
+        const conf = confirmedAnswers[idx];
+
+        if (idx === currentIndex) classes.push("current-q");
+
+        if (conf) {
+          const ok = isQuestionCorrect(q, sel);
+          classes.push(ok ? "ok-state" : "bad-state");
+        } else if (sel !== null && String(sel).trim() !== "") {
+          classes.push("picked-state");
         }
-        if (idx === currentIndex) {
-          cls += " current-q";
-        }
-        return `<button type="button" class="${cls}" onclick="jumpToQuestion(${idx})">${idx + 1}</button>`;
+
+        return `<button type="button" class="${classes.join(" ")}" onclick="jumpToQuestion(${idx})">${idx + 1}</button>`;
       }).join("");
     }
 
-    function jumpToQuestion(idx) {
-      if (!currentTest || idx < 0 || idx >= currentTest.questions.length) return;
-      currentIndex = idx;
-      renderQuestion();
-    }
-
-    function hasUserInput(idx) {
-      const q = currentTest.questions[idx];
-      const val = selectedByIndex[idx];
-      if (!q) return false;
-      if (q.open) return typeof val === "string" && val.trim().length > 0;
-      return Boolean(val);
-    }
-
-    function normalizeOpenAnswer(str) {
-      return String(str || "")
-        .trim()
-        .toLowerCase()
-        .replace(/\s+/g, " ")
-        .replace(/,/g, ".");
-    }
-
-    function isQuestionCorrect(idx) {
-      const q = currentTest.questions[idx];
-      const val = selectedByIndex[idx];
-      if (!q) return false;
+    function isQuestionCorrect(q, sel) {
+      if (sel === null || sel === undefined) return false;
       if (q.open) {
-        if (typeof val !== "string" || !val.trim()) return false;
-        const normVal = normalizeOpenAnswer(val);
-        const list = Array.isArray(q.accepted) && q.accepted.length ? q.accepted : [q.answer];
-        return list.some(acc => normalizeOpenAnswer(acc) === normVal);
+        const norm = String(sel).trim().toLowerCase().replace(/\s+/g, " ");
+        const acc = Array.isArray(q.accepted) ? q.accepted : [q.answer];
+        return acc.some(a => String(a).trim().toLowerCase().replace(/\s+/g, " ") === norm);
       }
-      return val === q.answer;
-    }
-
-    function onOpenInput(val) {
-      selectedByIndex[currentIndex] = val;
-      renderJumpBar();
+      return sel === q.answer;
     }
 
     function renderQuestion() {
-      const q = currentTest.questions[currentIndex];
-      const isConfirmed = Boolean(confirmedByIndex[currentIndex]);
-      const picked = selectedByIndex[currentIndex];
-      const pts = q.points || 4;
+      const q = currentQuestions[currentIndex];
+      const total = currentQuestions.length;
+      const isConfirmed = confirmedAnswers[currentIndex];
+      const selected = selectedAnswers[currentIndex];
 
-      document.getElementById("q-visits").textContent = `İştirak: ${currentTest.displayCount || getLocalCount(currentTest)}`;
-      document.getElementById("q-progress").textContent = `Sual ${currentIndex + 1} / ${currentTest.questions.length}`;
-      document.getElementById("q-point-tag").textContent = `★ ${pts} bal`;
+      document.getElementById("q-progress").textContent = `Sual ${currentIndex + 1} / ${total}`;
+      updateTestBadges(currentTest);
+      renderQuestionJumpBar();
+
+      const tagEl = document.getElementById("q-point-tag");
+      if (tagEl) {
+        tagEl.textContent = `${q.open ? "Açıq sual" : "Qapalı sual"} • ${q.points} bal`;
+      }
+
       document.getElementById("q-text").innerHTML = q.q;
-      renderJumpBar();
 
       const optsEl = document.getElementById("q-options");
       const openWrap = document.getElementById("q-open-wrap");
@@ -3253,21 +3320,21 @@
         optsEl.style.display = "none";
         optsEl.innerHTML = "";
         openWrap.style.display = "block";
-        openInput.value = typeof picked === "string" ? picked : "";
+        openInput.value = selected || "";
         openInput.disabled = isConfirmed;
       } else {
         openWrap.style.display = "none";
         optsEl.style.display = "flex";
         optsEl.innerHTML = q.options.map(opt => {
-          let cls = "opt-btn";
+          const cls = ["opt-btn"];
           if (isConfirmed) {
-            if (opt === q.answer) cls += " correct";
-            else if (opt === picked) cls += " wrong";
-          } else if (opt === picked) {
-            cls += " picked";
+            if (opt === q.answer) cls.push("correct");
+            else if (opt === selected) cls.push("wrong");
+          } else if (opt === selected) {
+            cls.push("picked");
           }
           const safeOpt = opt.replace(/'/g, "&#39;");
-          return `<button type="button" class="${cls}" ${isConfirmed ? "disabled" : ""} onclick="selectOption('${safeOpt}')">${opt}</button>`;
+          return `<button type="button" class="${cls.join(" ")}" ${isConfirmed ? "disabled" : ""} onclick="selectOption('${safeOpt}')">${opt}</button>`;
         }).join("");
       }
 
@@ -3275,38 +3342,53 @@
       confirmBtn.disabled = isConfirmed;
       confirmBtn.textContent = isConfirmed ? "Cavab təsdiqləndi" : "Cavabı təsdiqlə";
 
-      const expEl = document.getElementById("q-explain");
+      const explainEl = document.getElementById("q-explain");
       if (isConfirmed) {
-        const ok = isQuestionCorrect(currentIndex);
-        expEl.style.display = "block";
-        expEl.className = `explain-box ${ok ? "ok" : "bad"}`;
-        expEl.innerHTML = `
-          <div style="font-weight:800; margin-bottom:4px;">${ok ? `✓ Doğru cavab (+${pts} bal)` : `✕ Yanlış cavab (0 bal) — Doğru cavab: ${q.answer}`}</div>
-          <div style="font-size:0.9rem;">${q.explain}</div>
+        const ok = isQuestionCorrect(q, selected);
+        explainEl.style.display = "block";
+        explainEl.className = "explain-box " + (ok ? "ok" : "bad");
+        explainEl.innerHTML = `
+          <div style="font-weight:800; margin-bottom:4px;">${ok ? "✓ Düzgün cavab! (+" + q.points + " bal)" : "✕ Səhv cavab! (0 bal) — Düzgün cavab: " + q.answer}</div>
+          <div style="font-size:0.88rem;">${q.explain || ""}</div>
         `;
       } else {
-        expEl.style.display = "none";
-        expEl.innerHTML = "";
+        explainEl.style.display = "none";
+        explainEl.innerHTML = "";
       }
 
       document.getElementById("btn-prev").disabled = currentIndex === 0;
-      const isLast = currentIndex === currentTest.questions.length - 1;
+      const isLast = currentIndex === total - 1;
       document.getElementById("btn-next").style.display = isLast ? "none" : "inline-block";
       document.getElementById("btn-finish").style.display = isLast ? "inline-block" : "none";
     }
 
     function selectOption(opt) {
-      if (confirmedByIndex[currentIndex]) return;
-      selectedByIndex[currentIndex] = opt;
+      if (confirmedAnswers[currentIndex]) return;
+      selectedAnswers[currentIndex] = opt;
       renderQuestion();
     }
 
+    function onOpenInput(val) {
+      if (confirmedAnswers[currentIndex]) return;
+      selectedAnswers[currentIndex] = val;
+      renderQuestionJumpBar();
+    }
+
     function confirmAnswer() {
-      if (!hasUserInput(currentIndex)) {
-        alert(currentTest.questions[currentIndex].open ? "Zəhmət olmasa cavabı daxil edin!" : "Zəhmət olmasa bir variant seçin!");
-        return;
+      const q = currentQuestions[currentIndex];
+      const sel = selectedAnswers[currentIndex];
+      if (q.open) {
+        if (!sel || String(sel).trim() === "") {
+          alert("Zəhmət olmasa cavabı daxil edin.");
+          return;
+        }
+      } else {
+        if (!sel) {
+          alert("Zəhmət olmasa bir variant seçin.");
+          return;
+        }
       }
-      confirmedByIndex[currentIndex] = true;
+      confirmedAnswers[currentIndex] = true;
       renderQuestion();
     }
 
@@ -3318,76 +3400,75 @@
     }
 
     function nextQuestion() {
-      if (currentIndex < currentTest.questions.length - 1) {
+      if (currentIndex < currentQuestions.length - 1) {
         currentIndex++;
         renderQuestion();
       }
     }
 
     function finishQuiz() {
-      stopTimer();
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+
+      let earned = 0;
+      let maxPoints = 0;
       let correctCount = 0;
       let wrongCount = 0;
-      let earnedPoints = 0;
-      let maxPoints = 0;
 
-      currentTest.questions.forEach((q, idx) => {
-        const pts = q.points || 4;
-        maxPoints += pts;
-        if (isQuestionCorrect(idx)) {
+      const itemsHtml = currentQuestions.map((q, i) => {
+        maxPoints += q.points;
+        const userAns = selectedAnswers[i];
+        const ok = isQuestionCorrect(q, userAns);
+        if (ok) {
+          earned += q.points;
           correctCount++;
-          earnedPoints += pts;
         } else {
           wrongCount++;
         }
-      });
 
-      const score100 = maxPoints > 0 ? Math.round((earnedPoints / maxPoints) * 100) : 0;
+        const displayUser = (userAns !== null && userAns !== undefined && String(userAns).trim() !== "")
+          ? userAns
+          : "Cavab verilməyib";
+
+        return `
+          <div style="padding:12px; border:1px solid #e2e8f0; border-radius:12px; margin-bottom:10px; background:${ok ? "#f0fdf4" : "#fef2f2"};">
+            <div style="font-weight:800; font-size:0.9rem;">${q.q} <span style="font-size:0.78rem; opacity:0.8;">(${ok ? "+" + q.points : 0} / ${q.points} bal)</span></div>
+            <div style="font-size:0.84rem; margin-top:4px;">Sizin cavabınız: <b>${displayUser}</b></div>
+            ${!ok ? `<div style="font-size:0.84rem; color:#15803d; font-weight:700;">Düzgün cavab: ${q.answer}</div>` : ""}
+            <div style="font-size:0.82rem; color:#334155; margin-top:4px;">${q.explain || ""}</div>
+          </div>
+        `;
+      }).join("");
+
+      const scaledScore = maxPoints > 0 ? Math.round((earned / maxPoints) * 100) : 0;
 
       document.getElementById("quiz-view").style.display = "none";
       document.getElementById("result-view").style.display = "block";
       document.getElementById("result-summary").textContent =
-        `${currentTest.title} — ${correctCount} doğru, ${wrongCount} yanlış (${earnedPoints} / ${maxPoints} bal)`;
+        `${currentTest.title} — Yekun balınız: ${scaledScore} / 100 (Xam bal: ${earned} / ${maxPoints})`;
 
       document.getElementById("result-stats").innerHTML = `
         <div class="stat-box score-box">
-          <div class="stat-num">${score100} / 100</div>
+          <div class="stat-num">${scaledScore} / 100</div>
           <div class="stat-label">Yekun Bal</div>
         </div>
         <div class="stat-box ok-box">
           <div class="stat-num">${correctCount}</div>
-          <div class="stat-label">Doğru Cavab</div>
+          <div class="stat-label">Düzgün Cavab</div>
         </div>
         <div class="stat-box bad-box">
           <div class="stat-num">${wrongCount}</div>
-          <div class="stat-label">Yanlış Cavab</div>
+          <div class="stat-label">Səhv Cavab</div>
         </div>
       `;
 
-      document.getElementById("result-list").innerHTML = currentTest.questions.map((q, idx) => {
-        const ok = isQuestionCorrect(idx);
-        const pts = q.points || 4;
-        const userAns = hasUserInput(idx) ? selectedByIndex[idx] : "Cavab verilməyib";
-        return `
-          <div class="explain-box ${ok ? "ok" : "bad"}" style="margin-bottom:10px;">
-            <div style="font-weight:800;">${q.q} <span style="font-size:0.78rem; opacity:0.85;">(${ok ? `+${pts}` : `0/${pts}`} bal)</span></div>
-            <div style="font-size:0.86rem; margin-top:4px;">Sizin cavabınız: <b>${userAns}</b> | Doğru cavab: <b>${q.answer}</b></div>
-            <div style="font-size:0.86rem; margin-top:4px;">${q.explain}</div>
-          </div>
-        `;
-      }).join("");
+      document.getElementById("result-list").innerHTML = itemsHtml;
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function goHome() {
-      stopTimer();
-      currentTest = null;
-      document.getElementById("quiz-view").style.display = "none";
-      document.getElementById("result-view").style.display = "none";
-      document.getElementById("home-view").style.display = "block";
-      renderTests();
-    }
-
-    incrementSiteViews();
+    initSiteViews();
     renderTests();
   </script>
 </body>
