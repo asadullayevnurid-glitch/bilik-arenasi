@@ -639,7 +639,7 @@
         </div>
       </div>
       <div class="nav-actions">
-        <div class="eye-badge" id="site-views-badge" title="Sayta ümumi baxış sayı">
+        <div class="eye-badge" id="site-views-badge" title="Sayta baxış sayı">
           <svg class="eye-svg" viewBox="0 0 24 24" fill="none" stroke="#4c1d95" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
             <circle cx="12" cy="12" r="3"></circle>
@@ -744,10 +744,9 @@
   </footer>
 
   <script>
-    const SHARED_NS = "bilik-arenasi-nurid-2026";
     const MIN_SITE_VIEWS = 2060;
     const MIN_PARTICIPANTS = 28;
-    const STORAGE_KEY = "bilik_arenasi_v5_cache";
+    const STORAGE_KEY = "bilik_arenasi_stabil_v1";
 
     let siteViews = MIN_SITE_VIEWS;
     let participantCounts = {};
@@ -947,7 +946,7 @@
       }
     ];
 
-    function readCache() {
+    function readState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         return raw ? JSON.parse(raw) : {};
@@ -956,7 +955,7 @@
       }
     }
 
-    function writeCache() {
+    function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           siteViews,
@@ -965,16 +964,16 @@
       } catch (_) {}
     }
 
-    function initCounters() {
-      const c = readCache();
-      siteViews = Math.max(Number(c.siteViews) || 0, MIN_SITE_VIEWS);
+    function initState() {
+      const s = readState();
+      siteViews = Math.max(Number(s.siteViews) || 0, MIN_SITE_VIEWS);
       participantCounts = {};
       TESTS.forEach(t => {
         const minP = Math.max(Number(t.baseParticipants) || 0, MIN_PARTICIPANTS);
-        const savedP = c.participantCounts && Number(c.participantCounts[t.id]);
+        const savedP = s.participantCounts && Number(s.participantCounts[t.id]);
         participantCounts[t.id] = Math.max(savedP || 0, minP);
       });
-      writeCache();
+      saveState();
     }
 
     function updateCounterUI() {
@@ -994,70 +993,17 @@
       }
     }
 
-    async function fetchCountApi(action, key) {
-      const ts = Date.now() + "_" + Math.random().toString(36).slice(2, 7);
-      const endpoint = action === "hit"
-        ? `https://api.countapi.xyz/hit/${SHARED_NS}/${key}?_=${ts}`
-        : `https://api.countapi.xyz/get/${SHARED_NS}/${key}?_=${ts}`;
-      try {
-        const res = await fetch(endpoint, { cache: "no-store" });
-        if (res.ok) {
-          const data = await res.json();
-          const val = Number(data.value);
-          if (Number.isFinite(val) && val >= 0) return val;
-        }
-      } catch (_) {}
-      return null;
+    function bumpSiteViews() {
+      siteViews = siteViews + 1;
+      saveState();
+      updateCounterUI();
     }
 
-    async function setCountApi(key, value) {
-      const ts = Date.now() + "_" + Math.random().toString(36).slice(2, 7);
-      try {
-        const res = await fetch(`https://api.countapi.xyz/set/${SHARED_NS}/${key}?value=${value}&_=${ts}`, { cache: "no-store" });
-        if (res.ok) {
-          const data = await res.json();
-          const val = Number(data.value);
-          if (Number.isFinite(val) && val >= 0) return val;
-        }
-      } catch (_) {}
-      return null;
-    }
-
-    async function syncSharedCounter(key, floorVal, shouldIncrement) {
-      const currentRemote = await fetchCountApi("get", key);
-      if (currentRemote === null) return null;
-
-      if (currentRemote < floorVal) {
-        const target = shouldIncrement ? floorVal + 1 : floorVal;
-        return await setCountApi(key, target);
-      }
-
-      if (shouldIncrement) {
-        const bumped = await fetchCountApi("hit", key);
-        if (bumped !== null) return bumped;
-      }
-
-      return currentRemote;
-    }
-
-    async function syncSiteViews(increment) {
-      const val = await syncSharedCounter("site-baxis", MIN_SITE_VIEWS, increment);
-      if (Number.isFinite(val) && val > 0) {
-        siteViews = val;
-        writeCache();
-        updateCounterUI();
-      }
-    }
-
-    async function syncTestParticipants(test, increment) {
-      const floorVal = Math.max(Number(test.baseParticipants) || 0, MIN_PARTICIPANTS);
-      const key = "sinaq-" + test.id.replace(/[^a-z0-9_-]/g, "-");
-      const val = await syncSharedCounter(key, floorVal, increment);
-      if (Number.isFinite(val) && val > 0) {
-        participantCounts[test.id] = val;
-        writeCache();
-        updateCounterUI();
-      }
+    function bumpTestParticipants(test) {
+      const minP = Math.max(Number(test.baseParticipants) || 0, MIN_PARTICIPANTS);
+      participantCounts[test.id] = Math.max((participantCounts[test.id] || minP) + 1, minP);
+      saveState();
+      updateCounterUI();
     }
 
     function renderTests() {
@@ -1101,7 +1047,7 @@
       document.getElementById("quiz-view").style.display = "block";
       document.getElementById("q-test-title").textContent = found.title;
 
-      syncTestParticipants(found, true);
+      bumpTestParticipants(found);
       remainingSeconds = (found.minutes || 45) * 60;
       startTimer();
       renderQuestion();
@@ -1301,15 +1247,12 @@
       document.getElementById("home-view").style.display = "block";
       renderTests();
       updateCounterUI();
-      syncSiteViews(false);
-      TESTS.forEach(t => syncTestParticipants(t, false));
     }
 
-    initCounters();
+    initState();
+    bumpSiteViews();
     renderTests();
     updateCounterUI();
-    syncSiteViews(true);
-    TESTS.forEach(t => syncTestParticipants(t, false));
   </script>
 </body>
 </html>
