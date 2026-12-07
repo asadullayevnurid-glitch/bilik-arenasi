@@ -644,7 +644,7 @@
             <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
             <circle cx="12" cy="12" r="3"></circle>
           </svg>
-          <span id="site-views-count">2050</span>
+          <span id="site-views-count">2060</span>
         </div>
         <a href="https://whatsapp.com/channel/0029VbDf98435fLtiu31MM13" target="_blank" rel="noopener" class="nav-btn wa-channel-btn">
           <svg class="wa-svg" viewBox="0 0 32 32" fill="#16a34a" aria-hidden="true">
@@ -744,10 +744,11 @@
   </footer>
 
   <script>
+    // Bütün telefonlarda eyni sayğac üçün Google Apps Script Web App URL-ini buraya yaz:
     const APPS_SCRIPT_URL = "";
-    const MIN_SITE_VIEWS = 2050;
+    const MIN_SITE_VIEWS = 2060;
     const MIN_PARTICIPANTS = 28;
-    const STORAGE_KEY = "bilik_arenasi_v3_counters";
+    const STORAGE_KEY = "bilik_arenasi_v4_counters";
 
     let siteViews = MIN_SITE_VIEWS;
     let participantCounts = {};
@@ -1010,14 +1011,17 @@
     }
 
     async function syncSiteViews(increment) {
-      if (increment) {
-        siteViews = siteViews + 1;
-        saveLocal();
-        updateCounterUI();
+      if (!APPS_SCRIPT_URL) {
+        if (increment) {
+          siteViews = siteViews + 1;
+          saveLocal();
+          updateCounterUI();
+        }
+        return;
       }
       const remote = await callAppsScript(increment ? "up" : "get", "sayt-baxis", MIN_SITE_VIEWS);
       if (Number.isFinite(remote) && remote > 0) {
-        siteViews = Math.max(remote, siteViews);
+        siteViews = remote;
         saveLocal();
         updateCounterUI();
       }
@@ -1025,15 +1029,18 @@
 
     async function syncTestParticipants(test, increment) {
       const floorVal = Math.max(Number(test.baseParticipants) || 0, MIN_PARTICIPANTS);
-      if (increment) {
-        participantCounts[test.id] = Math.max((participantCounts[test.id] || floorVal) + 1, floorVal);
-        saveLocal();
-        updateCounterUI();
+      if (!APPS_SCRIPT_URL) {
+        if (increment) {
+          participantCounts[test.id] = Math.max((participantCounts[test.id] || floorVal) + 1, floorVal);
+          saveLocal();
+          updateCounterUI();
+        }
+        return;
       }
       const key = "sinaq-" + test.id.replace(/[^a-z0-9_-]/g, "-");
       const remote = await callAppsScript(increment ? "up" : "get", key, floorVal);
       if (Number.isFinite(remote) && remote > 0) {
-        participantCounts[test.id] = Math.max(remote, participantCounts[test.id] || floorVal);
+        participantCounts[test.id] = remote;
         saveLocal();
         updateCounterUI();
       }
