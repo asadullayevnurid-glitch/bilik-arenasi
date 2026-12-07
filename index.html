@@ -3,1256 +3,411 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bilik Arenası — Onlayn Sınaq Platforması</title>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <title>BİLİK ARENASI — Onlayn Sınaq Platforması</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: 'Montserrat', sans-serif;
-      background: radial-gradient(circle at top, #ede9fe 0%, #f5f3ff 45%, #f8fafc 100%);
-      color: #0f172a;
-      line-height: 1.55;
-      min-height: 100vh;
-    }
-    .frac {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      vertical-align: middle;
-      margin: 0 3px;
-      line-height: 1.08;
-      font-size: 0.86em;
-    }
-    .frac > span:first-child {
-      border-bottom: 1.4px solid currentColor;
-      padding: 0 3px 1.5px;
-      text-align: center;
-    }
-    .frac > span:last-child {
-      padding: 1.5px 3px 0;
-      text-align: center;
-    }
-    .sys-box {
-      display: inline-flex;
-      align-items: center;
-      vertical-align: middle;
-      margin: 0 4px;
-    }
-    .sys-brace {
-      font-size: 2.15em;
-      font-weight: 400;
-      line-height: 0.9;
-      padding-right: 5px;
-    }
-    .sys-lines {
-      display: inline-flex;
-      flex-direction: column;
-      gap: 2px;
-      text-align: left;
+    :root {
+      --bg: #f5f3ff;
+      --card: #ffffff;
+      --primary: #5b21b6;
+      --primary-dark: #3b0764;
+      --accent: #facc15;
+      --green: #16a34a;
+      --text: #1e1b4b;
+      --muted: #6b7280;
     }
 
-    /* Üst panel */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid #e9d5ff;
-      padding: 10px 16px;
-      box-shadow: 0 6px 24px rgba(76, 29, 149, 0.08);
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Montserrat', sans-serif;
     }
-    .topbar-inner {
-      max-width: 960px;
-      margin: 0 auto;
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
       display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: var(--card);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 2px 10px rgba(91, 33, 182, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 10;
     }
+
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      cursor: pointer;
     }
-    .brand-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 13px;
-      background: linear-gradient(135deg, #6d28d9, #3b0764);
-      color: #fde047;
-      display: grid;
-      place-items: center;
+
+    .logo-badge {
+      background: var(--primary);
+      color: #fff;
       font-weight: 800;
-      font-size: 0.92rem;
-      box-shadow: 0 6px 14px rgba(76, 29, 149, 0.25);
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 14px;
     }
+
     .brand-title {
       font-weight: 800;
-      font-size: 0.96rem;
-      color: #2e1065;
-      letter-spacing: 0.2px;
+      font-size: 15px;
+      line-height: 1.1;
     }
+
     .brand-sub {
-      font-size: 0.72rem;
-      color: #64748b;
-      font-weight: 600;
+      font-size: 11px;
+      color: var(--muted);
     }
-    .nav-actions {
+
+    .header-actions {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
     }
-    .nav-btn {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
+
+    .pill {
+      padding: 7px 12px;
       border-radius: 999px;
-      padding: 7px 14px;
-      font-family: inherit;
-      font-size: 0.78rem;
+      font-size: 12px;
       font-weight: 700;
-      cursor: pointer;
       text-decoration: none;
-      color: #1e293b;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
-    }
-    .nav-btn:hover {
-      transform: translateY(-1px);
-      border-color: #c4b5fd;
-      box-shadow: 0 6px 14px rgba(76, 29, 149, 0.09);
-    }
-    .eye-badge {
-      background: #f3e8ff;
-      border: 1px solid #d8b4fe;
-      color: #4c1d95;
-      border-radius: 999px;
-      padding: 7px 13px;
-      font-size: 0.78rem;
-      font-weight: 800;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-variant-numeric: tabular-nums;
-      user-select: none;
-    }
-    .eye-svg, .wa-svg {
-      width: 17px;
-      height: 17px;
-      flex-shrink: 0;
-      display: block;
-    }
-    .wa-channel-btn {
-      background: linear-gradient(135deg, #ecfdf5, #d1fae5);
-      border-color: #6ee7b7;
-      color: #065f46;
-      font-weight: 800;
-    }
-    .wa-chat-btn {
-      background: linear-gradient(135deg, #25d366, #16a34a);
-      border-color: #15803d;
-      color: #ffffff;
-      font-weight: 800;
-      box-shadow: 0 6px 14px rgba(22, 163, 74, 0.25);
+      border: 1px solid #e5e7eb;
+      background: #fff;
+      color: var(--text);
     }
 
-    .container {
+    .pill.views {
+      background: #f3e8ff;
+      border-color: #d8b4fe;
+      color: var(--primary);
+    }
+
+    .pill.wa {
+      border-color: #86efac;
+      color: var(--green);
+      background: #f0fdf4;
+    }
+
+    main {
       max-width: 960px;
-      margin: 20px auto 34px;
+      width: 100%;
+      margin: 24px auto;
       padding: 0 16px;
+      flex: 1;
     }
 
-    /* Hero kartı */
-    .hero-card {
-      border-radius: 24px;
-      padding: 28px 22px;
-      background: linear-gradient(145deg, #5b21b6 0%, #3b0764 55%, #2e1065 100%);
-      color: #ffffff;
-      box-shadow: 0 18px 38px rgba(46, 16, 101, 0.24);
-      position: relative;
-      overflow: hidden;
-    }
-    .hero-card::after {
-      content: "";
-      position: absolute;
-      right: -60px;
-      top: -60px;
-      width: 220px;
-      height: 220px;
-      border-radius: 50%;
-      background: rgba(253, 224, 71, 0.08);
-      pointer-events: none;
-    }
-    .hero-title-box {
-      max-width: 560px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      border-radius: 18px;
-      background: rgba(24, 7, 56, 0.58);
-      border: 1.5px solid rgba(250, 204, 21, 0.7);
+    .hero {
+      background: linear-gradient(135deg, #4c1d95, #6d28d9);
+      color: #fff;
+      border-radius: 22px;
+      padding: 36px 24px;
       text-align: center;
+      box-shadow: 0 14px 30px rgba(76, 29, 149, 0.22);
+      margin-bottom: 28px;
     }
-    .hero-main-title {
-      margin: 0;
-      font-size: clamp(1.55rem, 4.5vw, 2.35rem);
+
+    .hero-box {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 14px;
+      padding: 18px 20px;
+      max-width: 640px;
+      margin: 0 auto 18px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .hero h1 {
+      font-size: clamp(24px, 5vw, 38px);
       font-weight: 800;
-      letter-spacing: 0.4px;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
     }
-    .hero-sub-line {
-      margin-top: 5px;
-      font-size: 0.75rem;
+
+    .hero p {
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      opacity: 0.9;
+    }
+
+    .yellow-banner {
+      background: var(--accent);
+      color: #1e1b4b;
       font-weight: 700;
-      letter-spacing: 2.2px;
-      color: #fde047;
-    }
-    .hero-motto {
-      max-width: 470px;
-      margin: 14px auto 20px;
-      padding: 9px 18px;
+      font-size: 13px;
+      padding: 10px 18px;
       border-radius: 999px;
-      background: #fef08a;
-      color: #2e1065;
-      font-size: 0.83rem;
-      font-weight: 800;
-      text-align: center;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+      display: inline-block;
+      margin-bottom: 20px;
     }
-    .hero-features {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 10px;
     }
-    .hero-pill {
-      background: rgba(255, 255, 255, 0.96);
-      color: #2e1065;
-      border-radius: 14px;
-      padding: 11px 8px;
-      text-align: center;
-      font-size: 0.77rem;
-      font-weight: 800;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+    .tag {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
     }
 
     .section-title {
-      margin: 26px 0 3px;
-      font-size: 1.32rem;
+      font-size: 20px;
       font-weight: 800;
-      color: #1e1b4b;
-    }
-    .section-sub {
-      margin: 0 0 16px;
-      font-size: 0.84rem;
-      color: #64748b;
-      font-weight: 600;
+      margin-bottom: 4px;
     }
 
-    .test-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+    .section-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 16px;
     }
-    .test-card {
-      background: #ffffff;
-      border: 1px solid #e9d5ff;
-      border-radius: 20px;
+
+    .exam-card {
+      background: var(--card);
+      border-radius: 16px;
       padding: 18px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      box-shadow: 0 8px 22px rgba(76, 29, 149, 0.05);
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      box-shadow: 0 6px 20px rgba(30, 27, 75, 0.06);
+      border: 1px solid #ede9fe;
     }
-    .test-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 26px rgba(76, 29, 149, 0.1);
-    }
-    .test-card-left {
+
+    .exam-left {
       display: flex;
       align-items: center;
       gap: 14px;
+      flex: 1;
+      min-width: 240px;
     }
-    .num-badge {
-      flex-shrink: 0;
-      min-width: 96px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #5b21b6, #3b0764);
-      color: #ffffff;
-      padding: 11px 9px;
+
+    .exam-num {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 12px;
+      padding: 10px 12px;
       text-align: center;
+      min-width: 68px;
     }
-    .num-badge-main {
-      font-size: 0.95rem;
+
+    .exam-num span {
+      display: block;
+      font-size: 15px;
       font-weight: 800;
     }
-    .num-badge-tag {
-      margin-top: 4px;
+
+    .exam-num small {
+      font-size: 9px;
+      background: var(--green);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: 700;
       display: inline-block;
-      background: #22c55e;
-      color: #ffffff;
-      font-size: 0.58rem;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      letter-spacing: 0.3px;
-    }
-    .free-pill {
-      display: inline-flex;
-      align-items: center;
-      background: #dcfce7;
-      border: 1px solid #86efac;
-      color: #15803d;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 2px 10px;
-      border-radius: 999px;
-    }
-    .test-title {
-      margin: 0 0 6px;
-      font-size: 1.02rem;
-      font-weight: 800;
-      color: #0f172a;
-    }
-    .test-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.79rem;
-      color: #64748b;
-      font-weight: 600;
-    }
-    .count-pill {
-      color: #4c1d95;
-      background: #f3e8ff;
-      padding: 2px 10px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .btn-purple {
-      background: linear-gradient(135deg, #6d28d9, #4c1d95);
-      color: #ffffff;
-      border: none;
-      border-radius: 13px;
-      padding: 11px 20px;
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(91, 33, 182, 0.24);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .btn-purple:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 20px rgba(91, 33, 182, 0.32);
-    }
-    .btn-gray {
-      background: #e2e8f0;
-      color: #0f172a;
-      border: none;
-      border-radius: 13px;
-      padding: 11px 16px;
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-gray:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    /* Sınaq ekranı */
-    .quiz-card {
-      background: #ffffff;
-      border: 1px solid #ddd6fe;
-      border-radius: 22px;
-      padding: 22px;
-      box-shadow: 0 12px 30px rgba(76, 29, 149, 0.07);
-    }
-    .q-jump-bar {
-      margin-top: 14px;
-      padding: 11px 13px;
-      border-radius: 16px;
-      background: #faf5ff;
-      border: 1px solid #e9d5ff;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .q-jump-btn {
-      min-width: 34px;
-      height: 32px;
-      padding: 0 7px;
-      border-radius: 9px;
-      border: 1.5px solid #cbd5e1;
-      background: #ffffff;
-      color: #1e293b;
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.12s ease;
-    }
-    .q-jump-btn:hover {
-      transform: translateY(-1px);
-    }
-    .q-jump-btn.picked-state {
-      border-color: #7c3aed;
-      background: #f3e8ff;
-      color: #4c1d95;
-    }
-    .q-jump-btn.ok-state {
-      border-color: #16a34a;
-      background: #dcfce7;
-      color: #15803d;
-    }
-    .q-jump-btn.bad-state {
-      border-color: #dc2626;
-      background: #fee2e2;
-      color: #b91c1c;
-    }
-    .q-jump-btn.current-q {
-      background: #4c1d95;
-      border-color: #2e1065;
-      color: #ffffff;
-    }
-
-    .timer-pill {
-      background: #fef3c7;
-      border: 1px solid #fcd34d;
-      color: #92400e;
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-    }
-    .timer-pill.warning {
-      background: #fee2e2;
-      border-color: #fca5a5;
-      color: #b91c1c;
-    }
-    .q-point-tag {
-      display: inline-block;
-      margin-top: 14px;
-      background: #fef9c3;
-      border: 1px solid #fde047;
-      color: #854d0e;
-      font-size: 0.76rem;
-      font-weight: 800;
-      padding: 3px 11px;
-      border-radius: 999px;
-    }
-    .quiz-contact-links {
-      margin-top: 6px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      font-size: 0.77rem;
-      font-weight: 700;
-    }
-    .quiz-contact-links a {
-      color: #15803d;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .options-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin: 16px 0;
-    }
-    .opt-btn {
-      width: 100%;
-      text-align: left;
-      border: 2px solid #cbd5e1;
-      background: #ffffff;
-      color: #0f172a;
-      border-radius: 13px;
-      padding: 12px 15px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: border-color 0.14s ease, background 0.14s ease;
-    }
-    .opt-btn:hover:not(:disabled) {
-      border-color: #8b5cf6;
-      background: #faf5ff;
-    }
-    .opt-btn.picked {
-      border-color: #5b21b6;
-      background: #f5f3ff;
-    }
-    .opt-btn.correct {
-      border-color: #15803d;
-      background: #dcfce7;
-      color: #15803d;
-      font-weight: 800;
-    }
-    .opt-btn.wrong {
-      border-color: #b91c1c;
-      background: #fee2e2;
-      color: #b91c1c;
-      font-weight: 800;
-    }
-    .open-input-wrap {
-      margin: 16px 0;
-    }
-    .open-input {
-      width: 100%;
-      max-width: 420px;
-      padding: 12px 14px;
-      border: 2px solid #cbd5e1;
-      border-radius: 13px;
-      font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: #0f172a;
-      outline: none;
-    }
-    .explain-box {
-      margin-top: 14px;
-      padding: 14px 16px;
-      border-radius: 14px;
-      border-left: 5px solid #5b21b6;
-      background: #f8fafc;
-    }
-    .explain-box.ok {
-      border-left-color: #15803d;
-      background: #f0fdf4;
-    }
-    .explain-box.bad {
-      border-left-color: #b91c1c;
-      background: #fef2f2;
-    }
-
-    /* Nəticə ekranı */
-    .result-stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin: 14px 0 18px;
-    }
-    .stat-box {
-      border-radius: 15px;
-      padding: 14px 12px;
-      text-align: center;
-      border: 1.5px solid #e2e8f0;
-      background: #f8fafc;
-    }
-    .stat-box.score-box {
-      background: linear-gradient(135deg, #4c1d95, #3b0764);
-      border-color: #3b0764;
-      color: #ffffff;
-    }
-    .stat-box.ok-box {
-      background: #f0fdf4;
-      border-color: #86efac;
-      color: #15803d;
-    }
-    .stat-box.bad-box {
-      background: #fef2f2;
-      border-color: #fca5a5;
-      color: #b91c1c;
-    }
-    .stat-num {
-      font-size: 1.45rem;
-      font-weight: 800;
-      line-height: 1.2;
-    }
-    .stat-label {
       margin-top: 4px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      opacity: 0.92;
-    }
-    .nav-bar {
-      margin-top: 18px;
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
     }
 
-    /* Alt panel */
-    .site-footer {
-      max-width: 960px;
-      margin: 0 auto 36px;
-      padding: 16px 20px;
-      background: #ffffff;
-      border: 1px solid #e9d5ff;
-      border-radius: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.8rem;
-      color: #475569;
-      font-weight: 600;
-      box-shadow: 0 6px 20px rgba(76, 29, 149, 0.05);
-    }
-    .footer-links {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .footer-links a {
-      color: #166534;
+    .exam-title {
+      font-size: 15px;
       font-weight: 800;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      margin-bottom: 6px;
     }
 
-    @media (max-width: 680px) {
-      .hero-features { grid-template-columns: repeat(2, 1fr); }
-      .result-stats-grid { grid-template-columns: 1fr; }
-      .test-card { flex-direction: column; align-items: stretch; }
-      .btn-purple { width: 100%; }
-      .topbar-inner { justify-content: center; }
-      .nav-actions { justify-content: center; }
+    .exam-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .exam-meta .free {
+      color: var(--green);
+    }
+
+    .exam-meta .joins {
+      color: var(--primary);
+    }
+
+    .btn-start {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .btn-start:hover {
+      background: var(--primary-dark);
+    }
+
+    footer {
+      background: var(--card);
+      border-top: 1px solid #e5e7eb;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand" onclick="goHome()">
-        <div class="brand-icon">BA</div>
-        <div>
-          <div class="brand-title">BİLİK ARENASI</div>
-          <div class="brand-sub">Onlayn Sınaq Platforması</div>
-        </div>
+  <header>
+    <div class="brand">
+      <div class="logo-badge">BA</div>
+      <div>
+        <div class="brand-title">BİLİK ARENASI</div>
+        <div class="brand-sub">Onlayn Sınaq Platforması</div>
       </div>
-      <div class="nav-actions">
-        <div class="eye-badge" id="site-views-badge" title="Sayta baxış sayı">
-          <svg class="eye-svg" viewBox="0 0 24 24" fill="none" stroke="#4c1d95" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-            <circle cx="12" cy="12" r="3"></circle>
-          </svg>
-          <span id="site-views-count">2060</span>
-        </div>
-        <a href="https://whatsapp.com/channel/0029VbDf98435fLtiu31MM13" target="_blank" rel="noopener" class="nav-btn wa-channel-btn">
-          <svg class="wa-svg" viewBox="0 0 32 32" fill="#16a34a" aria-hidden="true">
-            <path d="M16 3C8.83 3 3 8.83 3 16c0 2.29.6 4.52 1.74 6.49L3 29l6.71-1.71A12.93 12.93 0 0 0 16 29c7.17 0 13-5.83 13-13S23.17 3 16 3zm0 23.6c-2.01 0-3.98-.54-5.7-1.56l-.41-.24-3.98 1.01 1.06-3.88-.27-.42A10.56 10.56 0 0 1 5.4 16C5.4 10.16 10.16 5.4 16 5.4S26.6 10.16 26.6 16 21.84 26.6 16 26.6zm5.82-7.92c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.18.21-.37.24-.69.08-.32-.16-1.34-.49-2.55-1.57-.94-.84-1.58-1.88-1.76-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.55.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.55-.08-.16-.71-1.72-.98-2.35-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.55.08-.84.4-.29.32-1.11 1.08-1.11 2.64s1.14 3.06 1.3 3.27c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.14-1.51.26-.74.26-1.37.18-1.51-.08-.13-.29-.21-.61-.37z"/>
-          </svg>
-          <span>WhatsApp Kanal</span>
-        </a>
-        <a href="https://wa.me/994505231121" target="_blank" rel="noopener" class="nav-btn wa-chat-btn">
-          <svg class="wa-svg" viewBox="0 0 32 32" fill="#ffffff" aria-hidden="true">
-            <path d="M16 3C8.83 3 3 8.83 3 16c0 2.29.6 4.52 1.74 6.49L3 29l6.71-1.71A12.93 12.93 0 0 0 16 29c7.17 0 13-5.83 13-13S23.17 3 16 3zm0 23.6c-2.01 0-3.98-.54-5.7-1.56l-.41-.24-3.98 1.01 1.06-3.88-.27-.42A10.56 10.56 0 0 1 5.4 16C5.4 10.16 10.16 5.4 16 5.4S26.6 10.16 26.6 16 21.84 26.6 16 26.6zm5.82-7.92c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.18.21-.37.24-.69.08-.32-.16-1.34-.49-2.55-1.57-.94-.84-1.58-1.88-1.76-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.55.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.55-.08-.16-.71-1.72-.98-2.35-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.55.08-.84.4-.29.32-1.11 1.08-1.11 2.64s1.14 3.06 1.3 3.27c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.14-1.51.26-.74.26-1.37.18-1.51-.08-.13-.29-.21-.61-.37z"/>
-          </svg>
-          <span>050 523 11 21</span>
-        </a>
-        <button type="button" class="nav-btn" onclick="goHome()">Ana Səhifə</button>
-      </div>
+    </div>
+    <div class="header-actions">
+      <div class="pill views">👁️ <span id="total-views">2050</span></div>
+      <a class="pill wa" href="#" id="wa-link">WhatsApp Kanal</a>
+      <a class="pill wa" href="tel:0505231121">050 523 11 21</a>
+      <a class="pill" href="#">Ana Səhifə</a>
     </div>
   </header>
 
-  <main class="container">
-    <div id="home-view">
-      <div class="hero-card">
-        <div class="hero-title-box">
-          <h1 class="hero-main-title">BİLİK ARENASI</h1>
-          <div class="hero-sub-line">ONLAYN SINAQ PLATFORMASI</div>
-        </div>
-        <div class="hero-motto">Biliklərini sına, nəticəni gör, uğura doğru irəlilə!</div>
-        <div class="hero-features">
-          <div class="hero-pill">Riyaziyyat</div>
-          <div class="hero-pill">Müxtəlif Sınaqlar</div>
-          <div class="hero-pill">100 Ballıq Şkala</div>
-          <div class="hero-pill">Uğur Səninlədir!</div>
-        </div>
+  <main>
+    <section class="hero">
+      <div class="hero-box">
+        <h1>BİLİK ARENASI</h1>
+        <p>ONLAYN SINAQ PLATFORMASI</p>
       </div>
+      <div class="yellow-banner">Biliklərini sına, nəticəni gör, uğura doğru irəlilə!</div>
+      <div class="tags">
+        <div class="tag">Riyaziyyat</div>
+        <div class="tag">Müxtəlif Sınaqlar</div>
+        <div class="tag">100 Ballıq Şkala</div>
+        <div class="tag">Uğur Səninlədir!</div>
+      </div>
+    </section>
 
-      <h2 class="section-title">Sınaqlar</h2>
-      <p class="section-sub">Ödənişsiz riyaziyyat sınaq imtahanları</p>
+    <h2 class="section-title">Sınaqlar</h2>
+    <p class="section-sub">Ödənişsiz riyaziyyat sınaq imtahanları</p>
 
-      <div class="test-list" id="test-list"></div>
-    </div>
-
-    <div id="quiz-view" class="quiz-card" style="display:none;">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding-bottom:12px; border-bottom:1px solid #e2e8f0;">
+    <div class="exam-card">
+      <div class="exam-left">
+        <div class="exam-num">
+          <span>№1</span>
+          <small>ÖDƏNİŞSİZ</small>
+        </div>
         <div>
-          <div id="q-test-title" style="font-weight:800; font-size:1rem; color:#1e1b4b;"></div>
-          <div style="font-size:0.78rem; color:#64748b; font-weight:600;">Müəllim: Nurid Əsədullayev • Ödənişsiz</div>
-          <div class="quiz-contact-links">
-            <a href="https://whatsapp.com/channel/0029VbDf98435fLtiu31MM13" target="_blank" rel="noopener">WhatsApp Kanalı</a>
-            <a href="https://wa.me/994505231121" target="_blank" rel="noopener">050 523 11 21</a>
+          <div class="exam-title">TƏNLİKLƏR SİSTEMİ — SINAQ İMTAHANI (20 SUAL)</div>
+          <div class="exam-meta">
+            <span class="free">Ödənişsiz</span>
+            <span>20 sual</span>
+            <span>45 dəqiqə</span>
+            <span class="joins">İştirak: <strong id="exam1-joins">34</strong></span>
           </div>
         </div>
-        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <div id="q-timer" class="timer-pill">⏱ 45:00</div>
-          <div id="q-visits" style="background:#f3e8ff; color:#4c1d95; padding:6px 12px; border-radius:999px; font-size:0.8rem; font-weight:800; font-variant-numeric:tabular-nums;"></div>
-          <div id="q-progress" style="background:#ede9fe; color:#2e1065; padding:6px 12px; border-radius:999px; font-size:0.8rem; font-weight:800;"></div>
-        </div>
       </div>
-
-      <div class="q-jump-bar" id="q-jump-bar" aria-label="Sual nömrələri"></div>
-
-      <div><span id="q-point-tag" class="q-point-tag"></span></div>
-      <h3 id="q-text" style="margin:8px 0 6px; font-size:1.05rem;"></h3>
-      <div class="options-list" id="q-options"></div>
-      <div class="open-input-wrap" id="q-open-wrap" style="display:none;">
-        <input type="text" id="q-open-input" class="open-input" placeholder="Cavabınızı daxil edin..." oninput="onOpenInput(this.value)" />
-      </div>
-
-      <button type="button" class="btn-purple" id="btn-confirm" onclick="confirmAnswer()">Cavabı təsdiqlə</button>
-
-      <div id="q-explain" class="explain-box" style="display:none;"></div>
-
-      <div class="nav-bar">
-        <button type="button" class="btn-gray" id="btn-prev" onclick="prevQuestion()">Əvvəlki</button>
-        <div style="display:flex; gap:8px;">
-          <button type="button" class="btn-purple" id="btn-next" onclick="nextQuestion()">Növbəti</button>
-          <button type="button" class="btn-purple" id="btn-finish" onclick="finishQuiz()" style="display:none;">Sınağı bitir</button>
-        </div>
-      </div>
-    </div>
-
-    <div id="result-view" class="quiz-card" style="display:none;">
-      <h2 style="margin:0 0 6px;">İmtahan Nəticəsi</h2>
-      <div id="result-summary" style="font-size:0.96rem; font-weight:700; color:#475569;"></div>
-      <div class="result-stats-grid" id="result-stats"></div>
-      <div id="result-list"></div>
-      <div style="margin-top:16px;">
-        <button type="button" class="btn-purple" onclick="goHome()">Ana səhifəyə qayıt</button>
-      </div>
+      <button class="btn-start" onclick="startExam()">Sınağa başla</button>
     </div>
   </main>
 
-  <footer class="site-footer">
+  <footer>
     <div>Müəllim: Nurid Əsədullayev — Bilik Arenası</div>
-    <div class="footer-links">
-      <a href="https://whatsapp.com/channel/0029VbDf98435fLtiu31MM13" target="_blank" rel="noopener">WhatsApp Kanal</a>
-      <a href="https://wa.me/994505231121" target="_blank" rel="noopener">050 523 11 21</a>
+    <div>
+      <a href="#" style="color: var(--green); font-weight: 700; text-decoration: none; margin-right: 12px;">WhatsApp Kanal</a>
+      <a href="tel:0505231121" style="color: var(--green); font-weight: 700; text-decoration: none;">050 523 11 21</a>
     </div>
   </footer>
 
-  <script>
-    const MIN_SITE_VIEWS = 2060;
-    const MIN_PARTICIPANTS = 28;
-    const STORAGE_KEY = "bilik_arenasi_stabil_v1";
+  <!-- Firebase Realtime Database (Bütün cihazlarda ortaq baxış və iştirak sayı üçün) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, runTransaction, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-    let siteViews = MIN_SITE_VIEWS;
-    let participantCounts = {};
-    let currentTest = null;
-    let activeQuestions = [];
-    let currentIndex = 0;
-    let userAnswers = [];
-    let confirmedFlags = [];
-    let remainingSeconds = 0;
-    let timerInterval = null;
+    // Öz Firebase layihə məlumatlarınızı bura yazın:
+    const firebaseConfig = {
+      apiKey: "SIZIN_API_KEY",
+      authDomain: "SIZIN_LAYIHE.firebaseapp.com",
+      databaseURL: "https://SIZIN_LAYIHE-default-rtdb.firebaseio.com",
+      projectId: "SIZIN_LAYIHE",
+      storageBucket: "SIZIN_LAYIHE.appspot.com",
+      messagingSenderId: "SENDER_ID",
+      appId: "APP_ID"
+    };
 
-    function shuffleArray(arr) {
-      const copy = arr.slice();
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
+    const SEED_VIEWS = 2050; // İlk dəfə başlayanda 2050-dən saysın
+    const viewsEl = document.getElementById("total-views");
+    const joinsEl = document.getElementById("exam1-joins");
 
-    function stripOptionPrefix(opt) {
-      return String(opt).replace(/^[A-E]\)\s*/i, "").trim();
-    }
+    const isConfigured = !firebaseConfig.apiKey.startsWith("SIZIN_");
 
-    function prepareShuffledQuestions(questions) {
-      const total = questions.length;
-      return questions.map((q, i) => {
-        let pts = q.points || 5;
-        if (total === 20) pts = 5;
-        else if (total === 25) pts = i < 10 ? 3 : i < 20 ? 4 : 6;
-        else if (total === 30) {
-          const pts3 = new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 27]);
-          pts = pts3.has(i) ? 3 : 4;
+    if (isConfigured) {
+      const app = initializeApp(firebaseConfig);
+      const db = getDatabase(app);
+
+      const viewsRef = ref(db, "stats/totalViews");
+      const joinsRef = ref(db, "stats/exam1Joins");
+
+      // Hər yeni girişdə bazadakı son rəqəmin üzərinə +1 gəlir (məsələn, 2050 -> 2051; 2060 -> 2061)
+      runTransaction(viewsRef, (current) => {
+        if (current === null || typeof current !== "number") {
+          return SEED_VIEWS + 1;
         }
-
-        if (q.open) {
-          return {
-            ...q,
-            open: true,
-            points: pts,
-            answer: String(q.answer).trim(),
-            accepted: Array.isArray(q.accepted) ? q.accepted.map(a => String(a).trim()) : [String(q.answer).trim()]
-          };
-        }
-
-        const letters = ["A", "B", "C", "D", "E"];
-        const targetBody = stripOptionPrefix(q.answer);
-        const rawOpts = shuffleArray(q.options).map((raw, idx) => ({
-          body: stripOptionPrefix(raw),
-          isCorrect: stripOptionPrefix(raw) === targetBody || raw === q.answer || (idx === 0 && !q.options.some(o => stripOptionPrefix(o) === targetBody))
-        }));
-
-        const relabeled = rawOpts.map((item, idx) => ({
-          label: `${letters[idx] || (idx + 1)}) ${item.body}`,
-          isCorrect: item.isCorrect
-        }));
-
-        const correctOption = relabeled.find(o => o.isCorrect) || relabeled[0];
-        return {
-          ...q,
-          points: pts,
-          options: relabeled.map(o => o.label),
-          answer: correctOption.label
-        };
-      });
-    }
-
-    const TESTS = [
-      {
-        id: "tenlikler-sistemi-20",
-        num: "№1",
-        title: "TƏNLİKLƏR SİSTEMİ — SINAQ İMTAHANI (20 SUAL)",
-        minutes: 45,
-        baseParticipants: 34,
-        questions: [
-          {
-            q: "1. <span class=\"sys-box\"><span class=\"sys-brace\">{</span><span class=\"sys-lines\"><span>x + y = 13</span><span>x - y = 3</span></span></span> tənliklər sistemini həll edin:",
-            options: ["A) (5; 8)", "B) (7; 6)", "C) (8; 5)", "D) (9; 4)"],
-            answer: "C) (8; 5)",
-            explain: "Tənlikləri tərəf-tərəfə topladıqda 2x = 16 və buradan x = 8 alınır. Birinci tənlikdə yerinə yazdıqda 8 + y = 13 və y = 5 olur, yəni düzgün cavab C) (8; 5) variantıdır."
-          },
-          {
-            q: "2. <span class=\"sys-box\"><span class=\"sys-brace\">{</span><span class=\"sys-lines\"><span>y = 2x</span><span>x + y = 21</span></span></span> sistemindən x · y hasilini tapın:",
-            options: ["A) 98", "B) 42", "C) 63", "D) 84"],
-            answer: "A) 98",
-            explain: "İkinci tənlikdə y-in yerinə 2x yazsaq 3x = 21 və x = 7 taparıq. Buradan y = 14 və hasil 7 · 14 = 98 edir, yəni düzgün cavab A) 98 variantıdır."
-          },
-          {
-            q: "3. <span class=\"sys-box\"><span class=\"sys-brace\">{</span><span class=\"sys-lines\"><span>3x + y = 17</span><span>2x - y = 8</span></span></span> tənliklər sistemindən x + y cəmini tapın:",
-            options: ["A) 7", "B) 5", "C) 9", "D) 6"],
-            answer: "A) 7",
-            explain: "Tənlikləri tərəf-tərəfə topladıqda 5x = 25 və x = 5 alınır. Birinci tənlikdən y = 2 tapılır və x + y = 5 + 2 = 7 olur, yəni düzgün cavab A) 7 variantıdır."
-          },
-          {
-            q: "4. <span class=\"sys-box\"><span class=\"sys-brace\">{</span><span class=\"sys-lines\"><span>2x + 3y = 18</span><span>5x - 3y = 3</span></span></span> sisteminin həlli olan cütü göstərin:",
-            options: ["A) (4; 3)", "B) (6; 2)", "C) (2; 5)", "D) (3; 4)"],
-            answer: "D) (3; 4)",
-            explain: "Tənlikləri tərəf-tərəfə topladıqda 7x = 21 və x = 3 alınır. Birinci tənlikdə yerinə qoyduqda 6 + 3y = 18 və y = 4 tapılır, yəni düzgün cavab D) (3; 4) variantıdır."
-          },
-          {
-            q: "5. <span class=\"sys-box\"><span class=\"sys-brace\">{</span><span class=\"sys-lines\"><span>4x + 3y = 24</span><span>2x + 3y = 12</span></span></span> sistemindən x + 2y ifadəsinin qiymətini tapın:",
-            options: ["A) 9", "B) 6", "C) 13", "D) 8"],
-            answer: "B) 6",
-            explain: "Birinci tənlikdən ikincini tərəf-tərəfə çıxdıqda 2x = 12 və x = 6 alınır. İkinci tənlikdən y = 0 tapılır və x + 2y = 6 + 0 = 6 olur, yəni düzgün cavab B) 6 variantıdır."
-          },
-          {
-            q: "6. (2; -1) cütü <span class=\"sys-box\"><span class=\"sys-brace\">{</span><span class=\"sys-lines\"><span>ax + y = 5</span><span>x - by = 4</span></span></span> tənliklər sisteminin həlli olarsa, a + b cəmini tapın:",
-            options: ["A) 1", "B) 3", "C) 7", "D) 5"],
-            answer: "D) 5",
-            explain: "Tənliklərdə x = 2 və y = -1 yazdıqda 2a - 1 = 5 və 2 + b = 4 alınır. Buradan a = 3 və b = 2 tapılır ki, onların cəmi D) 5 edir."
-          },
-          {
-            q: "7. <span class=\"sys-box\"><span class=\"sys-brace\">{</span><span class=\"sys-lines\"><span>3x + 2y = 19</span><span>2x + 5y = 20</span></span></span> tənliklər sistemindən x · y hasilini tapın:",
-            options: ["A) 15", "B) 8", "C) 10", "D) 12"],
-            answer: "C) 10",
-            explain: "Birinci tənliyi 2-yə və ikincini 3-ə vurub çıxdıqda 11y = 22 və y = 2 alınır. Birinci tənlikdən x = 5 tapılır və x · y = 10 olur, yəni düzgün cavab C) 10 variantıdır."
-          },
-          {
-            q: "8. a-nın hansı qiymətində <span class=\"sys-box\"><span class=\"sys-brace\">{</span><span class=\"sys-lines\"><span>2x - 3y = 7</span><span>4x - ay = 11</span></span></span> tənliklər sisteminin həlli yoxdur?",
-            options: ["A) -6", "B) 6", "C) 3", "D) -3"],
-            answer: "B) 6",
-            explain: "Həllin olmaması üçün <span class=\"frac\"><span>2</span><span>4</span></span> = <span class=\"frac\"><span>-3</span><span>-a</span></span> şərti ödənməlidir. Tənasübdən a = 6 tapılır, yəni düzgün cavab B) 6 variantıdır."
-          },
-          {
-            q: "9. k-nın hansı qiymətində <span class=\"sys-box\"><span class=\"sys-brace\">{</span><span class=\"sys-lines\"><span>3x + 2y = 5</span><span>6x + 4y = k</span></span></span> sisteminin sonsuz sayda həlli var?",
-            options: ["A) 10", "B) 5", "C) 2,5", "D) 15"],
-            answer: "A) 10",
-            explain: "Sonsuz sayda həllin olması üçün <span class=\"frac\"><span>3</span><span>6</span></span> = <span class=\"frac\"><span>2</span><span>4</span></span> = <span class=\"frac\"><span>5</span><span>k</span></span> bərabərliyi ödənməlidir. Buradan <span class=\"frac\"><span>1</span><span>2</span></span> = <span class=\"frac\"><span>5</span><span>k</span></span> və k = 10 alınır, yəni düzgün cavab A) 10 variantıdır."
-          },
-          {
-            q: "10. <span class=\"sys-box\"><span class=\"sys-brace\">{</span><span class=\"sys-lines\"><span>4x + 5y = 26</span><span>5x + 4y = 28</span></span></span> sistemindən x + y cəmini tapın:",
-            options: ["A) 12", "B) 8", "C) 6", "D) 9"],
-            answer: "C) 6",
-            explain: "Hər iki tənliyi tərəf-tərəfə topladıqda 9x + 9y = 54 alınır. Hər tərəfi 9-a böldükdə x + y = 6 tapılır, yəni düzgün cavab C) 6 variantıdır."
-          },
-          {
-            q: "11. <span class=\"sys-box\"><span class=\"sys-brace\">{</span><span class=\"sys-lines\"><span>7x + 4y = 25</span><span>6x + 3y = 21</span></span></span> sistemindən x + y cəmini hesablayın:",
-            options: ["A) 5", "B) 4", "C) 6", "D) 3"],
-            answer: "B) 4",
-            explain: "Birinci tənlikdən ikincini tərəf-tərəfə çıxdıqda birbaşa x + y = 4 ifadəsi alınır. Düzgün cavab B) 4 variantıdır."
-          },
-          {
-            q: "12. <span class=\"sys-box\"><span class=\"sys-brace\">{</span><span class=\"sys-lines\"><span><span class=\"frac\"><span>x</span><span>2</span></span> + <span class=\"frac\"><span>y</span><span>3</span></span> = 4</span><span><span class=\"frac\"><span>x</span><span>4</span></span> - <span class=\"frac\"><span>y</span><span>6</span></span> = 0</span></span></span> sistemindən x + y cəmini tapın:",
-            options: ["A) 8", "B) 12", "C) 6", "D) 10"],
-            answer: "D) 10",
-            explain: "Birinci tənliyi 6-ya və ikincini 12-yə vurduqda 3x + 2y = 24 və 3x - 2y = 0 sistemi alınır. Tərəf-tərəfə topladıqda x = 4 və y = 6 tapılır ki, onların cəmi D) 10 edir."
-          },
-          {
-            q: "13. <span class=\"sys-box\"><span class=\"sys-brace\">{</span><span class=\"sys-lines\"><span>x - y = 2</span><span>x² - y² = 24</span></span></span> tənliklər sistemindən x · y hasilini tapın:",
-            options: ["A) 35", "B) 24", "C) 48", "D) 15"],
-            answer: "A) 35",
-            explain: "İkinci tənliyi (x - y)(x + y) = 24 şəklində açıb x - y = 2 yazdıqda x + y = 12 alınır. Buradan x = 7 və y = 5 tapılır ki, hasil A) 35 olur."
-          },
-          {
-            q: "14. <span class=\"sys-box\"><span class=\"sys-brace\">{</span><span class=\"sys-lines\"><span>x + y = 7</span><span>xy = 12</span></span></span> sistemindən x² + y² cəmini hesablayın:",
-            options: ["A) 37", "B) 61", "C) 25", "D) 13"],
-            answer: "C) 25",
-            explain: "Müxtəsər vurma düsturuna görə x² + y² = (x + y)² - 2xy ifadəsi doğrudur. Qiymətləri yerinə yazdıqda 7² - 2 · 12 = 49 - 24 = 25 alınır, yəni düzgün cavab C) 25 variantıdır."
-          },
-          {
-            q: "15. <span class=\"sys-box\"><span class=\"sys-brace\">{</span><span class=\"sys-lines\"><span>2(x + y) - y = 13</span><span>3x - (x + y) = 3</span></span></span> sistemindən x · y hasilini tapın:",
-            options: ["A) 12", "B) 20", "C) 15", "D) 18"],
-            answer: "B) 20",
-            explain: "Mötərizələri açdıqda 2x + y = 13 və 2x - y = 3 sistemi alınır. Tərəf-tərəfə topladıqda x = 4 və y = 5 tapılır ki, hasil B) 20 edir."
-          },
-          {
-            q: "16. y = 2x + 1 və y = 5x - 8 düz xətlərinin kəsişmə nöqtəsinin koordinatları cəmini tapın:",
-            options: ["A) 7", "B) 10", "C) 8", "D) 12"],
-            answer: "B) 10",
-            explain: "Kəsişmə nöqtəsini tapmaq üçün 5x - 8 = 2x + 1 tənliyini həll edib x = 3 tapırıq. Yerinə qoyduqda y = 7 alınır və koordinatlar cəmi 3 + 7 = 10 olur, yəni düzgün cavab B) 10 variantıdır."
-          },
-          {
-            q: "17. 3 dəftər və 2 qələmin qiyməti 11 manat, 2 dəftər və 3 qələmin qiyməti isə 9 manatdır. 1 dəftər və 1 qələm birlikdə neçə manatdır?",
-            options: ["A) 4 manat", "B) 5 manat", "C) 3 manat", "D) 6 manat"],
-            answer: "A) 4 manat",
-            explain: "Dəftəri x və qələmi y qəbul etsək 3x + 2y = 11 və 2x + 3y = 9 tənliklərini alarıq. Tərəf-tərəfə toplayıb 5-ə böldükdə x + y = 4 alınır, yəni düzgün cavab A) 4 manat variantıdır."
-          },
-          {
-            q: "18. İki ədədin cəmi 45, fərqi isə 19-dur. Böyük ədədi tapın:",
-            options: ["A) 13", "B) 26", "C) 34", "D) 32"],
-            answer: "D) 32",
-            explain: "Ədədlərin cəmi x + y = 45 və fərqi x - y = 19 şəklində yazılır. Tərəf-tərəfə topladıqda 2x = 64 və böyük ədəd D) 32 tapılır."
-          },
-          {
-            q: "19. Həyətdəki toyuqların və dovşanların birlikdə 20 başı və 56 ayağı var. Həyətdə neçə toyuq var?",
-            options: ["A) 8", "B) 12", "C) 14", "D) 6"],
-            answer: "B) 12",
-            explain: "Toyuqları x və dovşanları y işarə etsək x + y = 20 və 2x + 4y = 56 sistemi qurulur. İkinci tənliyi 2-yə bölüb birincini çıxdıqda dovşanların sayı y = 8 və toyuqların sayı B) 12 alınır."
-          },
-          {
-            q: "20. Düzbucaqlının perimetri 38 sm, uzunluğu isə enindən 5 sm böyükdür. Düzbucaqlının uzunluğunu tapın:",
-            options: ["A) 7 sm", "B) 12 sm", "C) 16 sm", "D) 14 sm"],
-            answer: "B) 12 sm",
-            explain: "Yarımperimetr a + b = 19 və tərəflərin fərqi a - b = 5 tənliklərini tərəf-tərəfə toplayırıq. Buradan 2a = 24 və düzbucaqlının uzunluğu B) 12 sm tapılır."
-          }
-        ]
-      }
-    ];
-
-    function readState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : {};
-      } catch (_) {
-        return {};
-      }
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          siteViews,
-          participantCounts
-        }));
-      } catch (_) {}
-    }
-
-    function initState() {
-      const s = readState();
-      siteViews = Math.max(Number(s.siteViews) || 0, MIN_SITE_VIEWS);
-      participantCounts = {};
-      TESTS.forEach(t => {
-        const minP = Math.max(Number(t.baseParticipants) || 0, MIN_PARTICIPANTS);
-        const savedP = s.participantCounts && Number(s.participantCounts[t.id]);
-        participantCounts[t.id] = Math.max(savedP || 0, minP);
-      });
-      saveState();
-    }
-
-    function updateCounterUI() {
-      const sv = document.getElementById("site-views-count");
-      if (sv) sv.textContent = String(siteViews);
-
-      TESTS.forEach(t => {
-        const val = participantCounts[t.id] || MIN_PARTICIPANTS;
-        document.querySelectorAll(`[data-participants="${t.id}"]`).forEach(el => {
-          el.textContent = `İştirak: ${val}`;
-        });
+        return current + 1;
       });
 
-      if (currentTest) {
-        const qv = document.getElementById("q-visits");
-        if (qv) qv.textContent = `İştirak: ${participantCounts[currentTest.id] || MIN_PARTICIPANTS}`;
-      }
-    }
-
-    function bumpSiteViews() {
-      siteViews = siteViews + 1;
-      saveState();
-      updateCounterUI();
-    }
-
-    function bumpTestParticipants(test) {
-      const minP = Math.max(Number(test.baseParticipants) || 0, MIN_PARTICIPANTS);
-      participantCounts[test.id] = Math.max((participantCounts[test.id] || minP) + 1, minP);
-      saveState();
-      updateCounterUI();
-    }
-
-    function renderTests() {
-      const list = document.getElementById("test-list");
-      list.innerHTML = TESTS.map(t => {
-        const pCount = participantCounts[t.id] || MIN_PARTICIPANTS;
-        return `
-          <div class="test-card">
-            <div class="test-card-left">
-              <div class="num-badge">
-                <div class="num-badge-main">${t.num}</div>
-                <div class="num-badge-tag">ÖDƏNİŞSİZ</div>
-              </div>
-              <div>
-                <h3 class="test-title">${t.title}</h3>
-                <div class="test-meta">
-                  <span class="free-pill">Ödənişsiz</span>
-                  <span>${t.questions.length} sual</span>
-                  <span>${t.minutes} dəqiqə</span>
-                  <span class="count-pill" data-participants="${t.id}">İştirak: ${pCount}</span>
-                </div>
-              </div>
-            </div>
-            <button type="button" class="btn-purple" onclick="startTest('${t.id}')">Sınağa başla</button>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function startTest(testId) {
-      const found = TESTS.find(t => t.id === testId);
-      if (!found) return;
-      currentTest = found;
-      activeQuestions = prepareShuffledQuestions(found.questions);
-      currentIndex = 0;
-      userAnswers = Array(activeQuestions.length).fill(null);
-      confirmedFlags = Array(activeQuestions.length).fill(false);
-
-      document.getElementById("home-view").style.display = "none";
-      document.getElementById("result-view").style.display = "none";
-      document.getElementById("quiz-view").style.display = "block";
-      document.getElementById("q-test-title").textContent = found.title;
-
-      bumpTestParticipants(found);
-      remainingSeconds = (found.minutes || 45) * 60;
-      startTimer();
-      renderQuestion();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function startTimer() {
-      if (timerInterval) clearInterval(timerInterval);
-      updateTimerDisplay();
-      timerInterval = setInterval(() => {
-        remainingSeconds--;
-        updateTimerDisplay();
-        if (remainingSeconds <= 0) {
-          clearInterval(timerInterval);
-          finishQuiz();
+      // Bütün açıq cihazlarda real vaxtda yenilənmə
+      onValue(viewsRef, (snap) => {
+        if (snap.exists()) {
+          viewsEl.textContent = snap.val();
         }
-      }, 1000);
+      });
+
+      onValue(joinsRef, (snap) => {
+        if (snap.exists()) {
+          joinsEl.textContent = snap.val();
+        }
+      });
+
+      window.startExam = function () {
+        runTransaction(joinsRef, (current) => (current || 34) + 1);
+        alert("№1 Tənliklər Sistemi sınağı başladılır!");
+      };
+    } else {
+      // Firebase hələ qoşulmayıbsa, 2050 göstərir
+      viewsEl.textContent = SEED_VIEWS;
+      window.startExam = function () {
+        joinsEl.textContent = Number(joinsEl.textContent) + 1;
+        alert("№1 Tənliklər Sistemi sınağı başladılır!");
+      };
     }
-
-    function updateTimerDisplay() {
-      const el = document.getElementById("q-timer");
-      if (!el) return;
-      const safeSec = Math.max(0, remainingSeconds);
-      const mins = Math.floor(safeSec / 60);
-      const secs = safeSec % 60;
-      el.textContent = `⏱ ${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
-      el.classList.toggle("warning", safeSec <= 180);
-    }
-
-    function normalizeOpenAnswer(val) {
-      return String(val || "").trim().toLowerCase().replace(/\s+/g, " ").replace(/\./g, ",");
-    }
-
-    function isAnswerCorrect(q, userAns) {
-      if (userAns === null || userAns === undefined || String(userAns).trim() === "") return false;
-      if (q.open) {
-        const normUser = normalizeOpenAnswer(userAns);
-        const acceptedList = Array.isArray(q.accepted) ? q.accepted : [q.answer];
-        return acceptedList.some(acc => normalizeOpenAnswer(acc) === normUser);
-      }
-      return userAns === q.answer;
-    }
-
-    function renderJumpBar() {
-      const bar = document.getElementById("q-jump-bar");
-      if (!bar) return;
-      bar.innerHTML = activeQuestions.map((q, idx) => {
-        const ans = userAnswers[idx];
-        const hasAns = ans !== null && ans !== undefined && String(ans).trim() !== "";
-        const isConfirmed = !!confirmedFlags[idx];
-        const classes = ["q-jump-btn"];
-        if (idx === currentIndex) classes.push("current-q");
-        else if (isConfirmed) classes.push(isAnswerCorrect(q, ans) ? "ok-state" : "bad-state");
-        else if (hasAns) classes.push("picked-state");
-        return `<button type="button" class="${classes.join(" ")}" onclick="jumpToQuestion(${idx})">${idx + 1}</button>`;
-      }).join("");
-    }
-
-    function jumpToQuestion(idx) {
-      if (idx >= 0 && idx < activeQuestions.length) {
-        currentIndex = idx;
-        renderQuestion();
-      }
-    }
-
-    function renderQuestion() {
-      const q = activeQuestions[currentIndex];
-      const total = activeQuestions.length;
-      const isConfirmed = !!confirmedFlags[currentIndex];
-
-      renderJumpBar();
-      document.getElementById("q-progress").textContent = `Sual ${currentIndex + 1} / ${total}`;
-      document.getElementById("q-point-tag").textContent = `Qiymət: ${q.points} bal`;
-      document.getElementById("q-text").innerHTML = q.q;
-
-      const optList = document.getElementById("q-options");
-      const openWrap = document.getElementById("q-open-wrap");
-      const openInput = document.getElementById("q-open-input");
-
-      if (q.open) {
-        optList.style.display = "none";
-        openWrap.style.display = "block";
-        openInput.value = userAnswers[currentIndex] || "";
-        openInput.disabled = isConfirmed;
-      } else {
-        openWrap.style.display = "none";
-        optList.style.display = "flex";
-        optList.innerHTML = q.options.map(opt => {
-          let cls = "opt-btn";
-          if (isConfirmed) {
-            if (opt === q.answer) cls += " correct";
-            else if (opt === userAnswers[currentIndex]) cls += " wrong";
-          } else if (opt === userAnswers[currentIndex]) {
-            cls += " picked";
-          }
-          const safeOpt = opt.replace(/'/g, "&#39;");
-          return `<button type="button" class="${cls}" ${isConfirmed ? "disabled" : ""} onclick="selectOption('${safeOpt}')">${opt}</button>`;
-        }).join("");
-      }
-
-      document.getElementById("btn-confirm").style.display = isConfirmed ? "none" : "inline-block";
-      const expBox = document.getElementById("q-explain");
-      if (isConfirmed) {
-        const ok = isAnswerCorrect(q, userAnswers[currentIndex]);
-        expBox.style.display = "block";
-        expBox.className = "explain-box " + (ok ? "ok" : "bad");
-        expBox.innerHTML = `<div style="font-weight:800; margin-bottom:6px;">${ok ? `✓ Düzgün cavab! (+${q.points} bal)` : `✕ Səhv cavab (0 bal) — Düzgün cavab: ${q.answer}`}</div><div>${q.explain}</div>`;
-      } else {
-        expBox.style.display = "none";
-        expBox.innerHTML = "";
-      }
-
-      document.getElementById("btn-prev").disabled = currentIndex === 0;
-      const isLast = currentIndex === total - 1;
-      document.getElementById("btn-next").style.display = isLast ? "none" : "inline-block";
-      document.getElementById("btn-finish").style.display = isLast ? "inline-block" : "none";
-    }
-
-    function selectOption(opt) {
-      if (confirmedFlags[currentIndex]) return;
-      userAnswers[currentIndex] = opt;
-      renderQuestion();
-    }
-
-    function onOpenInput(val) {
-      if (confirmedFlags[currentIndex]) return;
-      userAnswers[currentIndex] = val;
-      renderJumpBar();
-    }
-
-    function confirmAnswer() {
-      const q = activeQuestions[currentIndex];
-      const ans = userAnswers[currentIndex];
-      if (ans === null || ans === undefined || String(ans).trim() === "") {
-        alert(q.open ? "Zəhmət olmasa cavabı yazın!" : "Zəhmət olmasa bir variant seçin!");
-        return;
-      }
-      confirmedFlags[currentIndex] = true;
-      renderQuestion();
-    }
-
-    function prevQuestion() {
-      if (currentIndex > 0) {
-        currentIndex--;
-        renderQuestion();
-      }
-    }
-
-    function nextQuestion() {
-      if (currentIndex < activeQuestions.length - 1) {
-        currentIndex++;
-        renderQuestion();
-      }
-    }
-
-    function finishQuiz() {
-      if (timerInterval) clearInterval(timerInterval);
-      let earnedPoints = 0, maxPoints = 0, correctCount = 0, wrongCount = 0;
-
-      const rowsHtml = activeQuestions.map((q, idx) => {
-        maxPoints += q.points;
-        const chosen = userAnswers[idx];
-        const hasChosen = chosen !== null && chosen !== undefined && String(chosen).trim() !== "";
-        const ok = isAnswerCorrect(q, chosen);
-        if (ok) { earnedPoints += q.points; correctCount++; }
-        else { wrongCount++; }
-        const chosenText = hasChosen ? chosen : "Cavab verilməyib";
-
-        return `
-          <div style="border:1.5px solid ${ok ? "#86efac" : "#fca5a5"}; background:${ok ? "#f0fdf4" : "#fef2f2"}; border-radius:12px; padding:12px; margin-bottom:10px;">
-            <div style="font-weight:800; margin-bottom:4px;">${q.q} <span style="font-size:0.82rem; color:#475569;">(${ok ? `+${q.points}` : "0"} / ${q.points} bal)</span></div>
-            <div style="font-size:0.88rem;">Sizin cavabınız: <b>${chosenText}</b></div>
-            ${!ok ? `<div style="font-size:0.88rem; color:#15803d; font-weight:700;">Düzgün cavab: ${q.answer}</div>` : ""}
-            <div style="font-size:0.84rem; color:#334155; margin-top:6px;">${q.explain}</div>
-          </div>
-        `;
-      }).join("");
-
-      const scaledScore = maxPoints > 0 ? Math.round((earnedPoints / maxPoints) * 100) : 0;
-      document.getElementById("quiz-view").style.display = "none";
-      document.getElementById("result-view").style.display = "block";
-      document.getElementById("result-summary").textContent = `${currentTest.title} — Yekun nəticəniz aşağıda göstərilib`;
-      document.getElementById("result-stats").innerHTML = `
-        <div class="stat-box score-box"><div class="stat-num">${scaledScore} / 100</div><div class="stat-label">Toplam Bal (${earnedPoints} / ${maxPoints})</div></div>
-        <div class="stat-box ok-box"><div class="stat-num">${correctCount}</div><div class="stat-label">Düzgün Cavab</div></div>
-        <div class="stat-box bad-box"><div class="stat-num">${wrongCount}</div><div class="stat-label">Səhv Cavab</div></div>
-      `;
-      document.getElementById("result-list").innerHTML = rowsHtml;
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function goHome() {
-      if (timerInterval) clearInterval(timerInterval);
-      currentTest = null;
-      document.getElementById("quiz-view").style.display = "none";
-      document.getElementById("result-view").style.display = "none";
-      document.getElementById("home-view").style.display = "block";
-      renderTests();
-      updateCounterUI();
-    }
-
-    initState();
-    bumpSiteViews();
-    renderTests();
-    updateCounterUI();
   </script>
 </body>
 </html>
