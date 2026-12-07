@@ -672,7 +672,7 @@
         </div>
         <div class="hero-motto">Biliklərini sına, nəticəni gör, uğura doğru irəlilə!</div>
         <div class="hero-features">
-          <div class="hero-pill">1–11 Siniflər</div>
+          <div class="hero-pill">Riyaziyyat</div>
           <div class="hero-pill">Müxtəlif Sınaqlar</div>
           <div class="hero-pill">100 Ballıq Şkala</div>
           <div class="hero-pill">Uğur Səninlədir!</div>
@@ -680,7 +680,7 @@
       </div>
 
       <h2 class="section-title">Sınaqlar</h2>
-      <p class="section-sub">Ödənişsiz sınaq imtahanları — bütün cihazlarda ortaq canlı sayğac</p>
+      <p class="section-sub">Ödənişsiz riyaziyyat sınaq imtahanları</p>
 
       <div class="test-list" id="test-list"></div>
     </div>
@@ -744,10 +744,10 @@
   </footer>
 
   <script>
-    const COUNTER_NS = "bilik-arenasi-orta-2026";
-    const SITE_KEY = "sayt-baxis-sayaci";
+    const APPS_SCRIPT_URL = "";
     const MIN_SITE_VIEWS = 2050;
     const MIN_PARTICIPANTS = 28;
+    const STORAGE_KEY = "bilik_arenasi_v3_counters";
 
     let siteViews = MIN_SITE_VIEWS;
     let participantCounts = {};
@@ -947,12 +947,34 @@
       }
     ];
 
-    function initDefaults() {
-      siteViews = MIN_SITE_VIEWS;
+    function readLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function saveLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          siteViews,
+          participantCounts
+        }));
+      } catch (_) {}
+    }
+
+    function initCounters() {
+      const saved = readLocal();
+      siteViews = Math.max(Number(saved.siteViews) || 0, MIN_SITE_VIEWS);
       participantCounts = {};
       TESTS.forEach(t => {
-        participantCounts[t.id] = Math.max(Number(t.baseParticipants) || 0, MIN_PARTICIPANTS);
+        const minP = Math.max(Number(t.baseParticipants) || 0, MIN_PARTICIPANTS);
+        const savedP = saved.participantCounts && Number(saved.participantCounts[t.id]);
+        participantCounts[t.id] = Math.max(savedP || 0, minP);
       });
+      saveLocal();
     }
 
     function updateCounterUI() {
@@ -972,56 +994,47 @@
       }
     }
 
-    async function remoteCounter(mode, key, minFloor) {
-      const ts = Date.now() + "_" + Math.random().toString(36).slice(2, 7);
-      const base = `https://api.counterapi.dev/v1/${COUNTER_NS}/${key}`;
-
+    async function callAppsScript(mode, key, minVal) {
+      if (!APPS_SCRIPT_URL) return null;
       try {
-        if (mode === "up") {
-          const res = await fetch(`${base}/up?_=${ts}`, { cache: "no-store" });
-          if (res.ok) {
-            const data = await res.json();
-            let n = Number(data.count ?? data.value ?? data.data?.count);
-            if (Number.isFinite(n) && n > 0) {
-              if (n < minFloor) {
-                const setRes = await fetch(`${base}/set?value=${minFloor}&_=${ts}`, { cache: "no-store" });
-                if (setRes.ok) {
-                  const sd = await setRes.json();
-                  const sn = Number(sd.count ?? sd.value);
-                  if (Number.isFinite(sn) && sn > 0) return sn;
-                }
-                return minFloor;
-              }
-              return n;
-            }
-          }
-        } else {
-          const res = await fetch(`${base}/?_=${ts}`, { cache: "no-store" });
-          if (res.ok) {
-            const data = await res.json();
-            const n = Number(data.count ?? data.value ?? data.data?.count);
-            if (Number.isFinite(n) && n >= minFloor) return n;
-          }
+        const ts = Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+        const url = `${APPS_SCRIPT_URL}?mode=${encodeURIComponent(mode)}&key=${encodeURIComponent(key)}&min=${encodeURIComponent(minVal)}&_=${ts}`;
+        const res = await fetch(url, { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          const n = Number(data.count);
+          if (Number.isFinite(n) && n > 0) return n;
         }
       } catch (_) {}
-
       return null;
     }
 
     async function syncSiteViews(increment) {
-      const val = await remoteCounter(increment ? "up" : "get", SITE_KEY, MIN_SITE_VIEWS);
-      if (Number.isFinite(val) && val > 0) {
-        siteViews = val;
+      if (increment) {
+        siteViews = siteViews + 1;
+        saveLocal();
+        updateCounterUI();
+      }
+      const remote = await callAppsScript(increment ? "up" : "get", "sayt-baxis", MIN_SITE_VIEWS);
+      if (Number.isFinite(remote) && remote > 0) {
+        siteViews = Math.max(remote, siteViews);
+        saveLocal();
         updateCounterUI();
       }
     }
 
     async function syncTestParticipants(test, increment) {
       const floorVal = Math.max(Number(test.baseParticipants) || 0, MIN_PARTICIPANTS);
+      if (increment) {
+        participantCounts[test.id] = Math.max((participantCounts[test.id] || floorVal) + 1, floorVal);
+        saveLocal();
+        updateCounterUI();
+      }
       const key = "sinaq-" + test.id.replace(/[^a-z0-9_-]/g, "-");
-      const val = await remoteCounter(increment ? "up" : "get", key, floorVal);
-      if (Number.isFinite(val) && val > 0) {
-        participantCounts[test.id] = val;
+      const remote = await callAppsScript(increment ? "up" : "get", key, floorVal);
+      if (Number.isFinite(remote) && remote > 0) {
+        participantCounts[test.id] = Math.max(remote, participantCounts[test.id] || floorVal);
+        saveLocal();
         updateCounterUI();
       }
     }
@@ -1271,7 +1284,7 @@
       TESTS.forEach(t => syncTestParticipants(t, false));
     }
 
-    initDefaults();
+    initCounters();
     renderTests();
     updateCounterUI();
     syncSiteViews(true);
