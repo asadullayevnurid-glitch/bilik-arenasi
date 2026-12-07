@@ -644,7 +644,7 @@
             <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
             <circle cx="12" cy="12" r="3"></circle>
           </svg>
-          <span id="site-views-count">2045</span>
+          <span id="site-views-count">2050</span>
         </div>
         <a href="https://whatsapp.com/channel/0029VbDf98435fLtiu31MM13" target="_blank" rel="noopener" class="nav-btn wa-channel-btn">
           <svg class="wa-svg" viewBox="0 0 32 32" fill="#16a34a" aria-hidden="true">
@@ -680,7 +680,7 @@
       </div>
 
       <h2 class="section-title">Sınaqlar</h2>
-      <p class="section-sub">Ödənişsiz sınaq imtahanları — yeni təməl bazası</p>
+      <p class="section-sub">Ödənişsiz sınaq imtahanları — bütün cihazlarda ortaq canlı sayğac</p>
 
       <div class="test-list" id="test-list"></div>
     </div>
@@ -744,9 +744,10 @@
   </footer>
 
   <script>
-    const MIN_SITE_VIEWS = 2045;
+    const COUNTER_NS = "bilik-arenasi-orta-2026";
+    const SITE_KEY = "sayt-baxis-sayaci";
+    const MIN_SITE_VIEWS = 2050;
     const MIN_PARTICIPANTS = 28;
-    const STORAGE_KEY = "bilik_arenasi_v2_counters";
 
     let siteViews = MIN_SITE_VIEWS;
     let participantCounts = {};
@@ -946,34 +947,12 @@
       }
     ];
 
-    function loadSavedData() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : {};
-      } catch (_) {
-        return {};
-      }
-    }
-
-    function saveData() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          siteViews,
-          participantCounts
-        }));
-      } catch (_) {}
-    }
-
-    function initCounters() {
-      const saved = loadSavedData();
-      siteViews = Math.max(Number(saved.siteViews) || 0, MIN_SITE_VIEWS);
+    function initDefaults() {
+      siteViews = MIN_SITE_VIEWS;
       participantCounts = {};
       TESTS.forEach(t => {
-        const minP = Math.max(Number(t.baseParticipants) || 0, MIN_PARTICIPANTS);
-        const savedP = saved.participantCounts && Number(saved.participantCounts[t.id]);
-        participantCounts[t.id] = Math.max(savedP || 0, minP);
+        participantCounts[t.id] = Math.max(Number(t.baseParticipants) || 0, MIN_PARTICIPANTS);
       });
-      saveData();
     }
 
     function updateCounterUI() {
@@ -990,6 +969,60 @@
       if (currentTest) {
         const qv = document.getElementById("q-visits");
         if (qv) qv.textContent = `İştirak: ${participantCounts[currentTest.id] || MIN_PARTICIPANTS}`;
+      }
+    }
+
+    async function remoteCounter(mode, key, minFloor) {
+      const ts = Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+      const base = `https://api.counterapi.dev/v1/${COUNTER_NS}/${key}`;
+
+      try {
+        if (mode === "up") {
+          const res = await fetch(`${base}/up?_=${ts}`, { cache: "no-store" });
+          if (res.ok) {
+            const data = await res.json();
+            let n = Number(data.count ?? data.value ?? data.data?.count);
+            if (Number.isFinite(n) && n > 0) {
+              if (n < minFloor) {
+                const setRes = await fetch(`${base}/set?value=${minFloor}&_=${ts}`, { cache: "no-store" });
+                if (setRes.ok) {
+                  const sd = await setRes.json();
+                  const sn = Number(sd.count ?? sd.value);
+                  if (Number.isFinite(sn) && sn > 0) return sn;
+                }
+                return minFloor;
+              }
+              return n;
+            }
+          }
+        } else {
+          const res = await fetch(`${base}/?_=${ts}`, { cache: "no-store" });
+          if (res.ok) {
+            const data = await res.json();
+            const n = Number(data.count ?? data.value ?? data.data?.count);
+            if (Number.isFinite(n) && n >= minFloor) return n;
+          }
+        }
+      } catch (_) {}
+
+      return null;
+    }
+
+    async function syncSiteViews(increment) {
+      const val = await remoteCounter(increment ? "up" : "get", SITE_KEY, MIN_SITE_VIEWS);
+      if (Number.isFinite(val) && val > 0) {
+        siteViews = val;
+        updateCounterUI();
+      }
+    }
+
+    async function syncTestParticipants(test, increment) {
+      const floorVal = Math.max(Number(test.baseParticipants) || 0, MIN_PARTICIPANTS);
+      const key = "sinaq-" + test.id.replace(/[^a-z0-9_-]/g, "-");
+      const val = await remoteCounter(increment ? "up" : "get", key, floorVal);
+      if (Number.isFinite(val) && val > 0) {
+        participantCounts[test.id] = val;
+        updateCounterUI();
       }
     }
 
@@ -1029,15 +1062,12 @@
       userAnswers = Array(activeQuestions.length).fill(null);
       confirmedFlags = Array(activeQuestions.length).fill(false);
 
-      participantCounts[found.id] = Math.max((participantCounts[found.id] || MIN_PARTICIPANTS) + 1, MIN_PARTICIPANTS);
-      saveData();
-      updateCounterUI();
-
       document.getElementById("home-view").style.display = "none";
       document.getElementById("result-view").style.display = "none";
       document.getElementById("quiz-view").style.display = "block";
       document.getElementById("q-test-title").textContent = found.title;
 
+      syncTestParticipants(found, true);
       remainingSeconds = (found.minutes || 45) * 60;
       startTimer();
       renderQuestion();
@@ -1237,13 +1267,15 @@
       document.getElementById("home-view").style.display = "block";
       renderTests();
       updateCounterUI();
+      syncSiteViews(false);
+      TESTS.forEach(t => syncTestParticipants(t, false));
     }
 
-    initCounters();
-    siteViews = siteViews + 1;
-    saveData();
+    initDefaults();
     renderTests();
     updateCounterUI();
+    syncSiteViews(true);
+    TESTS.forEach(t => syncTestParticipants(t, false));
   </script>
 </body>
 </html>
