@@ -1325,6 +1325,26 @@
       }
     ];
 
+     import { initializeApp } from "https://gstatic.com";
+    import {
+      getFirestore, doc, getDoc, setDoc, updateDoc, increment,
+      collection, addDoc, query, orderBy, limit, onSnapshot
+    } from "https://gstatic.com";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDtdCWyKnDso9EJM59Eqwjkgy75PoBAVKg",
+      authDomain: "https://firebaseapp.com",
+      projectId: "bilik-arenasi",
+      storageBucket: "bilik-arenasi.firebasestorage.app",
+      messagingSenderId: "924927084415",
+      appId: "1:924927084415:web:f01421c94df1a33413bc4a"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const MIN_BASE_PARTICIPANTS = 25;
+    const MIN_SITE_VIEWS = 1750;
+
     const DEFAULT_LEADERBOARD = [
       { name: "Ayan Məmmədova", testTitle: "9-CU SİNİF BURAXILIŞ — 05.04.2026", score: 96, maxScore: 100 },
       { name: "Murad Hüseynov", testTitle: "8-Cİ SİNİF RİYAZİYYAT — ÜMUMİ SINAQ", score: 90, maxScore: 100 },
@@ -1334,355 +1354,161 @@
     ];
 
     const fallbackCounts = {};
-    TESTS.forEach(t => {
-      fallbackCounts[t.id] = Math.max(MIN_BASE_PARTICIPANTS, Number(t.baseCount || MIN_BASE_PARTICIPANTS));
-    });
-
-    function loadLocalViews() {
-      try {
-        const raw = localStorage.getItem(LOCAL_VIEW_STORAGE);
-        return raw ? JSON.parse(raw) : {};
-      } catch (e) {
-        return {};
-      }
-    }
-
-    function saveLocalViews(obj) {
-      try {
-        localStorage.setItem(LOCAL_VIEW_STORAGE, JSON.stringify(obj));
-      } catch (e) {}
-    }
-
-    const localViews = loadLocalViews();
-    const visitCounts = {};
-    TESTS.forEach(t => {
-      visitCounts[t.id] = Math.max(fallbackCounts[t.id], Number(localViews[t.id] || 0));
-    });
-
-    let siteViewsCount = Math.max(MIN_SITE_VIEWS, Number(localStorage.getItem(SITE_VIEW_KEY) || MIN_SITE_VIEWS));
+    TESTS.forEach(t => { fallbackCounts[t.id] = Math.max(MIN_BASE_PARTICIPANTS, Number(t.baseCount || MIN_BASE_PARTICIPANTS)); });
+    const visitCounts = { ...fallbackCounts };
+    let siteViewsCount = MIN_SITE_VIEWS;
+    let leaderboardData = DEFAULT_LEADERBOARD.slice();
+    let lastQuizResult = null;
+    let scoreSavedForCurrentAttempt = false;
 
     function renderSiteViewsBadge() {
       const el = document.getElementById("site-views-count");
-      const safeVal = Math.max(MIN_SITE_VIEWS, Number(siteViewsCount || MIN_SITE_VIEWS));
-      if (el) el.textContent = String(safeVal);
+      if (el) el.textContent = String(Math.max(MIN_SITE_VIEWS, Number(siteViewsCount || MIN_SITE_VIEWS)));
     }
 
-    function getCounterName(testId) {
-      return `${COUNTER_PREFIX}_${testId.replace(/[^a-zA-Z0-9_-]/g, "_")}`;
-    }
-
-    async function callGasCounter(action, key, fallbackValue) {
-      const safeFallback = Math.max(0, Number(fallbackValue || 0));
-      if (!GAS_WEB_APP_URL) return safeFallback;
-
+    async function initSiteViews() {
+      const viewsRef = doc(db, "statistika", "umumi_baxis");
       try {
-        const url = new URL(GAS_WEB_APP_URL);
-        url.searchParams.set("action", action);
-        url.searchParams.set("key", key);
-        url.searchParams.set("min", String(safeFallback));
-        url.searchParams.set("_t", String(Date.now()));
-
-        const res = await fetch(url.toString(), {
-          method: "GET",
-          cache: "no-store"
-        });
-        if (!res.ok) throw new Error("Network response not ok");
-
-        const data = await res.json();
-        const rawVal = Number(
-          data && (data.value !== undefined ? data.value : data.count)
-        );
-
-        if (Number.isFinite(rawVal) && rawVal >= 0) {
-          return Math.max(safeFallback, Math.floor(rawVal));
+        const snap = await getDoc(viewsRef);
+        if (!snap.exists()) await setDoc(viewsRef, { count: MIN_SITE_VIEWS + 1 });
+        else await updateDoc(viewsRef, { count: increment(1) });
+      } catch (e) {}
+      onSnapshot(viewsRef, (docSnap) => {
+        if (docSnap.exists()) {
+          siteViewsCount = Math.max(MIN_SITE_VIEWS, Number(docSnap.data().count || MIN_SITE_VIEWS));
+          renderSiteViewsBadge();
         }
-        return safeFallback;
-      } catch (e) {
-        return safeFallback;
-      }
+      });
     }
 
-    async function trackSiteViewOnce() {
-      const nextLocal = Math.max(MIN_SITE_VIEWS, siteViewsCount + 1);
-      siteViewsCount = nextLocal;
-      try { localStorage.setItem(SITE_VIEW_KEY, String(siteViewsCount)); } catch (e) {}
-      renderSiteViewsBadge();
-
-      const syncedValue = await callGasCounter("hit", SITE_VIEW_KEY, nextLocal);
-      siteViewsCount = Math.max(MIN_SITE_VIEWS, nextLocal, syncedValue);
-      try { localStorage.setItem(SITE_VIEW_KEY, String(siteViewsCount)); } catch (e) {}
-      renderSiteViewsBadge();
+    function initTestVisitsListener() {
+      const visitsRef = doc(db, "statistika", "sinaq_istirak");
+      onSnapshot(visitsRef, (docSnap) => {
+        if (docSnap.exists()) {
+          const data = docSnap.data();
+          TESTS.forEach(t => { visitCounts[t.id] = Math.max(fallbackCounts[t.id], Number(data[t.id] || fallbackCounts[t.id])); });
+          renderTests();
+          updateQuizVisitLabel();
+        }
+      });
     }
 
     async function incrementTestVisit(testId) {
-      const baseMin = Math.max(MIN_BASE_PARTICIPANTS, fallbackCounts[testId] || MIN_BASE_PARTICIPANTS);
-      const currentLocal = Math.max(baseMin, Number(visitCounts[testId] || baseMin));
-      const nextLocal = currentLocal + 1;
-
-      visitCounts[testId] = nextLocal;
-      localViews[testId] = nextLocal;
-      saveLocalViews(localViews);
+      const base = fallbackCounts[testId] || MIN_BASE_PARTICIPANTS;
+      visitCounts[testId] = (visitCounts[testId] || base) + 1;
       updateQuizVisitLabel();
       renderTests();
-
-      const key = getCounterName(testId);
-      const syncedValue = await callGasCounter("hit", key, nextLocal);
-      const finalCount = Math.max(baseMin, nextLocal, syncedValue);
-
-      visitCounts[testId] = finalCount;
-      localViews[testId] = finalCount;
-      saveLocalViews(localViews);
-      updateQuizVisitLabel();
-      renderTests();
-    }
-
-    async function syncAllVisitCounts() {
-      await Promise.all(
-        TESTS.map(async (t) => {
-          const baseMin = Math.max(MIN_BASE_PARTICIPANTS, fallbackCounts[t.id] || MIN_BASE_PARTICIPANTS);
-          const localVal = Math.max(baseMin, Number(visitCounts[t.id] || baseMin));
-          const key = getCounterName(t.id);
-          const synced = await callGasCounter("get", key, localVal);
-          const finalVal = Math.max(baseMin, localVal, synced);
-
-          visitCounts[t.id] = finalVal;
-          localViews[t.id] = finalVal;
-        })
-      );
-      saveLocalViews(localViews);
-      renderTests();
-      updateQuizVisitLabel();
-    }
-
-    function loadLeaderboard() {
+      const visitsRef = doc(db, "statistika", "sinaq_istirak");
       try {
-        const raw = localStorage.getItem(LEADERBOARD_STORAGE);
-        if (!raw) return DEFAULT_LEADERBOARD.slice();
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) && parsed.length ? parsed : DEFAULT_LEADERBOARD.slice();
-      } catch (e) {
-        return DEFAULT_LEADERBOARD.slice();
-      }
-    }
-
-    function saveLeaderboard(list) {
-      try {
-        localStorage.setItem(LEADERBOARD_STORAGE, JSON.stringify(list));
+        const snap = await getDoc(visitsRef);
+        if (!snap.exists()) await setDoc(visitsRef, { [testId]: base + 1 });
+        else await updateDoc(visitsRef, { [testId]: Number(snap.data()[testId] || base) + 1 });
       } catch (e) {}
     }
-
-    let leaderboardData = loadLeaderboard();
-    let lastQuizResult = null;
-    let scoreSavedForCurrentAttempt = false;
+    function initLeaderboardListener() {
+      const q = query(collection(db, "reytinq"), orderBy("score", "desc"), limit(15));
+      onSnapshot(q, (snapshot) => {
+        const firebaseList = [];
+        snapshot.forEach((docSnap) => { firebaseList.push(docSnap.data()); });
+        leaderboardData = firebaseList.length > 0 ? firebaseList : DEFAULT_LEADERBOARD.slice();
+        renderLeaderboard();
+      });
+    }
 
     function renderLeaderboard() {
       const tbody = document.getElementById("leaderboard-body");
       if (!tbody) return;
-
-      const sorted = leaderboardData
-        .slice()
-        .sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0))
-        .slice(0, 10);
-
+      const sorted = leaderboardData.slice().sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0)).slice(0, 10);
       tbody.innerHTML = sorted.map((item, index) => {
         const rank = index + 1;
         const rankClass = rank === 1 ? "lb-rank-1" : rank === 2 ? "lb-rank-2" : rank === 3 ? "lb-rank-3" : "";
         const medal = rank === 1 ? "🥇" : rank === 2 ? "🥈" : rank === 3 ? "🥉" : rank;
-        return `
-          <tr>
-            <td><span class="lb-rank-badge ${rankClass}">${medal}</span></td>
-            <td style="font-weight:700;">${escapeHtml(item.name)}</td>
-            <td style="color:#475569; font-weight:600;">${escapeHtml(item.testTitle)}</td>
-            <td><span class="lb-score-pill">${Number(item.score)} / ${Number(item.maxScore || 100)} bal</span></td>
-          </tr>
-        `;
+        return `<tr><td><span class="lb-rank-badge ${rankClass}">${medal}</span></td><td style="font-weight:700;">${escapeHtml(item.name)}</td><td style="color:#475569; font-weight:600;">${escapeHtml(item.testTitle)}</td><td><span class="lb-score-pill">${Number(item.score)} / ${Number(item.maxScore || 100)} bal</span></td></tr>`;
       }).join("");
     }
 
     function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
-    function saveResultToLeaderboard() {
+    async function saveResultToLeaderboard() {
       if (!lastQuizResult) return;
       if (scoreSavedForCurrentAttempt) {
         document.getElementById("save-lb-status").textContent = "Nəticəniz artıq reytinqə əlavə olunub!";
         return;
       }
-
       const inputEl = document.getElementById("student-name-input");
-      const rawName = (inputEl ? inputEl.value : "").trim();
-      const studentName = rawName || "İştirakçı";
-
-      leaderboardData.push({
-        name: studentName,
-        testTitle: lastQuizResult.testTitle,
-        score: lastQuizResult.score,
-        maxScore: lastQuizResult.maxScore,
-        date: new Date().toISOString()
-      });
-
-      saveLeaderboard(leaderboardData);
-      renderLeaderboard();
-      scoreSavedForCurrentAttempt = true;
-
-      const statusEl = document.getElementById("save-lb-status");
-      if (statusEl) {
-        statusEl.textContent = `✅ ${studentName} (${lastQuizResult.score} bal) reytinq cədvəlinə yazıldı!`;
-      }
-      if (inputEl) inputEl.disabled = true;
       const btnEl = document.getElementById("btn-save-lb");
+      const statusEl = document.getElementById("save-lb-status");
+      const studentName = (inputEl ? inputEl.value : "").trim() || "İştirakçı";
       if (btnEl) btnEl.disabled = true;
+      if (statusEl) statusEl.textContent = "⏳ Yazılır...";
+      try {
+        await addDoc(collection(db, "reytinq"), {
+          name: studentName, testTitle: lastQuizResult.testTitle,
+          score: Number(lastQuizResult.score), maxScore: Number(lastQuizResult.maxScore),
+          createdAt: new Date().toISOString()
+        });
+        scoreSavedForCurrentAttempt = true;
+        if (statusEl) statusEl.textContent = `✅ ${studentName} (${lastQuizResult.score} bal) reytinq cədvəlinə yazıldı!`;
+        if (inputEl) inputEl.disabled = true;
+      } catch (e) {
+        if (statusEl) statusEl.textContent = "❌ Xəta baş verdi, interneti yoxlayın.";
+        if (btnEl) btnEl.disabled = false;
+      }
     }
 
-    function scrollToTests() {
-      const el = document.getElementById("test-list");
-      if (el) el.scrollIntoView({ behavior: "smooth" });
-    }
-
-    let currentFilter = "all";
-    let activeTest = null;
-    let activeQuestions = [];
-    let currentIdx = 0;
-    let selectedAnswers = {};
-    let confirmedQuestions = {};
-    let timerInterval = null;
-    let remainingSeconds = 0;
+    function scrollToTests() { const el = document.getElementById("test-list"); if (el) el.scrollIntoView({ behavior: "smooth" }); }
+    let currentFilter = "all", activeTest = null, activeQuestions = [], currentIdx = 0, selectedAnswers = {}, confirmedQuestions = {}, timerInterval = null, remainingSeconds = 0;
 
     function updateQuizVisitLabel() {
       const el = document.getElementById("q-visits");
-      if (el && activeTest) {
-        const count = Math.max(
-          MIN_BASE_PARTICIPANTS,
-          visitCounts[activeTest.id] || fallbackCounts[activeTest.id] || MIN_BASE_PARTICIPANTS
-        );
-        el.textContent = "👥 İştirak:" + count;
-      }
+      if (el && activeTest) el.textContent = "👥 İştirak:" + Math.max(MIN_BASE_PARTICIPANTS, visitCounts[activeTest.id] || fallbackCounts[activeTest.id] || MIN_BASE_PARTICIPANTS);
     }
-
-    function formatTime(sec) {
-      const s = Math.max(0, sec);
-      const m = Math.floor(s / 60);
-      const r = s % 60;
-      return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
-    }
-
+    function formatTime(sec) { const s = Math.max(0, sec); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }
     function updateTimerDisplay() {
       const el = document.getElementById("q-timer");
       if (!el) return;
       el.textContent = "⏱ " + formatTime(remainingSeconds);
-      if (remainingSeconds <= 120) {
-        el.classList.add("warning");
-      } else {
-        el.classList.remove("warning");
-      }
+      el.classList.toggle("warning", remainingSeconds <= 120);
     }
-
     function startQuizTimer(minutes) {
       stopQuizTimer();
       remainingSeconds = (minutes || 45) * 60;
       updateTimerDisplay();
-      timerInterval = setInterval(() => {
-        remainingSeconds--;
-        updateTimerDisplay();
-        if (remainingSeconds <= 0) {
-          stopQuizTimer();
-          finishQuiz();
-        }
-      }, 1000);
+      timerInterval = setInterval(() => { remainingSeconds--; updateTimerDisplay(); if (remainingSeconds <= 0) { stopQuizTimer(); finishQuiz(); } }, 1000);
     }
-
-    function stopQuizTimer() {
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-      }
-    }
-
-    function setFilter(group, btn) {
-      currentFilter = group;
-      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      renderTests();
-    }
-
+    function stopQuizTimer() { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } }
+    function setFilter(group, btn) { currentFilter = group; document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active")); if (btn) btn.classList.add("active"); renderTests(); }
     function renderTests() {
       const list = document.getElementById("test-list");
-      const filtered = currentFilter === "all"
-        ? TESTS
-        : TESTS.filter(t => t.group === currentFilter);
-
+      const filtered = currentFilter === "all" ? TESTS : TESTS.filter(t => t.group === currentFilter);
       list.innerHTML = filtered.map(t => {
-        const count = Math.max(
-          MIN_BASE_PARTICIPANTS,
-          visitCounts[t.id] || fallbackCounts[t.id] || MIN_BASE_PARTICIPANTS
-        );
-        return `
-          <div class="test-card">
-            <div class="test-card-left">
-              <div class="num-badge">
-                <div class="num-badge-main">${t.num}</div>
-                <div class="num-badge-tag">SINAQ</div>
-              </div>
-              <div>
-                <h3 class="test-title">${t.title}</h3>
-                <div class="test-meta">
-                  <span>📝 ${t.questions.length} sual</span>
-                  <span>⏱ ${t.minutes} dəqiqə</span>
-                  <span>📊 100 bal</span>
-                  <span class="count-pill">👥 İştirak:${count}</span>
-                </div>
-              </div>
-            </div>
-            <button type="button" class="btn-purple" onclick="startQuiz('${t.id}')">Sınağa başla</button>
-          </div>
-        `;
+        const count = Math.max(MIN_BASE_PARTICIPANTS, visitCounts[t.id] || fallbackCounts[t.id] || MIN_BASE_PARTICIPANTS);
+        return `<div class="test-card"><div class="test-card-left"><div class="num-badge"><div class="num-badge-main">${t.num}</div><div class="num-badge-tag">SINAQ</div></div><div><h3 class="test-title">${t.title}</h3><div class="test-meta"><span>📝 ${t.questions.length} sual</span><span>⏱ ${t.minutes} dəqiqə</span><span>📊 100 bal</span><span class="count-pill">👥 İştirak:${count}</span></div></div></div><button type="button" class="btn-purple" onclick="startQuiz('${t.id}')">Sınağa başla</button></div>`;
       }).join("");
     }
 
     function goHome(scrollToLb) {
-      stopQuizTimer();
-      activeTest = null;
+      stopQuizTimer(); activeTest = null;
       document.getElementById("home-view").style.display = "block";
       document.getElementById("quiz-view").style.display = "none";
       document.getElementById("result-view").style.display = "none";
-      renderTests();
-      renderLeaderboard();
-
-      if (scrollToLb) {
-        const lb = document.getElementById("leaderboard-section");
-        if (lb) {
-          lb.scrollIntoView({ behavior: "smooth" });
-          return;
-        }
-      }
+      renderTests(); renderLeaderboard();
+      if (scrollToLb) { const lb = document.getElementById("leaderboard-section"); if (lb) { lb.scrollIntoView({ behavior: "smooth" }); return; } }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function startQuiz(testId) {
       const found = TESTS.find(t => t.id === testId);
       if (!found) return;
-
-      activeTest = found;
-      activeQuestions = prepareShuffledQuestions(found.questions);
-      currentIdx = 0;
-      selectedAnswers = {};
-      confirmedQuestions = {};
-      lastQuizResult = null;
-      scoreSavedForCurrentAttempt = false;
-
+      activeTest = found; activeQuestions = prepareShuffledQuestions(found.questions);
+      currentIdx = 0; selectedAnswers = {}; confirmedQuestions = {}; lastQuizResult = null; scoreSavedForCurrentAttempt = false;
       document.getElementById("home-view").style.display = "none";
       document.getElementById("result-view").style.display = "none";
       document.getElementById("quiz-view").style.display = "block";
       document.getElementById("q-test-title").textContent = found.title;
-
-      incrementTestVisit(found.id);
-      startQuizTimer(found.minutes);
-      renderQuestion();
+      incrementTestVisit(found.id); startQuizTimer(found.minutes); renderQuestion();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -1699,213 +1525,100 @@
     function renderJumpBar() {
       const bar = document.getElementById("q-jump-bar");
       if (!bar || !activeQuestions.length) return;
-
       bar.innerHTML = activeQuestions.map((q, idx) => {
         const classes = ["q-jump-btn"];
         if (idx === currentIdx) classes.push("current-q");
-
-        if (confirmedQuestions[idx]) {
-          const ok = isAnswerCorrect(q, selectedAnswers[idx]);
-          classes.push(ok ? "ok-state" : "bad-state");
-        } else {
+        if (confirmedQuestions[idx]) classes.push(isAnswerCorrect(q, selectedAnswers[idx]) ? "ok-state" : "bad-state");
+        else {
           const val = selectedAnswers[idx];
-          const hasPicked = q.open
-            ? (typeof val === "string" && val.trim() !== "")
-            : (val !== undefined && val !== null);
+          const hasPicked = q.open ? (typeof val === "string" && val.trim() !== "") : (val !== undefined && val !== null);
           if (hasPicked) classes.push("picked-state");
         }
-
-        return `<button type="button" class="${classes.join(" ")}" onclick="jumpToQuestion(${idx})" title="Sual ${idx + 1}">${idx + 1}</button>`;
+        return `<button type="button" class="${classes.join(" ")}" onclick="jumpToQuestion(${idx})">${idx + 1}</button>`;
       }).join("");
     }
 
-    function jumpToQuestion(idx) {
-      if (idx < 0 || idx >= activeQuestions.length) return;
-      currentIdx = idx;
-      renderQuestion();
-    }
+    function jumpToQuestion(idx) { if (idx >= 0 && idx < activeQuestions.length) { currentIdx = idx; renderQuestion(); } }
 
     function renderQuestion() {
-      const q = activeQuestions[currentIdx];
-      const isConfirmed = !!confirmedQuestions[currentIdx];
-      const userAns = selectedAnswers[currentIdx];
-
+      const q = activeQuestions[currentIdx], isConfirmed = !!confirmedQuestions[currentIdx], userAns = selectedAnswers[currentIdx];
       updateQuizVisitLabel();
       document.getElementById("q-progress").textContent = `Sual ${currentIdx + 1} / ${activeQuestions.length}`;
       document.getElementById("q-point-tag").textContent = `⭐ ${q.points} bal`;
       document.getElementById("q-text").innerHTML = q.q;
       renderJumpBar();
-
-      const optsEl = document.getElementById("q-options");
-      const openWrap = document.getElementById("q-open-wrap");
-      const openInput = document.getElementById("q-open-input");
-
+      const optsEl = document.getElementById("q-options"), openWrap = document.getElementById("q-open-wrap"), openInput = document.getElementById("q-open-input");
       if (q.open) {
-        optsEl.style.display = "none";
-        optsEl.innerHTML = "";
-        openWrap.style.display = "block";
-        openInput.value = userAns || "";
-        openInput.disabled = isConfirmed;
+        optsEl.style.display = "none"; optsEl.innerHTML = ""; openWrap.style.display = "block";
+        openInput.value = userAns || ""; openInput.disabled = isConfirmed;
       } else {
-        openWrap.style.display = "none";
-        optsEl.style.display = "flex";
+        openWrap.style.display = "none"; optsEl.style.display = "flex";
         optsEl.innerHTML = q.options.map(opt => {
           let cls = "opt-btn";
-          if (isConfirmed) {
-            if (opt === q.answer) cls += " correct";
-            else if (opt === userAns) cls += " wrong";
-          } else if (opt === userAns) {
-            cls += " picked";
-          }
-          const safeOpt = opt.replace(/'/g, "&#39;");
+          if (isConfirmed) { if (opt === q.answer) cls += " correct"; else if (opt === userAns) cls += " wrong"; }
+          else if (opt === userAns) cls += " picked";
+          const safeOpt = opt.replace(/'/g, "\\'");
           return `<button type="button" class="${cls}" ${isConfirmed ? "disabled" : ""} onclick="selectOption('${safeOpt}')">${opt}</button>`;
         }).join("");
       }
-
-      const confirmBtn = document.getElementById("btn-confirm");
-      confirmBtn.style.display = isConfirmed ? "none" : "inline-block";
-
+      document.getElementById("btn-confirm").style.display = isConfirmed ? "none" : "inline-block";
       const expBox = document.getElementById("q-explain");
       if (isConfirmed) {
         const ok = isAnswerCorrect(q, userAns);
-        expBox.style.display = "block";
-        expBox.className = "explain-box " + (ok ? "ok" : "bad");
-        expBox.innerHTML = `
-          <div style="font-weight:800; margin-bottom:4px;">
-            ${ok ? `✅ Düzgün cavab! (+${q.points} bal)` : `❌ Səhv cavab! Düzgün cavab: ${q.answer} (0 bal)`}
-          </div>
-          <div>${q.explain}</div>
-        `;
-      } else {
-        expBox.style.display = "none";
-        expBox.innerHTML = "";
-      }
-
+        expBox.style.display = "block"; expBox.className = "explain-box " + (ok ? "ok" : "bad");
+        expBox.innerHTML = `<div style="font-weight:800; margin-bottom:4px;">${ok ? `✅ Düzgün cavab! (+${q.points} bal)` : `❌ Səhv cavab! Düzgün cavab: ${q.answer} (0 bal)`}</div><div>${q.explain}</div>`;
+      } else { expBox.style.display = "none"; expBox.innerHTML = ""; }
       document.getElementById("btn-prev").disabled = currentIdx === 0;
       const isLast = currentIdx === activeQuestions.length - 1;
       document.getElementById("btn-next").style.display = isLast ? "none" : "inline-block";
       document.getElementById("btn-finish").style.display = isLast ? "inline-block" : "none";
     }
 
-    function selectOption(opt) {
-      if (confirmedQuestions[currentIdx]) return;
-      selectedAnswers[currentIdx] = opt;
-      renderQuestion();
-    }
-
-    function onOpenInput(val) {
-      if (confirmedQuestions[currentIdx]) return;
-      selectedAnswers[currentIdx] = val;
-      renderJumpBar();
-    }
-
+    function selectOption(opt) { if (!confirmedQuestions[currentIdx]) { selectedAnswers[currentIdx] = opt; renderQuestion(); } }
+    function onOpenInput(val) { if (!confirmedQuestions[currentIdx]) { selectedAnswers[currentIdx] = val; renderJumpBar(); } }
     function confirmAnswer() {
-      const q = activeQuestions[currentIdx];
-      const val = selectedAnswers[currentIdx];
-      if (q.open) {
-        if (!val || !String(val).trim()) {
-          alert("Zəhmət olmasa cavabınızı yazın.");
-          return;
-        }
-      } else {
-        if (!val) {
-          alert("Zəhmət olmasa bir variant seçin.");
-          return;
-        }
-      }
-      confirmedQuestions[currentIdx] = true;
-      renderQuestion();
+      const q = activeQuestions[currentIdx], val = selectedAnswers[currentIdx];
+      if (q.open ? (!val || !String(val).trim()) : !val) { alert("Zəhmət olmasa cavabı daxil edin."); return; }
+      confirmedQuestions[currentIdx] = true; renderQuestion();
     }
-
-    function prevQuestion() {
-      if (currentIdx > 0) {
-        currentIdx--;
-        renderQuestion();
-      }
-    }
-
-    function nextQuestion() {
-      if (currentIdx < activeQuestions.length - 1) {
-        currentIdx++;
-        renderQuestion();
-      }
-    }
+    function prevQuestion() { if (currentIdx > 0) { currentIdx--; renderQuestion(); } }
+    function nextQuestion() { if (currentIdx < activeQuestions.length - 1) { currentIdx++; renderQuestion(); } }
 
     function finishQuiz() {
       stopQuizTimer();
-      let correctCount = 0;
-      let earnedScore = 0;
-      let maxScore = 0;
-
+      let correctCount = 0, earnedScore = 0, maxScore = 0;
       const rowsHtml = activeQuestions.map((q, idx) => {
-        const pts = q.points || 0;
-        maxScore += pts;
+        const pts = q.points || 0; maxScore += pts;
         const uAns = selectedAnswers[idx];
-        const hasAns = q.open
-          ? (typeof uAns === "string" && uAns.trim() !== "")
-          : (uAns !== undefined && uAns !== null);
+        const hasAns = q.open ? (typeof uAns === "string" && uAns.trim() !== "") : (uAns !== undefined && uAns !== null);
         const ok = hasAns && isAnswerCorrect(q, uAns);
-        if (ok) {
-          correctCount++;
-          earnedScore += pts;
-        }
-
-        const displayUserAns = hasAns ? uAns : "Cavab verilməyib";
-
-        return `
-          <div style="padding:12px; margin-bottom:10px; border-radius:12px; border:1px solid ${ok ? "#86efac" : "#fca5a5"}; background:${ok ? "#f0fdf4" : "#fef2f2"};">
-            <div style="font-weight:800; margin-bottom:4px;">${q.q} <span style="color:#4c1d95;">(${ok ? `+${pts}` : `0`} / ${pts} bal)</span></div>
-            <div style="font-size:0.86rem;">Sizin cavabınız: <b>${displayUserAns}</b></div>
-            <div style="font-size:0.86rem;">Düzgün cavab: <b>${q.answer}</b></div>
-            <div style="font-size:0.84rem; color:#334155; margin-top:4px;">${q.explain}</div>
-          </div>
-        `;
+        if (ok) { correctCount++; earnedScore += pts; }
+        return `<div style="padding:12px; margin-bottom:10px; border-radius:12px; border:1px solid ${ok ? "#86efac" : "#fca5a5"}; background:${ok ? "#f0fdf4" : "#fef2f2"};"><div style="font-weight:800; margin-bottom:4px;">${q.q} <span style="color:#4c1d95;">(${ok ? `+${pts}` : `0`} / ${pts} bal)</span></div><div style="font-size:0.86rem;">Sizin cavabınız: <b>${hasAns ? uAns : "Cavab verilməyib"}</b></div><div style="font-size:0.86rem;">Düzgün cavab: <b>${q.answer}</b></div><div style="font-size:0.84rem; color:#334155; margin-top:4px;">${q.explain}</div></div>`;
       }).join("");
 
-      const wrongCount = activeQuestions.length - correctCount;
-      lastQuizResult = {
-        testTitle: activeTest.title,
-        score: earnedScore,
-        maxScore: maxScore
-      };
+      lastQuizResult = { testTitle: activeTest.title, score: earnedScore, maxScore: maxScore };
       scoreSavedForCurrentAttempt = false;
-
-      const nameInput = document.getElementById("student-name-input");
-      const saveBtn = document.getElementById("btn-save-lb");
-      const statusEl = document.getElementById("save-lb-status");
+      const nameInput = document.getElementById("student-name-input"), saveBtn = document.getElementById("btn-save-lb"), statusEl = document.getElementById("save-lb-status");
       if (nameInput) { nameInput.disabled = false; nameInput.value = ""; }
       if (saveBtn) saveBtn.disabled = false;
       if (statusEl) statusEl.textContent = "";
 
       document.getElementById("quiz-view").style.display = "none";
       document.getElementById("result-view").style.display = "block";
-      document.getElementById("result-summary").textContent =
-        `${activeTest.title} — Toplam ${maxScore} bal üzərindən nəticəniz:`;
-
-      document.getElementById("result-stats").innerHTML = `
-        <div class="stat-box score-box">
-          <div class="stat-num">${earnedScore} / ${maxScore}</div>
-          <div class="stat-label">Toplanan Bal</div>
-        </div>
-        <div class="stat-box ok-box">
-          <div class="stat-num">${correctCount}</div>
-          <div class="stat-label">Düzgün Cavab</div>
-        </div>
-        <div class="stat-box bad-box">
-          <div class="stat-num">${wrongCount}</div>
-          <div class="stat-label">Səhv / Cavabsız</div>
-        </div>
-      `;
-
+      document.getElementById("result-summary").textContent = `${activeTest.title} — Toplam ${maxScore} bal üzərindən nəticəniz:`;
+      document.getElementById("result-stats").innerHTML = `<div class="stat-box score-box"><div class="stat-num">${earnedScore} / ${maxScore}</div><div class="stat-label">Toplanan Bal</div></div><div class="stat-box ok-box"><div class="stat-num">${correctCount}</div><div class="stat-label">Düzgün Cavab</div></div><div class="stat-box bad-box"><div class="stat-num">${activeQuestions.length - correctCount}</div><div class="stat-label">Səhv / Cavabsız</div></div>`;
       document.getElementById("result-list").innerHTML = rowsHtml;
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    renderSiteViewsBadge();
-    renderTests();
-    renderLeaderboard();
-    trackSiteViewOnce();
-    syncAllVisitCounts();
+    window.goHome = goHome; window.setFilter = setFilter; window.scrollToTests = scrollToTests;
+    window.startQuiz = startQuiz; window.jumpToQuestion = jumpToQuestion; window.selectOption = selectOption;
+    window.onOpenInput = onOpenInput; window.confirmAnswer = confirmAnswer; window.prevQuestion = prevQuestion;
+    window.nextQuestion = nextQuestion; window.finishQuiz = finishQuiz; window.saveResultToLeaderboard = saveResultToLeaderboard;
+
+    renderSiteViewsBadge(); renderTests(); renderLeaderboard();
+    initSiteViews(); initTestVisitsListener(); initLeaderboardListener();
+
   </script>
 </body>
 </html>
