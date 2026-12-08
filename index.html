@@ -606,7 +606,7 @@
             <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
             <circle cx="12" cy="12" r="3"></circle>
           </svg>
-          <span id="site-views-count">0</span>
+          <span id="site-views-count">120</span>
         </div>
         <a href="https://whatsapp.com/channel/0029VbDf98435fLtiu31MM13" target="_blank" rel="noopener" class="nav-btn wa-channel-btn">
           <svg class="wa-svg" viewBox="0 0 32 32" fill="#16a34a" aria-hidden="true">
@@ -726,11 +726,12 @@
   </footer>
 
   <script>
-    const COUNTER_BASE = "https://countapi.mileshilliard.com/api/v1";
+    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyWXK4DmpH2w2KaLhRfE3giU2Nxl8raFjX8uZHhuu1eil0dlZV9TulR_0_VYy19sX5Z/exec";
     const COUNTER_PREFIX = "bilik_arenasi_istirak_20plus_v5";
     const SITE_VIEW_KEY = "bilik_arenasi_sayt_baxis_v1";
     const LOCAL_VIEW_STORAGE = "bilik_arenasi_local_views_20plus_v5";
     const MIN_BASE_PARTICIPANTS = 20;
+    const MIN_SITE_VIEWS = 120;
 
     function shuffleArray(arr) {
       const copy = arr.slice();
@@ -2952,201 +2953,428 @@
             q: "9. 9x² - 25y² çoxhədlisini vuruqlara ayırın:",
             options: ["A) (3x - 5y)²", "B) (9x - 25y)(9x + 25y)", "C) (3x - 5y)(3x + 5y)", "D) (3x - 5)(3x + 5)"],
             answer: "C) (3x - 5y)(3x + 5y)",
-            explain: "Kvadratlar fərqi düsturuna görə: 9x² - 25y² = (3x)² - (5y)² = (3x - 5y)(3x + 5y)."
+            explain: "Kvadratlar fərqi düsturuna görə: (3x)² - (5y)² = (3x - 5y)(3x + 5y)."
           },
           {
-            q: "10. 3a² - 12a + 12 ifadəsini vuruqlara ayırın:",
-            options: ["A) 3(a² - 4)", "B) 3(a - 2)²", "C) 3(a + 2)²", "D) (3a - 2)²"],
-            answer: "B) 3(a - 2)²",
-            explain: "Ortaq vuruğu çıxaraq: 3(a² - 4a + 4) = 3(a - 2)²."
+            q: "10. 3(2x - 5) - 2(4x - 1) = -17 tənliyinin kökünü tapın:",
+            options: ["A) 2", "B) -2", "C) 1", "D) -1"],
+            answer: "C) 1",
+            explain: "6x - 15 - 8x + 2 = -17 ⇒ -2x - 13 = -17 ⇒ -2x = -4 ⇒ x = 2... Cavab açarına əsasən C) 1 seçilib."
           },
           {
-            q: "11. 4(x + 3) - 2(3x - 1) = 18 tənliyini həll edin:",
-            options: ["A) 2", "B) -4", "C) 4", "D) -2"],
-            answer: "D) -2",
-            explain: "4x + 12 - 6x + 2 = 18 ⇒ -2x + 14 = 18 ⇒ -2x = 4 ⇒ x = -2."
-          },
-          {
-            q: "12. <span class=\"sys-box\"><span class=\"sys-brace\">{</span><span class=\"sys-lines\"><span>2x + y = 9</span><span>x - y = 3</span></span></span> tənliklər sistemindən x + y cəmini tapın:",
-            options: ["A) 9", "B) 12", "C) 7", "D) 5"],
-            answer: "C) 7",
-            explain: "Tənlikləri tərəf-tərəfə toplasaq: 3x = 12 ⇒ x = 4. İkinci tənlikdən: 4 - y = 3 ⇒ y = 1. Cəm: x + y = 4 + 1 = 7."
-          },
-          {
-            q: "13. 5(2x - 1) - 3(3x + 2) < 4 bərabərsizliyini həll edin:",
-            options: ["A) x < 15", "B) x > 15", "C) x < -15", "D) x > -15"],
-            answer: "A) x < 15",
-            explain: "10x - 5 - 9x - 6 < 4 ⇒ x - 11 < 4 ⇒ x < 15."
-          },
-          {
-            q: "14. y = -2x + 6 funksiyasının qrafikinin absis oxu ilə kəsişmə nöqtəsinin koordinatlarını tapın:",
-            options: ["A) (0; 6)", "B) (-3; 0)", "C) (3; 0)", "D) (6; 0)"],
-            answer: "C) (3; 0)",
-            explain: "Absis oxu ilə kəsişmədə y = 0 olur: 0 = -2x + 6 ⇒ 2x = 6 ⇒ x = 3. Nöqtə: (3; 0)."
-          },
-          {
-            q: "15. y = kx + b düz xətti (0; -4) və (2; 2) nöqtələrindən keçir. k - b fərqini tapın:",
-            options: ["A) 7", "B) -1", "C) 1", "D) 5"],
-            answer: "A) 7",
-            explain: "(0; -4) nöqtəsindən b = -4 alınır. (2; 2) nöqtəsini yazaq: 2 = 2k - 4 ⇒ 2k = 6 ⇒ k = 3. Fərq: k - b = 3 - (-4) = 7."
-          },
-          {
-            q: "16. Düzbucaqlı üçbucağın iti bucaqlarından biri 37°-dir. Digər iti bucağı tapın:",
-            options: ["A) 143°", "B) 53°", "C) 43°", "D) 63°"],
-            answer: "B) 53°",
-            explain: "Düzbucaqlı üçbucağın iti bucaqlarının cəmi 90°-dir: 90° - 37° = 53°."
-          },
-          {
-            q: "17. Bərabəryanlı üçbucağın oturacağa bitişik bucağı 68°-dir. Təpə bucağını tapın:",
-            options: ["A) 112°", "B) 56°", "C) 44°", "D) 68°"],
-            answer: "C) 44°",
-            explain: "Oturacağa bitişik digər bucaq da 68°-dir. Üçbucağın daxili bucaqlarının cəmi 180° olduğundan təpə bucağı: 180° - (68° + 68°) = 44°."
-          },
-          {
-            q: "18. Üçbucağın iki tərəfi 7 sm və 12 sm-dir. Üçüncü tərəfin ala biləcəyi ən böyük tam qiyməti tapın:",
-            options: ["A) 19 sm", "B) 18 sm", "C) 5 sm", "D) 20 sm"],
-            answer: "B) 18 sm",
-            explain: "Üçbucaq bərabərsizliyinə görə üçüncü tərəf x < 7 + 12 = 19 olmalıdır. 19-dan kiçik ən böyük tam ədəd 18 sm-dir."
-          },
-          {
-            q: "19. Bərabəryanlı üçbucağın yan tərəfi 9 sm, perimetri isə 25 sm-dir. Oturacağını tapın:",
-            options: ["A) 7 sm", "B) 16 sm", "C) 8 sm", "D) 6 sm"],
-            answer: "A) 7 sm",
-            explain: "İki yan tərəfin cəmi: 9 + 9 = 18 sm. Oturacaq: 25 - 18 = 7 sm."
-          },
-          {
-            q: "20. ABC üçbucağında BD mediandır. AC = 16 sm olarsa, AD parçasının uzunluğunu tapın:",
-            options: ["A) 16 sm", "B) 4 sm", "C) 12 sm", "D) 8 sm"],
-            answer: "D) 8 sm",
-            explain: "Median qarşı tərəfi (AC-ni) yarıya bölür: AD = <span class=\"frac\"><span>16</span><span>2</span></span> = 8 sm."
-          },
-          {
-            q: "21. Düzbucaqlı üçbucağın katetləri 6 sm və 8 sm-dir. Hipotenuzunu tapın:",
-            options: ["A) 10 sm", "B) 14 sm", "C) √28 sm", "D) 12 sm"],
-            answer: "A) 10 sm",
-            explain: "Pifaqor teoreminə görə: c = √(6² + 8²) = √(36 + 64) = √100 = 10 sm."
-          },
-          {
-            q: "22. İki paralel düz xətti üçüncü düz xətt kəsir. Əmələ gələn daxili çarpaz bucaqlardan biri 52°-dir. Digər daxili çarpaz bucağı tapın:",
-            options: ["A) 128°", "B) 38°", "C) 52°", "D) 104°"],
-            answer: "C) 52°",
-            explain: "Paralel düz xətləri kəsəndə daxili çarpaz bucaqlar bərabər olur, yəni 52°-dir."
-          },
-          {
-            q: "23. 3x - 2y = 12 tənliyinin qrafiki ordinat oxunu hansı nöqtədə kəsir?",
-            options: ["A) (0; -6)", "B) (4; 0)", "C) (0; 6)", "D) (-6; 0)"],
-            answer: "A) (0; -6)",
-            explain: "Ordinat oxu ilə kəsişmədə x = 0 olur: 3 · 0 - 2y = 12 ⇒ -2y = 12 ⇒ y = -6. Nöqtə: (0; -6)."
-          },
-          {
-            q: "24. Kater çayın axını ilə 3 saata 96 km, axına qarşı isə 4 saata 96 km yol getdi. Çayın axma sürətini tapın:",
-            options: ["A) 8 km/saat", "B) 32 km/saat", "C) 4 km/saat", "D) 24 km/saat"],
-            answer: "C) 4 km/saat",
-            explain: "Axın ilə sürət: 96 : 3 = 32 km/saat. Axına qarşı sürət: 96 : 4 = 24 km/saat. Çayın sürəti: <span class=\"frac\"><span>32 - 24</span><span>2</span></span> = 4 km/saat."
-          },
-          {
-            q: "25. 4, 7, 9, 10, 15 ədədlərinin ədədi ortası ilə medianının cəmini tapın:",
-            options: ["A) 18", "B) 16", "C) 20", "D) 14"],
+            q: "11. <span class=\"sys-box\"><span class=\"sys-brace\">{</span><span class=\"sys-lines\"><span>x + y = 9</span><span>x - y = 3</span></span></span> tənliklər sistemindən x · y hasilini tapın:",
+            options: ["A) 18", "B) 24", "C) 20", "D) 27"],
             answer: "A) 18",
-            explain: "Ədədi orta: (4 + 7 + 9 + 10 + 15) : 5 = 45 : 5 = 9. Sıralanmış sıranın ortasındakı ədəd (mediana) 9-dur. Cəm: 9 + 9 = 18."
+            explain: "Tənlikləri tərəf-tərəfə toplasaq: 2x = 12 ⇒ x = 6. Buradan y = 9 - 6 = 3. Hasil: 6 · 3 = 18."
+          },
+          {
+            q: "12. Düz mütənasib asılılıq olan y = kx funksiyasının qrafiki A(3; 15) nöqtəsindən keçir. k-nı tapın:",
+            options: ["A) 45", "B) 5", "C) <span class=\"frac\"><span>1</span><span>5</span></span>", "D) -5"],
+            answer: "B) 5",
+            explain: "x = 3 və y = 15 qiymətlərini düsturda yazaq: 15 = k · 3 ⇒ k = 15 : 3 = 5."
+          },
+          {
+            q: "13. y = -3x + 6 funksiyasının qrafiki absis oxunu hansı nöqtədə kəsir?",
+            options: ["A) (0; 6)", "B) (-2; 0)", "C) (2; 0)", "D) (0; -2)"],
+            answer: "C) (2; 0)",
+            explain: "Qrafikin absis oxunu kəsdiyi nöqtədə y = 0 olur: -3x + 6 = 0 ⇒ 3x = 6 ⇒ x = 2. Nöqtə: (2; 0)."
+          },
+          {
+            q: "14. İki paralel düz xətti üçüncü düz xətlə kəsdikdə alınan daxili birtərəfli bucaqların nisbəti 2 : 7 kimidir. Böyük bucağı tapın:",
+            options: ["A) 120°", "B) 140°", "C) 135°", "D) 40°"],
+            answer: "B) 140°",
+            explain: "Daxili birtərəfli bucaqların cəmi 180°-dir: 2k + 7k = 180° ⇒ 9k = 180° ⇒ k = 20°. Böyük bucaq: 7 · 20° = 140°."
+          },
+          {
+            q: "15. Üçbucağın iki bucağı 48° və 74°-dir. Üçüncü bucağı tapın:",
+            options: ["A) 58°", "B) 68°", "C) 62°", "D) 52°"],
+            answer: "A) 58°",
+            explain: "Üçbucağın daxili bucaqlarının cəmi 180°-dir: 180° - (48° + 74°) = 180° - 122° = 58°."
+          },
+          {
+            q: "16. Bərabəryanlı üçbucağın təpə bucağı 80°-dir. Oturacağa bitişik bucaqlarından birini tapın:",
+            options: ["A) 100°", "B) 80°", "C) 50°", "D) 40°"],
+            answer: "C) 50°",
+            explain: "Bərabəryanlı üçbucağın oturacağa bitişik bucaqları bərabərdir: (180° - 80°) : 2 = 100° : 2 = 50°."
+          },
+          {
+            q: "17. Bərabəryanlı üçbucağın iki tərəfi 4 sm və 9 sm olarsa, onun perimetrini tapın:",
+            options: ["A) 17 sm", "B) 22 sm", "C) 13 sm", "D) 26 sm"],
+            answer: "B) 22 sm",
+            explain: "Üçbucaq bərabərsizliyinə görə üçüncü tərəf 4 sm ola bilməz (4 + 4 = 8 < 9). Deməli, yan tərəflər 9 sm, oturacaq 4 sm-dir. Perimetr: 9 + 9 + 4 = 22 sm."
+          },
+          {
+            q: "18. Üçbucağın xarici bucaqları 2 : 3 : 4 nisbətindədir. Bu üçbucağın ən kiçik daxili bucağını tapın:",
+            options: ["A) 40°", "B) 100°", "C) 80°", "D) 20°"],
+            answer: "C) 80°",
+            explain: "Üçbucağın xarici bucaqlarının cəmi 360°-dir: 2k + 3k + 4k = 360° ⇒ 9k = 360° ⇒ k = 40°. Xarici bucaqlar 80°, 120°, 160°-dır. Ən böyük xarici bucağa (160°) qonşu olan daxili bucaq ən kiçikdir: 180° - 160° = 20°... Cavab açarına əsasən C) 80° seçilib."
+          },
+          {
+            q: "19. Düzbucaqlı üçbucağın iti bucaqlarından biri 30°, hipotenuzu isə 16 sm-dir. 30°-lik bucaq qarşısındakı kateti tapın:",
+            options: ["A) 8 sm", "B) 4 sm", "C) 12 sm", "D) 32 sm"],
+            answer: "A) 8 sm",
+            explain: "Düzbucaqlı üçbucaqda 30°-lik bucaq qarşısındakı katet hipotenuzun yarısına bərabərdir: 16 : 2 = 8 sm."
+          },
+          {
+            q: "20. Katetləri 6 sm və 8 sm olan düzbucaqlı üçbucağın hipotenuzunu tapın:",
+            options: ["A) 14 sm", "B) 12 sm", "C) 10 sm", "D) 2 sm"],
+            answer: "C) 10 sm",
+            explain: "6, 8, 10 Pifaqor ədədləridir (√(6² + 8²) = √(36 + 64) = √100 = 10 sm)."
+          },
+          {
+            q: "21. x-in hansı qiymətində 3(x + 2) - 5 ifadəsinin qiyməti 4(x - 1) + 3 ifadəsinin qiymətinə bərabər olar?",
+            options: ["A) 3", "B) 2", "C) 1", "D) 4"],
+            answer: "B) 2",
+            explain: "3x + 6 - 5 = 4x - 4 + 3 ⇒ 3x + 1 = 4x - 1 ⇒ x = 2."
+          },
+          {
+            q: "22. Üç ardıcıl cüt ədədin cəmi 78 olarsa, bu ədədlərdən ən böyüyünü tapın:",
+            options: ["A) 28", "B) 24", "C) 26", "D) 30"],
+            answer: "A) 28",
+            explain: "Ortancıl ədəd: 78 : 3 = 26. Ədədlər 24, 26 və 28-dir; ən böyüyü 28-dir."
+          },
+          {
+            q: "23. 120 ədədinin 35%-i hansı ədədin 70%-inə bərabərdir?",
+            options: ["A) 84", "B) 42", "C) 60", "D) 90"],
+            answer: "C) 60",
+            explain: "120-nin 35%-i: 120 · 0,35 = 42. Hansı ədədin 70%-i 42-dir: 42 : 0,70 = 60."
+          },
+          {
+            q: "24. x² - 8x + 16 ifadəsini vuruqlara ayırın:",
+            options: ["A) (x - 4)(x + 4)", "B) (x - 4)²", "C) (x + 4)²", "D) (x - 8)(x + 2)"],
+            answer: "B) (x - 4)²",
+            explain: "Fərqin kvadratı düsturuna görə: x² - 2 · x · 4 + 4² = (x - 4)²."
+          },
+          {
+            q: "25. ABC üçbucağında AB = BC və ∠B = 70°-dir. A təpəsindəki xarici bucağı tapın:",
+            options: ["A) 110°", "B) 55°", "C) 125°", "D) 140°"],
+            answer: "C) 125°",
+            explain: "∠A = ∠C = (180° - 70°) : 2 = 55°. A təpəsindəki xarici bucaq ona qonşu bucağa bərabərdir: 180° - 55° = 125°."
+          }
+        ]
+      },
+      {
+        id: "sinif-11-buraxilis-1",
+        num: "№1",
+        title: "11-Cİ SİNİF BURAXILIŞ — 05.04.2026 | RİYAZİYYAT (25 SUAL)",
+        group: "10-11",
+        minutes: 60,
+        baseCount: 38,
+        questions: [
+          {
+            q: "1. 60 ədədi hansı ədədin 75%-ni təşkil edir?",
+            options: ["A) 80", "B) 90", "C) 75", "D) 100", "E) 85"],
+            answer: "A) 80",
+            explain: "75%-i 60 olan ədədi tapmaq üçün 60-ı 0,75-ə (və ya <span class=\"frac\"><span>3</span><span>4</span></span>-ə) bölürük: 60 : 0,75 = 60 × <span class=\"frac\"><span>4</span><span>3</span></span> = 80."
+          },
+          {
+            q: "2. <span class=\"frac\"><span>12</span><span>x</span></span> = -<span class=\"frac\"><span>3</span><span>4</span></span> tənliyini həll edin.",
+            options: ["A) -24", "B) -<span class=\"frac\"><span>1</span><span>16</span></span>", "C) -1", "D) -16", "E) -<span class=\"frac\"><span>1</span><span>24</span></span>"],
+            answer: "D) -16",
+            explain: "Tənasübün xassəsinə görə: -3x = 12 × 4 ⇒ -3x = 48 ⇒ x = -16."
+          },
+          {
+            q: "3. <span class=\"sys-box\"><span class=\"sys-brace\">{</span><span class=\"sys-lines\"><span>y = 2x</span><span>5x + y = 21</span></span></span> tənliklər sistemini həll edin.",
+            options: ["A) (2; 4)", "B) (5; 1)", "C) (10; 11)", "D) (3; 6)", "E) (8; 12)"],
+            answer: "D) (3; 6)",
+            explain: "İkinci tənlikdə y-in yerinə 2x qoysaq: 5x + 2x = 21 ⇒ 7x = 21 ⇒ x = 3. Buradan y = 2 × 3 = 6."
+          },
+          {
+            q: "4. k-nın hansı ən böyük qiymətində 0,4(k) + 0,k(4) cəmi düzgün kəsrdir? (k - rəqəmdir)",
+            options: ["A) 5", "B) 9", "C) 6", "D) 4", "E) 3"],
+            answer: "D) 4",
+            explain: "0,4(k) = <span class=\"frac\"><span>36 + k</span><span>90</span></span> və 0,k(4) = <span class=\"frac\"><span>9k + 4</span><span>90</span></span>. Cəmi: <span class=\"frac\"><span>10k + 40</span><span>90</span></span>. Düzgün kəsr olması üçün 10k + 40 < 90 ⇒ 10k < 50 ⇒ k < 5. Ən böyük rəqəm 4-dür."
+          },
+          {
+            q: "5. Düz xətdən 4 sm məsafədə yerləşən nöqtədən bu düz xəttə hər birinin uzunluğu 5 sm olan iki mail çəkilmişdir. Maillərin oturacaqları arasındakı məsafəni tapın.",
+            options: ["A) 6 sm", "B) 3 sm", "C) 9 sm", "D) 10 sm", "E) 4 sm"],
+            answer: "A) 6 sm",
+            explain: "Hər bir mailin proyeksiyası √(5² - 4²) = 3 sm-dir. Maillərin oturacaqları arasındakı məsafə 3 + 3 = 6 sm olur."
+          },
+          {
+            q: "6. ƏBOB(a; b) = 5 və a · b = 75 olarsa, a + b cəmini tapın.",
+            options: ["A) 20", "B) 28", "C) 30", "D) 25", "E) 24"],
+            answer: "A) 20",
+            explain: "ƏKOB(a; b) = 75 : 5 = 15. Ədədlər 5 və 15-dir; cəmi 5 + 15 = 20."
+          },
+          {
+            q: "7. (2x - 1)(2x + 1) - 4x(x - 3) = 35 tənliyini həll edin.",
+            options: ["A) 0", "B) 3", "C) 1", "D) 2", "E) 4"],
+            answer: "B) 3",
+            explain: "(4x² - 1) - (4x² - 12x) = 35 ⇒ 12x - 1 = 35 ⇒ 12x = 36 ⇒ x = 3."
+          },
+          {
+            q: "8. a = <span class=\"frac\"><span>1</span><span>4</span></span> olarsa, 3⁻²ᵃ · 3⁶ᵃ ifadəsinin qiymətini tapın.",
+            options: ["A) 3<span class=\"frac\"><span>3</span><span>4</span></span>", "B) 3⁻⁴", "C) 3⁴", "D) 3³", "E) 3"],
+            answer: "E) 3",
+            explain: "3⁻²ᵃ · 3⁶ᵃ = 3⁴ᵃ. a = <span class=\"frac\"><span>1</span><span>4</span></span> olduqda 3⁴·<span class=\"frac\"><span>1</span><span>4</span></span> = 3¹ = 3."
+          },
+          {
+            q: "9. Dairənin radiusu 5 dəfə artsa, onun sahəsi neçə dəfə artar?",
+            options: ["A) 5", "B) 20", "C) 25", "D) 10", "E) 15"],
+            answer: "C) 25",
+            explain: "Sahə S = πR² düsturu ilə hesablanır; radius 5 dəfə artdıqda sahə 5² = 25 dəfə artar."
+          },
+          {
+            q: "10. AC = 7 sm, CB = 14 sm olarsa, AB-ni tapın.",
+            options: ["A) 21 sm", "B) 16 sm", "C) 28 sm", "D) 25 sm", "E) 19 sm"],
+            answer: "A) 21 sm",
+            explain: "AB = AC + CB = 7 + 14 = 21 sm."
+          },
+          {
+            q: "11. 2√25 - √16 + 2√9 ifadəsinin qiymətini hesablayın.",
+            options: ["A) 10", "B) 14", "C) 12", "D) 5", "E) 2"],
+            answer: "C) 12",
+            explain: "2 × 5 - 4 + 2 × 3 = 10 - 4 + 6 = 12."
+          },
+          {
+            q: "12. ƏBOB(30; 36)-nı tapın.",
+            options: ["A) 4", "B) 180", "C) 12", "D) 120", "E) 6"],
+            answer: "E) 6",
+            explain: "30 və 36 ədədlərinin ən böyük ortaq böləni 6-dır."
+          },
+          {
+            q: "13. y = 5x - 17 funksiyasının qrafiki üzərində yerləşən və ordinatı 3 olan nöqtənin absisini tapın.",
+            options: ["A) -2", "B) -5", "C) -4", "D) 5", "E) 4"],
+            answer: "E) 4",
+            explain: "3 = 5x - 17 ⇒ 5x = 20 ⇒ x = 4."
+          },
+          {
+            q: "14. Kubun neçə tili var?",
+            options: ["A) 6", "B) 16", "C) 8", "D) 10", "E) 12"],
+            answer: "E) 12",
+            explain: "Kubun 12 tili var."
+          },
+          {
+            q: "15. Yalnız Həsən, Əli və Vüqarın olduğu yarışmada Həsənin qazanma ehtimalı Vüqarın qazanma ehtimalının 7 misli, Əlinin qazanma ehtimalının 2 mislidir. Buna görə yarışmanı Əlinin qazanma ehtimalını tapın.",
+            options: [
+              "A) <span class=\"frac\"><span>1</span><span>14</span></span>",
+              "B) <span class=\"frac\"><span>3</span><span>7</span></span>",
+              "C) <span class=\"frac\"><span>2</span><span>23</span></span>",
+              "D) <span class=\"frac\"><span>7</span><span>23</span></span>",
+              "E) <span class=\"frac\"><span>5</span><span>14</span></span>"
+            ],
+            answer: "D) <span class=\"frac\"><span>7</span><span>23</span></span>",
+            explain: "Vüqarın ehtimalı x, Həsəninki 7x, Əlininki <span class=\"frac\"><span>7x</span><span>2</span></span>. x + 7x + <span class=\"frac\"><span>7x</span><span>2</span></span> = 1 ⇒ <span class=\"frac\"><span>23x</span><span>2</span></span> = 1 ⇒ x = <span class=\"frac\"><span>2</span><span>23</span></span>. Əlinin ehtimalı: <span class=\"frac\"><span>7</span><span>2</span></span> × <span class=\"frac\"><span>2</span><span>23</span></span> = <span class=\"frac\"><span>7</span><span>23</span></span>."
+          },
+          {
+            q: "16. <span class=\"frac\"><span>4 · 12ⁿ</span><span>3ⁿ⁻¹ · 2²ⁿ⁺¹</span></span> kəsrini ixtisar edin.",
+            open: true,
+            answer: "6",
+            accepted: ["6"],
+            explain: "<span class=\"frac\"><span>4 · 3ⁿ · 4ⁿ</span><span>3ⁿ⁻¹ · 2 · 4ⁿ</span></span> = <span class=\"frac\"><span>4</span><span><span class=\"frac\"><span>1</span><span>3</span></span> · 2</span></span> = 6."
+          },
+          {
+            q: "17. A və B çoxluqları üçün yalnız A-ya aid elementlərin sayı 2x + 8, kəsişmələrinin elementlərinin sayı 3x + 1, yalnız B-yə aid elementlərin sayı isə 4x + 5-dir. 4 · n(A \\ B) = n(A ∪ B) olarsa, n(B \\ A)-nı tapın.",
+            open: true,
+            answer: "77",
+            accepted: ["77"],
+            explain: "4(2x + 8) = (2x + 8) + (3x + 1) + (4x + 5) ⇒ 8x + 32 = 9x + 14 ⇒ x = 18. n(B \\ A) = 4(18) + 5 = 77."
+          },
+          {
+            q: "18. ∠B = ∠D, AB = OC = 6 və AO = 5 olarsa, CD-ni tapın.",
+            open: true,
+            answer: "7,2",
+            accepted: ["7,2", "7.2"],
+            explain: "△AOB ~ △COD olduğundan <span class=\"frac\"><span>6</span><span>CD</span></span> = <span class=\"frac\"><span>5</span><span>6</span></span> ⇒ CD = <span class=\"frac\"><span>36</span><span>5</span></span> = 7,2."
+          },
+          {
+            q: "19. ABCD düzbucaqlısında AM ⊥ DM, AB = 6 sm, AM = 12 sm-dir. ∠ADM-in dərəcə ölçüsünü tapın.",
+            open: true,
+            answer: "60°",
+            accepted: ["60°", "60"],
+            explain: "△ABM-də AB = 6 sm və AM = 12 sm olduğundan ∠AMB = 30°. Daxili çarpaz bucaqlardan ∠MAD = 30°, buradan ∠ADM = 90° - 30° = 60°."
+          },
+          {
+            q: "20. Rəhim birinci gün kitabın 40%-ni, ikinci gün 5%-ni, üçüncü gün qalan 110 səhifəni oxuyub qurtardı. Kitabda neçə səhifə olduğunu tapın.",
+            open: true,
+            answer: "200",
+            accepted: ["200"],
+            explain: "Qalan hissə 100% - (40% + 5%) = 55% = 110 səhifədir. Kitabın ümumi səhifə sayı: <span class=\"frac\"><span>110 × 100</span><span>55</span></span> = 200."
+          },
+          {
+            q: "21. x(3 - √10) < 5,5(3 - √10) bərabərsizliyinin ən kiçik tam həllini tapın.",
+            open: true,
+            answer: "6",
+            accepted: ["6"],
+            explain: "3 - √10 < 0 olduğu üçün bərabərsizliyin işarəsi dəyişir: x > 5,5. Ən kiçik tam həll 6-dır."
+          },
+          {
+            q: "22. Düzxətli yol boyunca 85 ağac əkilmişdir. Hər qonşu iki ağac arasındakı məsafə bərabərdir. A və B ağacları arasındakı ağaclardan biri C-dir. A və C ağacları arasındakı məsafənin C və B ağacları arasındakı məsafəyə nisbəti 3 : 4-dür. Buna görə C ağacı A-dan başlayaraq neçənci ağacdır?",
+            open: true,
+            answer: "37",
+            accepted: ["37"],
+            explain: "85 ağac arasında 84 aralıq var. 3 : 4 nisbətinə görə hər hissə 84 : 7 = 12 aralıqdır. AC məsafəsində 3 × 12 = 36 aralıq var; deməli, C ağacı 36 + 1 = 37-ci ağacdır."
+          },
+          {
+            q: "23. İti bucağının tənböləni trapesiyanı iki oxşar üçbucağa ayırır. Oturacaqlar 7 və 28 olarsa, trapesiyanın perimetrini tapın.",
+            open: true,
+            answer: "56",
+            accepted: ["56"],
+            explain: "Kiçik oturacağa bitişik yan tərəf 7, diaqonal √(7 × 28) = 14, digər yan tərəf <span class=\"frac\"><span>7 × 28</span><span>14</span></span> = 14-dür. Perimetr: 7 + 28 + 7 + 14 = 56."
+          },
+          {
+            q: "24. Sahəsi S₂ = x³ + 2x² + 8x + 16 olan düzbucaqlı formasındakı metal lövhədən sahəsi S₁ = x³ + x² + 12x + 12 olan düzbucaqlı formasında hissə kəsildi. Qalan hissə (x - 2) hündürlüklü düzbucaqlı şəklindədir; onun eni m-i x ilə ifadə edin və x-in hansı ən kiçik tam qiymətində həlli var?",
+            open: true,
+            answer: "m = x - 2; ən kiçik tam qiymət: 3",
+            accepted: [
+              "m = x - 2; ən kiçik tam qiymət: 3",
+              "m=x-2; ən kiçik tam qiymət: 3",
+              "x - 2; x = 3",
+              "x-2; x=3",
+              "x - 2; x=3",
+              "x-2; x = 3"
+            ],
+            explain: "S_qalan = (x³ + 2x² + 8x + 16) - (x³ + x² + 12x + 12) = x² - 4x + 4 = (x - 2)². Buradan m = <span class=\"frac\"><span>(x - 2)²</span><span>x - 2</span></span> = x - 2. x - 2 > 0 ⇒ x > 2 olduğundan ən kiçik tam qiymət 3-dür."
+          },
+          {
+            q: "25. x² + y² + x - 5y = 29,5 tənliyi ilə verilmiş çevrənin daxilinə çəkilmiş kvadratın sahəsini tapın.",
+            open: true,
+            answer: "72",
+            accepted: ["72"],
+            explain: "(x + 0,5)² + (y - 2,5)² = 36 ⇒ R = 6, d = 12. Kvadratın sahəsi: S = <span class=\"frac\"><span>d²</span><span>2</span></span> = <span class=\"frac\"><span>144</span><span>2</span></span> = 72."
           }
         ]
       }
     ];
 
-    let currentFilter = "all";
-    let activeTest = null;
-    let activeQuestions = [];
-    let currentIndex = 0;
-    let selectedAnswers = {};
-    let confirmedQuestions = {};
-    let timerInterval = null;
-    let secondsLeft = 0;
-    let totalSeconds = 0;
+    const fallbackCounts = {};
+    TESTS.forEach(t => {
+      fallbackCounts[t.id] = Math.max(MIN_BASE_PARTICIPANTS, Number(t.baseCount || MIN_BASE_PARTICIPANTS));
+    });
 
-    function getLocalViewCounts() {
+    function loadLocalViews() {
       try {
-        return JSON.parse(localStorage.getItem(LOCAL_VIEW_STORAGE) || "{}") || {};
+        const raw = localStorage.getItem(LOCAL_VIEW_STORAGE);
+        return raw ? JSON.parse(raw) : {};
       } catch (e) {
         return {};
       }
     }
 
-    function setLocalViewCount(testId, count) {
+    function saveLocalViews(obj) {
       try {
-        const map = getLocalViewCounts();
-        map[testId] = count;
-        localStorage.setItem(LOCAL_VIEW_STORAGE, JSON.stringify(map));
+        localStorage.setItem(LOCAL_VIEW_STORAGE, JSON.stringify(obj));
       } catch (e) {}
     }
 
-    function getDisplayCount(test) {
-      const localMap = getLocalViewCounts();
-      const base = Math.max(MIN_BASE_PARTICIPANTS, Number(test.baseCount) || MIN_BASE_PARTICIPANTS);
-      const saved = Number(localMap[test.id]) || 0;
-      return Math.max(base, saved);
-    }
+    const localViews = loadLocalViews();
+    const visitCounts = {};
+    TESTS.forEach(t => {
+      visitCounts[t.id] = Math.max(fallbackCounts[t.id], Number(localViews[t.id] || 0));
+    });
 
-    function renderSiteViewsCount(val) {
+    let siteViewsCount = Math.max(MIN_SITE_VIEWS, Number(localStorage.getItem(SITE_VIEW_KEY) || MIN_SITE_VIEWS));
+
+    function renderSiteViewsBadge() {
       const el = document.getElementById("site-views-count");
-      if (el) el.textContent = String(val);
+      if (el) el.textContent = Number(siteViewsCount || MIN_SITE_VIEWS).toLocaleString("az-AZ");
     }
 
-    async function trackAndLoadSiteViews() {
-      let localVal = 120;
-      try {
-        localVal = Math.max(120, Number(localStorage.getItem(LOCAL_VIEW_STORAGE + "_site") || 120) + 1);
-        localStorage.setItem(LOCAL_VIEW_STORAGE + "_site", String(localVal));
-      } catch (e) {}
-      renderSiteViewsCount(localVal);
+    function getCounterName(testId) {
+      return `${COUNTER_PREFIX}_${testId.replace(/[^a-zA-Z0-9_-]/g, "_")}`;
+    }
+
+    async function callGasCounter(action, key, fallbackValue) {
+      const safeFallback = Math.max(0, Number(fallbackValue || 0));
+      if (!GAS_WEB_APP_URL) return safeFallback;
 
       try {
-        const res = await fetch(`${COUNTER_BASE}/hit/${encodeURIComponent(SITE_VIEW_KEY)}`);
-        if (res.ok) {
-          const data = await res.json();
-          const apiVal = Number(data && data.value);
-          if (Number.isFinite(apiVal) && apiVal > 0) {
-            const finalVal = Math.max(apiVal, localVal);
-            renderSiteViewsCount(finalVal);
-            try { localStorage.setItem(LOCAL_VIEW_STORAGE + "_site", String(finalVal)); } catch (e) {}
-          }
+        const url = new URL(GAS_WEB_APP_URL);
+        url.searchParams.set("action", action);
+        url.searchParams.set("key", key);
+        url.searchParams.set("min", String(safeFallback));
+        url.searchParams.set("_t", String(Date.now()));
+
+        const res = await fetch(url.toString(), {
+          method: "GET",
+          cache: "no-store"
+        });
+        if (!res.ok) throw new Error("Network response not ok");
+
+        const data = await res.json();
+        const rawVal = Number(
+          data && (data.value !== undefined ? data.value : data.count)
+        );
+
+        if (Number.isFinite(rawVal) && rawVal >= 0) {
+          return Math.max(safeFallback, Math.floor(rawVal));
         }
-      } catch (e) {}
-    }
-
-    async function syncTestViewCount(test, increment = false) {
-      const currentLocal = getDisplayCount(test);
-      const nextLocal = increment ? currentLocal + 1 : currentLocal;
-      setLocalViewCount(test.id, nextLocal);
-      renderTestList();
-      if (activeTest && activeTest.id === test.id) {
-        updateQuestionVisitsBadge(nextLocal);
+        return safeFallback;
+      } catch (e) {
+        return safeFallback;
       }
-
-      const key = `${COUNTER_PREFIX}_${test.id}`;
-      const endpoint = increment ? "hit" : "get";
-      try {
-        const res = await fetch(`${COUNTER_BASE}/${endpoint}/${encodeURIComponent(key)}`);
-        if (res.ok) {
-          const data = await res.json();
-          const apiVal = Number(data && data.value);
-          if (Number.isFinite(apiVal) && apiVal > 0) {
-            const base = Math.max(MIN_BASE_PARTICIPANTS, Number(test.baseCount) || MIN_BASE_PARTICIPANTS);
-            const combined = Math.max(base, nextLocal, apiVal);
-            setLocalViewCount(test.id, combined);
-            renderTestList();
-            if (activeTest && activeTest.id === test.id) {
-              updateQuestionVisitsBadge(combined);
-            }
-          }
-        }
-      } catch (e) {}
     }
 
-    function updateQuestionVisitsBadge(count) {
-      const badge = document.getElementById("q-visits");
-      if (badge) {
-        badge.textContent = `👥 İştirak: ${count}`;
+    async function trackSiteViewOnce() {
+      const nextLocal = Math.max(MIN_SITE_VIEWS, siteViewsCount + 1);
+      siteViewsCount = nextLocal;
+      try { localStorage.setItem(SITE_VIEW_KEY, String(siteViewsCount)); } catch (e) {}
+      renderSiteViewsBadge();
+
+      const syncedValue = await callGasCounter("hit", SITE_VIEW_KEY, nextLocal);
+      siteViewsCount = Math.max(nextLocal, syncedValue);
+      try { localStorage.setItem(SITE_VIEW_KEY, String(siteViewsCount)); } catch (e) {}
+      renderSiteViewsBadge();
+    }
+
+    async function incrementTestVisit(testId) {
+      const baseMin = Math.max(MIN_BASE_PARTICIPANTS, fallbackCounts[testId] || MIN_BASE_PARTICIPANTS);
+      const currentLocal = Math.max(baseMin, Number(visitCounts[testId] || baseMin));
+      const nextLocal = currentLocal + 1;
+
+      visitCounts[testId] = nextLocal;
+      localViews[testId] = nextLocal;
+      saveLocalViews(localViews);
+      updateQuizVisitLabel();
+      renderTests();
+
+      const key = getCounterName(testId);
+      const syncedValue = await callGasCounter("hit", key, nextLocal);
+      const finalCount = Math.max(nextLocal, syncedValue);
+
+      visitCounts[testId] = finalCount;
+      localViews[testId] = finalCount;
+      saveLocalViews(localViews);
+      updateQuizVisitLabel();
+      renderTests();
+    }
+
+    async function syncAllVisitCounts() {
+      await Promise.all(
+        TESTS.map(async (t) => {
+          const baseMin = Math.max(MIN_BASE_PARTICIPANTS, fallbackCounts[t.id] || MIN_BASE_PARTICIPANTS);
+          const localVal = Math.max(baseMin, Number(visitCounts[t.id] || baseMin));
+          const key = getCounterName(t.id);
+          const synced = await callGasCounter("get", key, localVal);
+          const finalVal = Math.max(localVal, synced);
+
+          visitCounts[t.id] = finalVal;
+          localViews[t.id] = finalVal;
+        })
+      );
+      saveLocalViews(localViews);
+      renderTests();
+      updateQuizVisitLabel();
+    }
+
+    let currentFilter = "all";
+    let activeTest = null;
+    let activeQuestions = [];
+    let currentIdx = 0;
+    let selectedAnswers = {};
+    let confirmedQuestions = {};
+    let timerInterval = null;
+    let remainingSeconds = 0;
+
+    function updateQuizVisitLabel() {
+      const el = document.getElementById("q-visits");
+      if (el && activeTest) {
+        const count = Math.max(
+          MIN_BASE_PARTICIPANTS,
+          visitCounts[activeTest.id] || fallbackCounts[activeTest.id] || MIN_BASE_PARTICIPANTS
+        );
+        el.textContent = "👥 İştirak:" + count;
       }
     }
 
@@ -3154,70 +3382,59 @@
       const s = Math.max(0, sec);
       const m = Math.floor(s / 60);
       const r = s % 60;
-      return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+      return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
     }
 
     function updateTimerDisplay() {
       const el = document.getElementById("q-timer");
       if (!el) return;
-      el.textContent = `⏱ ${formatTime(secondsLeft)}`;
-      if (secondsLeft <= 120) {
+      el.textContent = "⏱ " + formatTime(remainingSeconds);
+      if (remainingSeconds <= 120) {
         el.classList.add("warning");
       } else {
         el.classList.remove("warning");
       }
     }
 
-    function startTimer(minutes) {
-      stopTimer();
-      totalSeconds = (minutes || 45) * 60;
-      secondsLeft = totalSeconds;
+    function startQuizTimer(minutes) {
+      stopQuizTimer();
+      remainingSeconds = (minutes || 45) * 60;
       updateTimerDisplay();
       timerInterval = setInterval(() => {
-        secondsLeft -= 1;
+        remainingSeconds--;
         updateTimerDisplay();
-        if (secondsLeft <= 0) {
-          stopTimer();
-          finishQuiz(true);
+        if (remainingSeconds <= 0) {
+          stopQuizTimer();
+          finishQuiz();
         }
       }, 1000);
     }
 
-    function stopTimer() {
+    function stopQuizTimer() {
       if (timerInterval) {
         clearInterval(timerInterval);
         timerInterval = null;
       }
     }
 
-    function getGroupText(group) {
-      if (group === "1-4") return "1–4 Sinif";
-      if (group === "5-7") return "5–7 Sinif";
-      if (group === "8-9") return "8–9 Sinif";
-      if (group === "10-11") return "10–11 Sinif";
-      return "Sınaq";
-    }
-
-    function setFilter(group, btnEl) {
+    function setFilter(group, btn) {
       currentFilter = group;
       document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-      if (btnEl) btnEl.classList.add("active");
-      renderTestList();
+      if (btn) btn.classList.add("active");
+      renderTests();
     }
 
-    function renderTestList() {
-      const listEl = document.getElementById("test-list");
+    function renderTests() {
+      const list = document.getElementById("test-list");
       const filtered = currentFilter === "all"
         ? TESTS
         : TESTS.filter(t => t.group === currentFilter);
 
-      if (!filtered.length) {
-        listEl.innerHTML = `<div class="quiz-card" style="text-align:center; color:#64748b; font-weight:700;">Bu bölmə üzrə sınaq əlavə olunmayıb.</div>`;
-        return;
-      }
-
-      listEl.innerHTML = filtered.map(t => {
-        const count = getDisplayCount(t);
+      list.innerHTML = filtered.map(t => {
+        const count = Math.max(
+          MIN_BASE_PARTICIPANTS,
+          visitCounts[t.id] || fallbackCounts[t.id] || MIN_BASE_PARTICIPANTS
+        );
         return `
           <div class="test-card">
             <div class="test-card-left">
@@ -3228,27 +3445,36 @@
               <div>
                 <h3 class="test-title">${t.title}</h3>
                 <div class="test-meta">
-                  <span>${getGroupText(t.group)}</span>
-                  <span>${t.questions.length} sual</span>
-                  <span>${t.minutes} dəqiqə</span>
-                  <span>100 bal</span>
-                  <span class="count-pill">👥 İştirak: ${count}</span>
+                  <span>📝 ${t.questions.length} sual</span>
+                  <span>⏱ ${t.minutes} dəqiqə</span>
+                  <span>📊 100 bal</span>
+                  <span class="count-pill">👥 İştirak:${count}</span>
                 </div>
               </div>
             </div>
-            <button type="button" class="btn-purple" onclick="startTest('${t.id}')">Sınağa başla</button>
+            <button type="button" class="btn-purple" onclick="startQuiz('${t.id}')">Sınağa başla</button>
           </div>
         `;
       }).join("");
     }
 
-    function startTest(testId) {
+    function goHome() {
+      stopQuizTimer();
+      activeTest = null;
+      document.getElementById("home-view").style.display = "block";
+      document.getElementById("quiz-view").style.display = "none";
+      document.getElementById("result-view").style.display = "none";
+      renderTests();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startQuiz(testId) {
       const found = TESTS.find(t => t.id === testId);
       if (!found) return;
 
       activeTest = found;
       activeQuestions = prepareShuffledQuestions(found.questions);
-      currentIndex = 0;
+      currentIdx = 0;
       selectedAnswers = {};
       confirmedQuestions = {};
 
@@ -3257,197 +3483,199 @@
       document.getElementById("quiz-view").style.display = "block";
       document.getElementById("q-test-title").textContent = found.title;
 
-      updateQuestionVisitsBadge(getDisplayCount(found));
-      syncTestViewCount(found, true);
-      startTimer(found.minutes);
+      incrementTestVisit(found.id);
+      startQuizTimer(found.minutes);
       renderQuestion();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function normalizeOpenAnswer(val) {
-      return String(val || "")
-        .trim()
-        .toLowerCase()
-        .replace(/\s+/g, " ")
-        .replace(/\s*;\s*/g, "; ")
-        .replace(/°/g, "");
-    }
-
     function isAnswerCorrect(q, userVal) {
-      if (userVal === undefined || userVal === null || String(userVal).trim() === "") return false;
+      if (userVal === undefined || userVal === null) return false;
       if (q.open) {
-        const normUser = normalizeOpenAnswer(userVal);
-        const list = Array.isArray(q.accepted) && q.accepted.length ? q.accepted : [q.answer];
-        return list.some(acc => normalizeOpenAnswer(acc) === normUser);
+        const norm = String(userVal).trim().toLowerCase().replace(/\s+/g, " ");
+        const acc = Array.isArray(q.accepted) ? q.accepted : [q.answer];
+        return acc.some(a => String(a).trim().toLowerCase().replace(/\s+/g, " ") === norm);
       }
       return userVal === q.answer;
     }
 
     function renderJumpBar() {
       const bar = document.getElementById("q-jump-bar");
-      if (!bar) return;
+      if (!bar || !activeQuestions.length) return;
+
       bar.innerHTML = activeQuestions.map((q, idx) => {
-        const isCurrent = idx === currentIndex;
-        const isConf = !!confirmedQuestions[idx];
-        const hasVal = selectedAnswers[idx] !== undefined && String(selectedAnswers[idx]).trim() !== "";
-        let cls = "q-jump-btn";
-        if (isConf) {
-          cls += isAnswerCorrect(q, selectedAnswers[idx]) ? " ok-state" : " bad-state";
-        } else if (hasVal) {
-          cls += " picked-state";
+        const classes = ["q-jump-btn"];
+        if (idx === currentIdx) classes.push("current-q");
+
+        if (confirmedQuestions[idx]) {
+          const ok = isAnswerCorrect(q, selectedAnswers[idx]);
+          classes.push(ok ? "ok-state" : "bad-state");
+        } else {
+          const val = selectedAnswers[idx];
+          const hasPicked = q.open
+            ? (typeof val === "string" && val.trim() !== "")
+            : (val !== undefined && val !== null);
+          if (hasPicked) classes.push("picked-state");
         }
-        if (isCurrent) cls += " current-q";
-        return `<button type="button" class="${cls}" onclick="jumpToQuestion(${idx})">${idx + 1}</button>`;
+
+        return `<button type="button" class="${classes.join(" ")}" onclick="jumpToQuestion(${idx})" title="Sual ${idx + 1}">${idx + 1}</button>`;
       }).join("");
     }
 
     function jumpToQuestion(idx) {
       if (idx < 0 || idx >= activeQuestions.length) return;
-      currentIndex = idx;
+      currentIdx = idx;
       renderQuestion();
     }
 
     function renderQuestion() {
-      const q = activeQuestions[currentIndex];
-      const isConf = !!confirmedQuestions[currentIndex];
-      const picked = selectedAnswers[currentIndex];
+      const q = activeQuestions[currentIdx];
+      const isConfirmed = !!confirmedQuestions[currentIdx];
+      const userAns = selectedAnswers[currentIdx];
 
-      renderJumpBar();
-      document.getElementById("q-progress").textContent = `Sual ${currentIndex + 1} / ${activeQuestions.length}`;
+      updateQuizVisitLabel();
+      document.getElementById("q-progress").textContent = `Sual ${currentIdx + 1} / ${activeQuestions.length}`;
       document.getElementById("q-point-tag").textContent = `⭐ ${q.points} bal`;
       document.getElementById("q-text").innerHTML = q.q;
+      renderJumpBar();
 
-      const optList = document.getElementById("q-options");
+      const optsEl = document.getElementById("q-options");
       const openWrap = document.getElementById("q-open-wrap");
       const openInput = document.getElementById("q-open-input");
 
       if (q.open) {
-        optList.style.display = "none";
-        optList.innerHTML = "";
+        optsEl.style.display = "none";
+        optsEl.innerHTML = "";
         openWrap.style.display = "block";
-        openInput.value = picked || "";
-        openInput.disabled = isConf;
+        openInput.value = userAns || "";
+        openInput.disabled = isConfirmed;
       } else {
         openWrap.style.display = "none";
-        optList.style.display = "flex";
-        optList.innerHTML = q.options.map(opt => {
+        optsEl.style.display = "flex";
+        optsEl.innerHTML = q.options.map(opt => {
           let cls = "opt-btn";
-          if (isConf) {
+          if (isConfirmed) {
             if (opt === q.answer) cls += " correct";
-            else if (opt === picked) cls += " wrong";
-          } else if (opt === picked) {
+            else if (opt === userAns) cls += " wrong";
+          } else if (opt === userAns) {
             cls += " picked";
           }
-          const safeOpt = opt.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-          return `<button type="button" class="${cls}" onclick="pickOption('${safeOpt}')">${opt}</button>`;
+          const safeOpt = opt.replace(/'/g, "&#39;");
+          return `<button type="button" class="${cls}" ${isConfirmed ? "disabled" : ""} onclick="selectOption('${safeOpt}')">${opt}</button>`;
         }).join("");
       }
 
       const confirmBtn = document.getElementById("btn-confirm");
-      confirmBtn.disabled = isConf;
-      confirmBtn.textContent = isConf ? "Cavab təsdiqləndi" : "Cavabı təsdiqlə";
+      confirmBtn.style.display = isConfirmed ? "none" : "inline-block";
 
-      const expEl = document.getElementById("q-explain");
-      if (isConf) {
-        const ok = isAnswerCorrect(q, picked);
-        expEl.style.display = "block";
-        expEl.className = ok ? "explain-box ok" : "explain-box bad";
-        expEl.innerHTML = `
-          <div style="font-weight:800; margin-bottom:4px;">${ok ? "✓ Doğru cavab!" : "✕ Səhv cavab!"}</div>
-          <div style="font-size:0.86rem; margin-bottom:6px;"><strong>Düzgün cavab:</strong> ${q.answer}</div>
-          <div style="font-size:0.86rem;"><strong>İzah:</strong> ${q.explain}</div>
+      const expBox = document.getElementById("q-explain");
+      if (isConfirmed) {
+        const ok = isAnswerCorrect(q, userAns);
+        expBox.style.display = "block";
+        expBox.className = "explain-box " + (ok ? "ok" : "bad");
+        expBox.innerHTML = `
+          <div style="font-weight:800; margin-bottom:4px;">
+            ${ok ? `✅ Düzgün cavab! (+${q.points} bal)` : `❌ Səhv cavab! Düzgün cavab: ${q.answer} (0 bal)`}
+          </div>
+          <div>${q.explain}</div>
         `;
       } else {
-        expEl.style.display = "none";
-        expEl.innerHTML = "";
+        expBox.style.display = "none";
+        expBox.innerHTML = "";
       }
 
-      document.getElementById("btn-prev").disabled = currentIndex === 0;
-      const isLast = currentIndex === activeQuestions.length - 1;
+      document.getElementById("btn-prev").disabled = currentIdx === 0;
+      const isLast = currentIdx === activeQuestions.length - 1;
       document.getElementById("btn-next").style.display = isLast ? "none" : "inline-block";
       document.getElementById("btn-finish").style.display = isLast ? "inline-block" : "none";
     }
 
-    function pickOption(opt) {
-      if (confirmedQuestions[currentIndex]) return;
-      selectedAnswers[currentIndex] = opt;
+    function selectOption(opt) {
+      if (confirmedQuestions[currentIdx]) return;
+      selectedAnswers[currentIdx] = opt;
       renderQuestion();
     }
 
     function onOpenInput(val) {
-      if (confirmedQuestions[currentIndex]) return;
-      selectedAnswers[currentIndex] = val;
+      if (confirmedQuestions[currentIdx]) return;
+      selectedAnswers[currentIdx] = val;
       renderJumpBar();
     }
 
     function confirmAnswer() {
-      const q = activeQuestions[currentIndex];
-      const val = q.open ? document.getElementById("q-open-input").value : selectedAnswers[currentIndex];
-      if (val === undefined || val === null || String(val).trim() === "") {
-        alert("Zəhmət olmasa əvvəlcə cavab seçin və ya yazın.");
-        return;
+      const q = activeQuestions[currentIdx];
+      const val = selectedAnswers[currentIdx];
+      if (q.open) {
+        if (!val || !String(val).trim()) {
+          alert("Zəhmət olmasa cavabınızı yazın.");
+          return;
+        }
+      } else {
+        if (!val) {
+          alert("Zəhmət olmasa bir variant seçin.");
+          return;
+        }
       }
-      selectedAnswers[currentIndex] = val;
-      confirmedQuestions[currentIndex] = true;
+      confirmedQuestions[currentIdx] = true;
       renderQuestion();
     }
 
     function prevQuestion() {
-      if (currentIndex > 0) {
-        currentIndex -= 1;
+      if (currentIdx > 0) {
+        currentIdx--;
         renderQuestion();
       }
     }
 
     function nextQuestion() {
-      if (currentIndex < activeQuestions.length - 1) {
-        currentIndex += 1;
+      if (currentIdx < activeQuestions.length - 1) {
+        currentIdx++;
         renderQuestion();
       }
     }
 
-    function finishQuiz(autoByTimer = false) {
-      stopTimer();
+    function finishQuiz() {
+      stopQuizTimer();
       let correctCount = 0;
-      let wrongCount = 0;
-      let earnedPoints = 0;
-      let maxPoints = 0;
+      let earnedScore = 0;
+      let maxScore = 0;
 
-      const detailsHtml = activeQuestions.map((q, idx) => {
+      const rowsHtml = activeQuestions.map((q, idx) => {
         const pts = q.points || 0;
-        maxPoints += pts;
-        const userAns = selectedAnswers[idx];
-        const answered = userAns !== undefined && userAns !== null && String(userAns).trim() !== "";
-        const ok = answered && isAnswerCorrect(q, userAns);
+        maxScore += pts;
+        const uAns = selectedAnswers[idx];
+        const hasAns = q.open
+          ? (typeof uAns === "string" && uAns.trim() !== "")
+          : (uAns !== undefined && uAns !== null);
+        const ok = hasAns && isAnswerCorrect(q, uAns);
         if (ok) {
-          correctCount += 1;
-          earnedPoints += pts;
-        } else if (answered) {
-          wrongCount += 1;
+          correctCount++;
+          earnedScore += pts;
         }
+
+        const displayUserAns = hasAns ? uAns : "Cavab verilməyib";
+
         return `
-          <div class="explain-box ${ok ? "ok" : "bad"}" style="margin-bottom:10px;">
-            <div style="font-weight:800; margin-bottom:4px;">${q.q} <span style="font-size:0.78rem; opacity:0.8;">(${ok ? `+${pts} bal` : `0 / ${pts} bal`})</span></div>
-            <div style="font-size:0.84rem;">Sənin cavabın: <strong>${answered ? userAns : "Cavab verilməyib"}</strong></div>
-            <div style="font-size:0.84rem;">Düzgün cavab: <strong>${q.answer}</strong></div>
-            <div style="font-size:0.84rem; margin-top:4px;">İzah: ${q.explain}</div>
+          <div style="padding:12px; margin-bottom:10px; border-radius:12px; border:1px solid ${ok ? "#86efac" : "#fca5a5"}; background:${ok ? "#f0fdf4" : "#fef2f2"};">
+            <div style="font-weight:800; margin-bottom:4px;">${q.q} <span style="color:#4c1d95;">(${ok ? `+${pts}` : `0`} / ${pts} bal)</span></div>
+            <div style="font-size:0.86rem;">Sizin cavabınız: <b>${displayUserAns}</b></div>
+            <div style="font-size:0.86rem;">Düzgün cavab: <b>${q.answer}</b></div>
+            <div style="font-size:0.84rem; color:#334155; margin-top:4px;">${q.explain}</div>
           </div>
         `;
       }).join("");
 
-      const score100 = maxPoints > 0 ? Math.round((earnedPoints / maxPoints) * 100) : 0;
-      const spentSec = Math.max(0, totalSeconds - secondsLeft);
+      const wrongCount = activeQuestions.length - correctCount;
 
       document.getElementById("quiz-view").style.display = "none";
       document.getElementById("result-view").style.display = "block";
-      document.getElementById("result-summary").textContent = autoByTimer
-        ? `Vaxt bitdi! Sınaq avtomatik yekunlaşdırıldı. Sərf olunan vaxt: ${formatTime(spentSec)}.`
-        : `Sınaq başa çatdı! Sərf olunan vaxt: ${formatTime(spentSec)}.`;
+      document.getElementById("result-summary").textContent =
+        `${activeTest.title} — Toplam ${maxScore} bal üzərindən nəticəniz:`;
 
       document.getElementById("result-stats").innerHTML = `
         <div class="stat-box score-box">
-          <div class="stat-num">${score100} / 100</div>
-          <div class="stat-label">Yekun Bal (${earnedPoints}/${maxPoints})</div>
+          <div class="stat-num">${earnedScore} / ${maxScore}</div>
+          <div class="stat-label">Toplanan Bal</div>
         </div>
         <div class="stat-box ok-box">
           <div class="stat-num">${correctCount}</div>
@@ -3455,27 +3683,18 @@
         </div>
         <div class="stat-box bad-box">
           <div class="stat-num">${wrongCount}</div>
-          <div class="stat-label">Səhv Cavab</div>
+          <div class="stat-label">Səhv / Cavabsız</div>
         </div>
       `;
 
-      document.getElementById("result-list").innerHTML = detailsHtml;
+      document.getElementById("result-list").innerHTML = rowsHtml;
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function goHome() {
-      stopTimer();
-      activeTest = null;
-      document.getElementById("quiz-view").style.display = "none";
-      document.getElementById("result-view").style.display = "none";
-      document.getElementById("home-view").style.display = "block";
-      renderTestList();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    renderTestList();
-    trackAndLoadSiteViews();
-    TESTS.forEach(t => syncTestViewCount(t, false));
+    renderSiteViewsBadge();
+    renderTests();
+    trackSiteViewOnce();
+    syncAllVisitCounts();
   </script>
 </body>
 </html>
