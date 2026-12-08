@@ -656,9 +656,9 @@
         <div class="leaderboard-header">
           <div>
             <h2 class="section-title" style="margin:0;">🏆 Ümumi Reytinq Cədvəli</h2>
-            <p class="section-sub" style="margin:2px 0 0;">Ən yüksək bal toplayan iştirakçıların siyahısı</p>
+            <p class="section-sub" style="margin:2px 0 0;">Sınaqları bitirən şagirdlərin nəticələri (ən yüksək baldan başlayaraq)</p>
           </div>
-          <button type="button" class="nav-btn" onclick="scrollToTests()">Sınağa başla</button>
+          <button type="button" class="nav-btn" onclick="syncLeaderboardFromCloud(true)">Yenilə</button>
         </div>
         <div class="leaderboard-table-wrap">
           <table class="lb-table">
@@ -728,7 +728,7 @@
 
       <div class="save-score-box" id="save-score-box">
         <input type="text" id="student-name-input" class="open-input" style="max-width:260px; margin:0; padding:10px 12px;" placeholder="Ad və soyadınızı yazın..." />
-        <button type="button" class="btn-purple" id="btn-save-lb" onclick="saveResultToLeaderboard()">Reytinq cədvəlinə yaz</button>
+        <button type="button" class="btn-purple" id="btn-save-lb" onclick="saveResultToLeaderboard()">Reytinq cədvəlinə göndər</button>
         <span id="save-lb-status" style="font-size:0.8rem; font-weight:700; color:#15803d;"></span>
       </div>
 
@@ -755,10 +755,10 @@
 
   <script>
     const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyWXK4DmpH2w2KaLhRfE3giU2Nxl8raFjX8uZHhuu1eil0dlZV9TulR_0_VYy19sX5Z/exec";
-    const COUNTER_PREFIX = "bilik_arenasi_istirak_25plus_v1";
-    const SITE_VIEW_KEY = "bilik_arenasi_sayt_baxis_1700_v1";
-    const LOCAL_VIEW_STORAGE = "bilik_arenasi_local_views_25plus_v1";
-    const LEADERBOARD_STORAGE = "bilik_arenasi_reytinq_v1";
+    const COUNTER_PREFIX = "bilik_arenasi_istirak_25plus_v2";
+    const SITE_VIEW_KEY = "bilik_arenasi_sayt_baxis_1700_v2";
+    const LOCAL_VIEW_STORAGE = "bilik_arenasi_local_views_25plus_v2";
+    const LEADERBOARD_STORAGE = "bilik_arenasi_reytinq_v2";
     const MIN_BASE_PARTICIPANTS = 25;
     const MIN_SITE_VIEWS = 1700;
 
@@ -781,11 +781,9 @@
 
       return orderedQs.map((q, i) => {
         let pts = q.points || 4;
-        if (total === 20) {
-          pts = 5;
-        } else if (total === 25) {
-          pts = i < 10 ? 3 : i < 20 ? 4 : 6;
-        } else if (total === 30) {
+        if (total === 20) pts = 5;
+        else if (total === 25) pts = i < 10 ? 3 : i < 20 ? 4 : 6;
+        else if (total === 30) {
           const pts3 = new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 27]);
           pts = pts3.has(i) ? 3 : 4;
         }
@@ -835,27 +833,27 @@
           { q: "2. 8 ədədindən əvvəl gələn ədəd hansıdır?", options: ["A) 7", "B) 9", "C) 6", "D) 10"], answer: "A) 7", explain: "8 ədədindən bir vahid əvvəl 7 gəlir (8 - 1 = 7)." },
           { q: "3. Cəmi tapın: 4 + 3", options: ["A) 6", "B) 8", "C) 7", "D) 5"], answer: "C) 7", explain: "4 üzərinə 3 əlavə etdikdə 7 alınır." },
           { q: "4. Fərqi tapın: 9 - 4", options: ["A) 6", "B) 5", "C) 4", "D) 7"], answer: "B) 5", explain: "9-dan 4 çıxdıqda 5 qalır." },
-          { q: "5. Hansı ədəd 6-dan böyük, 9-dan kiçikdir?", options: ["A) 5", "B) 6", "C) 9", "D) 8"], answer: "D) 8", explain: "6 ilə 9 arasında yerləşən ədədlər 7 və 8-dir. Variantlarda 8 var." },
-          { q: "6. Cəmi hesablayın: 6 + 5", options: ["A) 11", "B) 10", "C) 12", "D) 9"], answer: "A) 11", explain: "6 + 4 = 10; 10 + 1 = 11." },
-          { q: "7. Fərqi hesablayın: 12 - 5", options: ["A) 8", "B) 6", "C) 7", "D) 9"], answer: "C) 7", explain: "12 - 2 = 10; 10 - 3 = 7." },
+          { q: "5. Hansı ədəd 6-dan böyük, 9-dan kiçikdir?", options: ["A) 5", "B) 6", "C) 9", "D) 8"], answer: "D) 8", explain: "6 ilə 9 arasında 7 və 8 yerləşir." },
+          { q: "6. Cəmi hesablayın: 6 + 5", options: ["A) 11", "B) 10", "C) 12", "D) 9"], answer: "A) 11", explain: "6 + 5 = 11." },
+          { q: "7. Fərqi hesablayın: 12 - 5", options: ["A) 8", "B) 6", "C) 7", "D) 9"], answer: "C) 7", explain: "12 - 5 = 7." },
           { q: "8. Rəfdə 7 kitab var idi. Rəfə 3 kitab da qoydular. Rəfdə neçə kitab oldu?", options: ["A) 4", "B) 10", "C) 9", "D) 11"], answer: "B) 10", explain: "7 + 3 = 10 kitab." },
           { q: "9. Ağacda 10 quş oturmuşdu. 4 quş uçub getdi. Ağacda neçə quş qaldı?", options: ["A) 14", "B) 5", "C) 6", "D) 7"], answer: "C) 6", explain: "10 - 4 = 6 quş." },
-          { q: "10. Boş xanaya hansı ədəd yazılmalıdır: [ ? ] + 5 = 9", options: ["A) 3", "B) 5", "C) 4", "D) 6"], answer: "C) 4", explain: "4 + 5 = 9 (9 - 5 = 4)." },
+          { q: "10. Boş xanaya hansı ədəd yazılmalıdır: [ ? ] + 5 = 9", options: ["A) 3", "B) 5", "C) 4", "D) 6"], answer: "C) 4", explain: "4 + 5 = 9." },
           { q: "11. Boş xanaya hansı ədəd yazılmalıdır: 11 - [ ? ] = 6", options: ["A) 4", "B) 5", "C) 6", "D) 7"], answer: "B) 5", explain: "11 - 5 = 6." },
-          { q: "12. Müqayisə edin: 7 + 2 [ ? ] 10 - 2", options: ["A) >", "B) <", "C) =", "D) +"], answer: "A) >", explain: "7 + 2 = 9 və 10 - 2 = 8. 9 > 8 olduğundan '>' işarəsi qoyulur." },
-          { q: "13. Müqayisə edin: 5 + 4 [ ? ] 12 - 3", options: ["A) >", "B) <", "C) =", "D) -"], answer: "C) =", explain: "5 + 4 = 9 və 12 - 3 = 9. Hər iki tərəf 9-a bərabərdir." },
-          { q: "14. 1 onluq və 3 təklikdən ibarət olan ədəd hansıdır?", options: ["A) 31", "B) 13", "C) 10", "D) 4"], answer: "B) 13", explain: "1 onluq = 10, 3 təklik = 3; 10 + 3 = 13." },
-          { q: "15. 17 ədədində neçə onluq və neçə təklik var?", options: ["A) 7 onluq, 1 təklik", "B) 1 onluq, 17 təklik", "C) 1 onluq, 7 təklik", "D) 0 onluq, 17 təklik"], answer: "C) 1 onluq, 7 təklik", explain: "17 = 10 + 7, yəni 1 onluq və 7 təklik." },
-          { q: "16. İfadənin qiymətini tapın: 10 + 4 - 2", options: ["A) 12", "B) 16", "C) 8", "D) 14"], answer: "A) 12", explain: "10 + 4 = 14; 14 - 2 = 12." },
-          { q: "17. İfadənin qiymətini hesablayın: 15 - 5 + 3", options: ["A) 7", "B) 13", "C) 12", "D) 10"], answer: "B) 13", explain: "15 - 5 = 10; 10 + 3 = 13." },
-          { q: "18. 6, 8, 10, 12... ardıcıllığında növbəti ədəd hansıdır?", options: ["A) 13", "B) 15", "C) 14", "D) 16"], answer: "C) 14", explain: "Ədədlər 2-2 artır: 12 + 2 = 14." },
-          { q: "19. Düzbucaqlının neçə tərəfi və neçə təpəsi var?", options: ["A) 3 tərəfi, 3 təpəsi", "B) 4 tərəfi, 4 təpəsi", "C) 5 tərəfi, 5 təpəsi", "D) 4 tərəfi, 3 təpəsi"], answer: "B) 4 tərəfi, 4 təpəsi", explain: "Düzbucaqlının 4 tərəfi və 4 təpə nöqtəsi var." },
-          { q: "20. Hansı fiqurun tərəfi və təpəsi yoxdur?", options: ["A) Üçbucaq", "B) Kvadrat", "C) Dairə", "D) Düzbucaqlı"], answer: "C) Dairə", explain: "Dairənin tərəfi və təpəsi olmur." },
-          { q: "21. Muradın 6 karandaşı, Ayselin isə Muraddan 3 karandaş çox karandaşı var. Ayselin neçə karandaşı var?", options: ["A) 9", "B) 3", "C) 10", "D) 8"], answer: "A) 9", explain: "6 + 3 = 9 karandaş." },
-          { q: "22. Səbətdə 11 armud var idi. Uşaqlar 4 armud yedilər. Səbətdə neçə armud qaldı?", options: ["A) 15", "B) 7", "C) 6", "D) 8"], answer: "B) 7", explain: "11 - 4 = 7 armud." },
+          { q: "12. Müqayisə edin: 7 + 2 [ ? ] 10 - 2", options: ["A) >", "B) <", "C) =", "D) +"], answer: "A) >", explain: "9 > 8." },
+          { q: "13. Müqayisə edin: 5 + 4 [ ? ] 12 - 3", options: ["A) >", "B) <", "C) =", "D) -"], answer: "C) =", explain: "9 = 9." },
+          { q: "14. 1 onluq və 3 təklikdən ibarət olan ədəd hansıdır?", options: ["A) 31", "B) 13", "C) 10", "D) 4"], answer: "B) 13", explain: "10 + 3 = 13." },
+          { q: "15. 17 ədədində neçə onluq və neçə təklik var?", options: ["A) 7 onluq, 1 təklik", "B) 1 onluq, 17 təklik", "C) 1 onluq, 7 təklik", "D) 0 onluq, 17 təklik"], answer: "C) 1 onluq, 7 təklik", explain: "1 onluq, 7 təklik." },
+          { q: "16. İfadənin qiymətini tapın: 10 + 4 - 2", options: ["A) 12", "B) 16", "C) 8", "D) 14"], answer: "A) 12", explain: "14 - 2 = 12." },
+          { q: "17. İfadənin qiymətini hesablayın: 15 - 5 + 3", options: ["A) 7", "B) 13", "C) 12", "D) 10"], answer: "B) 13", explain: "10 + 3 = 13." },
+          { q: "18. 6, 8, 10, 12... ardıcıllığında növbəti ədəd hansıdır?", options: ["A) 13", "B) 15", "C) 14", "D) 16"], answer: "C) 14", explain: "12 + 2 = 14." },
+          { q: "19. Düzbucaqlının neçə tərəfi və neçə təpəsi var?", options: ["A) 3 tərəfi, 3 təpəsi", "B) 4 tərəfi, 4 təpəsi", "C) 5 tərəfi, 5 təpəsi", "D) 4 tərəfi, 3 təpəsi"], answer: "B) 4 tərəfi, 4 təpəsi", explain: "4 tərəf, 4 təpə." },
+          { q: "20. Hansı fiqurun tərəfi və təpəsi yoxdur?", options: ["A) Üçbucaq", "B) Kvadrat", "C) Dairə", "D) Düzbucaqlı"], answer: "C) Dairə", explain: "Dairənin tərəfi və təpəsi yoxdur." },
+          { q: "21. Muradın 6 karandaşı, Ayselin isə Muraddan 3 karandaş çox karandaşı var. Ayselin neçə karandaşı var?", options: ["A) 9", "B) 3", "C) 10", "D) 8"], answer: "A) 9", explain: "6 + 3 = 9." },
+          { q: "22. Səbətdə 11 armud var idi. Uşaqlar 4 armud yedilər. Səbətdə neçə armud qaldı?", options: ["A) 15", "B) 7", "C) 6", "D) 8"], answer: "B) 7", explain: "11 - 4 = 7." },
           { q: "23. 18 ədədi 10 ədədindən neçə vahid böyükdür?", options: ["A) 28", "B) 7", "C) 8", "D) 9"], answer: "C) 8", explain: "18 - 10 = 8." },
-          { q: "24. İfadənin qiymətini tapın: (8 + 2) - 4", options: ["A) 14", "B) 4", "C) 10", "D) 6"], answer: "D) 6", explain: "8 + 2 = 10; 10 - 4 = 6." },
-          { q: "25. Ən kiçik ikirəqəmli ədəd hansıdır?", options: ["A) 9", "B) 10", "C) 11", "D) 99"], answer: "B) 10", explain: "Birrəqəmli ədədlərdən (0–9) sonra gələn ən kiçik ikirəqəmli ədəd 10-dur." }
+          { q: "24. İfadənin qiymətini tapın: (8 + 2) - 4", options: ["A) 14", "B) 4", "C) 10", "D) 6"], answer: "D) 6", explain: "10 - 4 = 6." },
+          { q: "25. Ən kiçik ikirəqəmli ədəd hansıdır?", options: ["A) 9", "B) 10", "C) 11", "D) 99"], answer: "B) 10", explain: "Ən kiçik ikirəqəmli ədəd 10-dur." }
         ]
       },
       {
@@ -866,31 +864,31 @@
         minutes: 40,
         baseCount: 25,
         questions: [
-          { q: "1. \"Dörd yüz on beş milyon səkkiz min iyirmi dörd\" ədədinin rəqəmlərlə yazılışını göstərin.", options: ["A) 415800024", "B) 41508024", "C) 415008024", "D) 415008240", "E) 4158024"], answer: "C) 415008024", explain: "Milyonluqlar sinfi: 415, minliklər sinfi: 008, təkliklər sinfi: 024. Bunları ardıcıl birləşdirdikdə 415 008 024 ədədi alınır." },
-          { q: "2. \"Doqquz milyard on doqquz\" ədədinin rəqəmlərlə yazılışını göstərin.", options: ["A) 90000019", "B) 900019000", "C) 900000019", "D) 9000000019", "E) 9000000190"], answer: "D) 9000000019", explain: "Milyardlıqlar sinfi: 9, milyonluqlar sinfi: 000, minliklər sinfi: 000, təkliklər sinfi: 019. Nəticədə 9 000 000 019 alınır." },
-          { q: "3. \"4004000400\" ədədi necə oxunur?", options: ["A) dörd yüz milyon dörd yüz min dörd yüz", "B) dörd milyard dörd milyon dörd yüz", "C) dörd milyard dörd yüz min dörd yüz", "D) dörd yüz milyard dörd milyon dörd yüz", "E) qırx milyard dörd milyon dörd yüz"], answer: "B) dörd milyard dörd milyon dörd yüz", explain: "Ədədi sağdan sola üç-üç siniflərə ayıraq: 4 | 004 | 000 | 400. Oxunuşu: dörd milyard dörd milyon dörd yüz." },
-          { q: "4. 6054829 ədədində neçə minlik var?", options: ["A) 6054829", "B) 4", "C) 4829", "D) 605", "E) 6054"], answer: "E) 6054", explain: "Ədədin sonundan 3 rəqəm silinir: 6054829 → 6054." },
+          { q: "1. \"Dörd yüz on beş milyon səkkiz min iyirmi dörd\" ədədinin rəqəmlərlə yazılışını göstərin.", options: ["A) 415800024", "B) 41508024", "C) 415008024", "D) 415008240", "E) 4158024"], answer: "C) 415008024", explain: "415 008 024." },
+          { q: "2. \"Doqquz milyard on doqquz\" ədədinin rəqəmlərlə yazılışını göstərin.", options: ["A) 90000019", "B) 900019000", "C) 900000019", "D) 9000000019", "E) 9000000190"], answer: "D) 9000000019", explain: "9 000 000 019." },
+          { q: "3. \"4004000400\" ədədi necə oxunur?", options: ["A) dörd yüz milyon dörd yüz min dörd yüz", "B) dörd milyard dörd milyon dörd yüz", "C) dörd milyard dörd yüz min dörd yüz", "D) dörd yüz milyard dörd milyon dörd yüz", "E) qırx milyard dörd milyon dörd yüz"], answer: "B) dörd milyard dörd milyon dörd yüz", explain: "4 | 004 | 000 | 400." },
+          { q: "4. 6054829 ədədində neçə minlik var?", options: ["A) 6054829", "B) 4", "C) 4829", "D) 605", "E) 6054"], answer: "E) 6054", explain: "6054 minlik var." },
           { q: "5. 8734712 ədədində \"7\" rəqəmlərinin mərtəbə qiymətlərinin cəmini tapın.", options: ["A) 700700", "B) 14", "C) 707000", "D) 7000700", "E) 77000"], answer: "A) 700700", explain: "700 000 + 700 = 700 700." },
-          { q: "6. 46295 ədədində yüzlüklər mərtəbəsinin neçə vahidi var?", options: ["A) 100", "B) 462", "C) 2", "D) 200", "E) 295"], answer: "C) 2", explain: "Sağdan 3-cü rəqəm (yüzlüklər mərtəbəsi) 2-dir." },
-          { q: "7. <span style=\"text-decoration:overline;\">abcde</span> ədədinin mərtəbə toplananlarının cəmi şəklində yazılışını göstərin.", options: ["A) a + b + c + d + e", "B) 1000a + 100b + 10c + d + e", "C) 10000a + 100b + 10c + d + e", "D) 10000a + 1000b + 100c + 10d + e", "E) 10000a + 1000b + 100c + d + 10e"], answer: "D) 10000a + 1000b + 100c + 10d + e", explain: "Açılışı: 10000a + 1000b + 100c + 10d + e." },
-          { q: "8. 7428 ədədində 7 rəqəminin mərtəbəsini tapın.", options: ["A) 7000", "B) minlik", "C) 1000", "D) 7", "E) yüzlük"], answer: "B) minlik", explain: "7 rəqəmi minlik mərtəbəsindədir." },
-          { q: "9. 56419 ədədində 4 rəqəminin mərtəbə vahidini tapın.", options: ["A) yüzlük", "B) 400", "C) 100", "D) 4", "E) 419"], answer: "C) 100", explain: "4 rəqəmi yüzlüklər mərtəbəsindədir; mərtəbə vahidi 100-dür." },
-          { q: "10. 38146 ədədində 8 rəqəminin mərtəbə qiymətini tapın.", options: ["A) 8000", "B) minlik", "C) 1000", "D) 8", "E) 8146"], answer: "A) 8000", explain: "8 × 1000 = 8000." },
+          { q: "6. 46295 ədədində yüzlüklər mərtəbəsinin neçə vahidi var?", options: ["A) 100", "B) 462", "C) 2", "D) 200", "E) 295"], answer: "C) 2", explain: "Yüzlüklər mərtəbəsində 2 vahid var." },
+          { q: "7. <span style=\"text-decoration:overline;\">abcde</span> ədədinin mərtəbə toplananlarının cəmi şəklində yazılışını göstərin.", options: ["A) a + b + c + d + e", "B) 1000a + 100b + 10c + d + e", "C) 10000a + 100b + 10c + d + e", "D) 10000a + 1000b + 100c + 10d + e", "E) 10000a + 1000b + 100c + d + 10e"], answer: "D) 10000a + 1000b + 100c + 10d + e", explain: "10000a + 1000b + 100c + 10d + e." },
+          { q: "8. 7428 ədədində 7 rəqəminin mərtəbəsini tapın.", options: ["A) 7000", "B) minlik", "C) 1000", "D) 7", "E) yüzlük"], answer: "B) minlik", explain: "7 minlik mərtəbəsindədir." },
+          { q: "9. 56419 ədədində 4 rəqəminin mərtəbə vahidini tapın.", options: ["A) yüzlük", "B) 400", "C) 100", "D) 4", "E) 419"], answer: "C) 100", explain: "Mərtəbə vahidi 100-dür." },
+          { q: "10. 38146 ədədində 8 rəqəminin mərtəbə qiymətini tapın.", options: ["A) 8000", "B) minlik", "C) 1000", "D) 8", "E) 8146"], answer: "A) 8000", explain: "8 · 1000 = 8000." },
           { q: "11. 254851 ədədində \"5\" rəqəmlərinin mərtəbə qiymətlərinin cəmini hesablayın.", options: ["A) 10", "B) 50050", "C) 55000", "D) 50500", "E) 500050"], answer: "B) 50050", explain: "50 000 + 50 = 50 050." },
           { q: "12. 64274 ədədində 4 rəqəminin mərtəbə vahidlərinin cəmini tapın.", options: ["A) 4004", "B) 8", "C) minlik", "D) 1001", "E) 1010"], answer: "D) 1001", explain: "1000 + 1 = 1001." },
           { q: "13. 9248615 ədədində minlik sinfinin rəqəmləri cəmini tapın.", options: ["A) 14", "B) 17", "C) 12", "D) 16", "E) 18"], answer: "A) 14", explain: "2 + 4 + 8 = 14." },
           { q: "14. 5173484 ədədində təklik sinfinin rəqəmləri cəmini tapın.", options: ["A) 15", "B) 12", "C) 16", "D) 14", "E) 18"], answer: "C) 16", explain: "4 + 8 + 4 = 16." },
-          { q: "15. Dördrəqəmli ədədin yüzlük mərtəbəsindəki rəqəmi 6 vahid artırsaq, ədəd necə dəyişər?", options: ["A) 600 vahid artar", "B) 600 vahid azalar", "C) 60 vahid artar", "D) 6000 vahid artar", "E) dəyişməz"], answer: "A) 600 vahid artar", explain: "6 × 100 = 600 vahid artar." },
-          { q: "16. Beşrəqəmli ədədin minlik mərtəbəsindəki rəqəmi 3 vahid azaldıb, yüzlük mərtəbəsindəki rəqəmi 3 vahid artırsaq, ədəd necə dəyişər?", options: ["A) 2700 vahid artar", "B) 3300 vahid azalar", "C) dəyişməz", "D) 2700 vahid azalar", "E) 300 vahid azalar"], answer: "D) 2700 vahid azalar", explain: "-3000 + 300 = -2700 (2700 vahid azalar)." },
-          { q: "17. Beşrəqəmli ədədin yüzlük mərtəbə vahidini 4 vahid artırdılar. Onluq və təklik mərtəbə vahidini 4 vahid azaltdılar. Ədəd necə dəyişdi?", options: ["A) 356 vahid azaldı", "B) 356 vahid artdı", "C) 444 vahid artdı", "D) 444 vahid azaldı", "E) dəyişmədi"], answer: "B) 356 vahid artdı", explain: "+400 - 40 - 4 = +356 (356 vahid artdı)." },
-          { q: "18. Dördrəqəmli ədədin yüzlük mərtəbə vahidini 2 vahid azaltdılar. Onluq və təklik mərtəbə vahidini 2 vahid artırdılar. Ədəd necə dəyişdi?", options: ["A) 176 vahid artdı", "B) 222 vahid azaldı", "C) 178 vahid azaldı", "D) 222 vahid artdı", "E) dəyişmədi"], answer: "C) 178 vahid azaldı", explain: "-200 + 20 + 2 = -178 (178 vahid azaldı)." },
-          { q: "19. Onluq mərtəbəsindəki rəqəmi təklik mərtəbəsindəki rəqəmdən 6 dəfə kiçik olan ikirəqəmli ədədin rəqəmlərinin yerini dəyişdikdə ədəd nə qədər dəyişər?", options: ["A) 45 vahid artar", "B) 54 vahid azalar", "C) 45 vahid azalar", "D) dəyişməz", "E) 54 vahid artar"], answer: "A) 45 vahid artar", explain: "Ədəd 16-dır; yerini dəyişdikdə 61 alınır. 61 - 16 = 45 vahid artar." },
-          { q: "20. Təklik mərtəbəsindəki rəqəmi onluq mərtəbəsindəki rəqəmdən 5 dəfə kiçik olan ikirəqəmli ədədin rəqəmlərinin yerini dəyişdikdə ədəd nə qədər dəyişər?", options: ["A) 45 vahid azalar", "B) 36 vahid azalar", "C) 45 vahid artar", "D) 36 vahid artar", "E) dəyişməz"], answer: "B) 36 vahid azalar", explain: "Ədəd 51-dir; yerini dəyişdikdə 15 alınır. 51 - 15 = 36 vahid azalar." },
+          { q: "15. Dördrəqəmli ədədin yüzlük mərtəbəsindəki rəqəmi 6 vahid artırsaq, ədəd necə dəyişər?", options: ["A) 600 vahid artar", "B) 600 vahid azalar", "C) 60 vahid artar", "D) 6000 vahid artar", "E) dəyişməz"], answer: "A) 600 vahid artar", explain: "600 vahid artar." },
+          { q: "16. Beşrəqəmli ədədin minlik mərtəbəsindəki rəqəmi 3 vahid azaldıb, yüzlük mərtəbəsindəki rəqəmi 3 vahid artırsaq, ədəd necə dəyişər?", options: ["A) 2700 vahid artar", "B) 3300 vahid azalar", "C) dəyişməz", "D) 2700 vahid azalar", "E) 300 vahid azalar"], answer: "D) 2700 vahid azalar", explain: "-3000 + 300 = -2700." },
+          { q: "17. Beşrəqəmli ədədin yüzlük mərtəbə vahidini 4 vahid artırdılar. Onluq və təklik mərtəbə vahidini 4 vahid azaltdılar. Ədəd necə dəyişdi?", options: ["A) 356 vahid azaldı", "B) 356 vahid artdı", "C) 444 vahid artdı", "D) 444 vahid azaldı", "E) dəyişmədi"], answer: "B) 356 vahid artdı", explain: "+400 - 40 - 4 = +356." },
+          { q: "18. Dördrəqəmli ədədin yüzlük mərtəbə vahidini 2 vahid azaltdılar. Onluq və təklik mərtəbə vahidini 2 vahid artırdılar. Ədəd necə dəyişdi?", options: ["A) 176 vahid artdı", "B) 222 vahid azaldı", "C) 178 vahid azaldı", "D) 222 vahid artdı", "E) dəyişmədi"], answer: "C) 178 vahid azaldı", explain: "-200 + 20 + 2 = -178." },
+          { q: "19. Onluq mərtəbəsindəki rəqəmi təklik mərtəbəsindəki rəqəmdən 6 dəfə kiçik olan ikirəqəmli ədədin rəqəmlərinin yerini dəyişdikdə ədəd nə qədər dəyişər?", options: ["A) 45 vahid artar", "B) 54 vahid azalar", "C) 45 vahid azalar", "D) dəyişməz", "E) 54 vahid artar"], answer: "A) 45 vahid artar", explain: "61 - 16 = 45." },
+          { q: "20. Təklik mərtəbəsindəki rəqəmi onluq mərtəbəsindəki rəqəmdən 5 dəfə kiçik olan ikirəqəmli ədədin rəqəmlərinin yerini dəyişdikdə ədəd nə qədər dəyişər?", options: ["A) 45 vahid azalar", "B) 36 vahid azalar", "C) 45 vahid artar", "D) 36 vahid artar", "E) dəyişməz"], answer: "B) 36 vahid azalar", explain: "51 - 15 = 36." },
           { q: "21. \"Səkkiz milyard otuz milyon beş yüz yeddi\" ədədi necə yazılır?", options: ["A) 8300000507", "B) 803000507", "C) 8003000507", "D) 8030000507", "E) 8030000570"], answer: "D) 8030000507", explain: "8 030 000 507." },
           { q: "22. \"405004008\" ədədinin oxunuşu necədir?", options: ["A) dörd yüz beş milyon dörd yüz səkkiz", "B) dörd yüz beş milyon dörd min səkkiz", "C) dörd yüz beş min dörd yüz səkkiz", "D) dörd milyard beş milyon dörd min səkkiz", "E) qırx beş milyon dörd min səkkiz"], answer: "B) dörd yüz beş milyon dörd min səkkiz", explain: "405 milyon 4 min 8." },
           { q: "23. 1294275 ədədində \"2\" rəqəmlərinin mərtəbə qiymətlərinin cəmini tapın.", options: ["A) 220000", "B) 4", "C) 200200", "D) 202000", "E) 2000200"], answer: "C) 200200", explain: "200 000 + 200 = 200 200." },
-          { q: "24. 1734692 ədədində neçə minlik var?", options: ["A) 1734", "B) 1734692", "C) 4", "D) 692", "E) 173"], answer: "A) 1734", explain: "Sonundan 3 rəqəm silinir: 1734." },
-          { q: "25. Beşrəqəmli ədədin minlik mərtəbə vahidini 2 vahid artırdılar. Onluq və təklik mərtəbə vahidini 3 vahid azaltdılar. Ədəd necə dəyişdi?", options: ["A) 1967 vahid azaldı", "B) 2033 vahid artdı", "C) 1933 vahid artdı", "D) 2033 vahid azaldı", "E) 1967 vahid artdı"], answer: "E) 1967 vahid artdı", explain: "+2000 - 30 - 3 = +1967 (1967 vahid artdı)." }
+          { q: "24. 1734692 ədədində neçə minlik var?", options: ["A) 1734", "B) 1734692", "C) 4", "D) 692", "E) 173"], answer: "A) 1734", explain: "1734 minlik." },
+          { q: "25. Beşrəqəmli ədədin minlik mərtəbə vahidini 2 vahid artırdılar. Onluq və təklik mərtəbə vahidini 3 vahid azaltdılar. Ədəd necə dəyişdi?", options: ["A) 1967 vahid azaldı", "B) 2033 vahid artdı", "C) 1933 vahid artdı", "D) 2033 vahid azaldı", "E) 1967 vahid artdı"], answer: "E) 1967 vahid artdı", explain: "+2000 - 30 - 3 = +1967." }
         ]
       },
       {
@@ -901,36 +899,36 @@
         minutes: 45,
         baseCount: 25,
         questions: [
-          { q: "1. \"★\" yerinə hansı rəqəmlər yazıldıqda 74★8 > 7429 bərabərsizliyi doğru olar?", options: ["A) 0, 1", "B) 1, 2", "C) 0, 2", "D) 3, 4", "E) heç biri"], answer: "D) 3, 4", explain: "★ > 2 olmalıdır; 3, 4 uyğundur." },
-          { q: "2. a + 9 = b + 6 = c + 3 = 21 olarsa, a, b və c ədədlərini artan sıra ilə düzün.", options: ["A) a, b, c", "B) c, b, a", "C) b, a, c", "D) c, a, b", "E) b, c, a"], answer: "A) a, b, c", explain: "a = 12, b = 15, c = 18 ⇒ a, b, c." },
-          { q: "3. a - 5 = b - 8 = c - 11 = 12 olarsa, aşağıdakılardan hansı doğrudur?", options: ["A) a < b < c", "B) c < b < a", "C) b < a < c", "D) c < a < b", "E) a < c < b"], answer: "A) a < b < c", explain: "a = 17, b = 20, c = 23 ⇒ a < b < c." },
-          { q: "4. a : 4 = b : 7 = c : 9 = 5 olarsa, aşağıdakılardan hansı doğrudur?", options: ["A) a < b < c", "B) c < b < a", "C) b < a < c", "D) a < c < b", "E) b < c < a"], answer: "A) a < b < c", explain: "a = 20, b = 35, c = 45 ⇒ a < b < c." },
-          { q: "5. a - 10 = b - 6 = c - 14 = 15 olarsa, artan sıra hansıdır?", options: ["A) a, b, c", "B) c, b, a", "C) b, c, a", "D) c, a, b", "E) b, a, c"], answer: "E) b, a, c", explain: "b = 21, a = 25, c = 29 ⇒ b, a, c." },
-          { q: "6. \"★\" yerinə hansı rəqəmlər yazıldıqda 46★3 < 4682 bərabərsizliyi doğru olar?", options: ["A) yalnız 8", "B) 8 və 9", "C) 0–7", "D) yalnız 9", "E) 0–8"], answer: "C) 0–7", explain: "★ < 8 olmalıdır (0–7)." },
-          { q: "7. a + 12 = b + 4 = c + 8 = 25 olarsa, aşağıdakılardan hansı doğrudur?", options: ["A) a < b < c", "B) c < b < a", "C) b < c < a", "D) a < c < b", "E) b < a < c"], answer: "D) a < c < b", explain: "a = 13, c = 17, b = 21 ⇒ a < c < b." },
-          { q: "8. a : 3 = b : 5 = c : 8 = 6 olarsa, a, b və c ədədlərini azalan sıra ilə düzün.", options: ["A) a, b, c", "B) c, b, a", "C) b, a, c", "D) a, c, b", "E) b, c, a"], answer: "B) c, b, a", explain: "c = 48, b = 30, a = 18 ⇒ c, b, a." },
-          { q: "9. 3a = 6b = 9c = 54 olarsa, aşağıdakılardan hansı doğrudur?", options: ["A) a > b > c", "B) c > b > a", "C) b > a > c", "D) a > c > b", "E) b > c > a"], answer: "A) a > b > c", explain: "a = 18, b = 9, c = 6 ⇒ a > b > c." },
-          { q: "10. 2a + 3 = 2b + 7 = 2c + 11 = 23 olarsa, aşağıdakılardan hansı doğrudur?", options: ["A) a > b > c", "B) c > b > a", "C) b > a > c", "D) a > c > b", "E) b > c > a"], answer: "A) a > b > c", explain: "a = 10, b = 8, c = 6 ⇒ a > b > c." },
-          { q: "11. a : 3 = b : 6 = c : 10 = 4 olarsa, a, b və c ədədlərini artan sıra ilə düzün.", options: ["A) b, a, c", "B) c, b, a", "C) a, b, c", "D) a, c, b", "E) b, c, a"], answer: "C) a, b, c", explain: "a = 12, b = 24, c = 40 ⇒ a, b, c." },
+          { q: "1. \"★\" yerinə hansı rəqəmlər yazıldıqda 74★8 > 7429 bərabərsizliyi doğru olar?", options: ["A) 0, 1", "B) 1, 2", "C) 0, 2", "D) 3, 4", "E) heç biri"], answer: "D) 3, 4", explain: "★ > 2 olmalıdır." },
+          { q: "2. a + 9 = b + 6 = c + 3 = 21 olarsa, a, b və c ədədlərini artan sıra ilə düzün.", options: ["A) a, b, c", "B) c, b, a", "C) b, a, c", "D) c, a, b", "E) b, c, a"], answer: "A) a, b, c", explain: "a = 12, b = 15, c = 18." },
+          { q: "3. a - 5 = b - 8 = c - 11 = 12 olarsa, aşağıdakılardan hansı doğrudur?", options: ["A) a < b < c", "B) c < b < a", "C) b < a < c", "D) c < a < b", "E) a < c < b"], answer: "A) a < b < c", explain: "a = 17, b = 20, c = 23." },
+          { q: "4. a : 4 = b : 7 = c : 9 = 5 olarsa, aşağıdakılardan hansı doğrudur?", options: ["A) a < b < c", "B) c < b < a", "C) b < a < c", "D) a < c < b", "E) b < c < a"], answer: "A) a < b < c", explain: "a = 20, b = 35, c = 45." },
+          { q: "5. a - 10 = b - 6 = c - 14 = 15 olarsa, artan sıra hansıdır?", options: ["A) a, b, c", "B) c, b, a", "C) b, c, a", "D) c, a, b", "E) b, a, c"], answer: "E) b, a, c", explain: "b = 21, a = 25, c = 29." },
+          { q: "6. \"★\" yerinə hansı rəqəmlər yazıldıqda 46★3 < 4682 bərabərsizliyi doğru olar?", options: ["A) yalnız 8", "B) 8 və 9", "C) 0–7", "D) yalnız 9", "E) 0–8"], answer: "C) 0–7", explain: "0–7." },
+          { q: "7. a + 12 = b + 4 = c + 8 = 25 olarsa, aşağıdakılardan hansı doğrudur?", options: ["A) a < b < c", "B) c < b < a", "C) b < c < a", "D) a < c < b", "E) b < a < c"], answer: "D) a < c < b", explain: "a < c < b." },
+          { q: "8. a : 3 = b : 5 = c : 8 = 6 olarsa, a, b və c ədədlərini azalan sıra ilə düzün.", options: ["A) a, b, c", "B) c, b, a", "C) b, a, c", "D) a, c, b", "E) b, c, a"], answer: "B) c, b, a", explain: "c, b, a." },
+          { q: "9. 3a = 6b = 9c = 54 olarsa, aşağıdakılardan hansı doğrudur?", options: ["A) a > b > c", "B) c > b > a", "C) b > a > c", "D) a > c > b", "E) b > c > a"], answer: "A) a > b > c", explain: "a > b > c." },
+          { q: "10. 2a + 3 = 2b + 7 = 2c + 11 = 23 olarsa, aşağıdakılardan hansı doğrudur?", options: ["A) a > b > c", "B) c > b > a", "C) b > a > c", "D) a > c > b", "E) b > c > a"], answer: "A) a > b > c", explain: "a > b > c." },
+          { q: "11. a : 3 = b : 6 = c : 10 = 4 olarsa, a, b və c ədədlərini artan sıra ilə düzün.", options: ["A) b, a, c", "B) c, b, a", "C) a, b, c", "D) a, c, b", "E) b, c, a"], answer: "C) a, b, c", explain: "a, b, c." },
           { q: "12. a + 8 = b + 5 = c + 2 olarsa, aşağıdakılardan hansı doğrudur?", options: ["A) a > b > c", "B) c > b > a", "C) b > a > c", "D) a > c > b", "E) b > c > a"], answer: "B) c > b > a", explain: "c > b > a." },
-          { q: "13. 4a = 2b = 3c = 48 olarsa, aşağıdakılardan hansı doğrudur?", options: ["A) a > b > c", "B) c > b > a", "C) b > a > c", "D) a > c > b", "E) b > c > a"], answer: "E) b > c > a", explain: "b = 24, c = 16, a = 12 ⇒ b > c > a." },
+          { q: "13. 4a = 2b = 3c = 48 olarsa, aşağıdakılardan hansı doğrudur?", options: ["A) a > b > c", "B) c > b > a", "C) b > a > c", "D) a > c > b", "E) b > c > a"], answer: "E) b > c > a", explain: "b > c > a." },
           { q: "14. 3a + 4 = 3b + 10 = 3c + 16 olarsa, aşağıdakılardan hansı doğrudur?", options: ["A) a > b > c", "B) c > b > a", "C) b > a > c", "D) a > c > b", "E) a > b < c"], answer: "A) a > b > c", explain: "a > b > c." },
-          { q: "15. \"★\" yerinə hansı rəqəmlər yazıldıqda 83★5 > 8387 bərabərsizliyi doğru olar?", options: ["A) yalnız 8", "B) 8 və 9", "C) yalnız 9", "D) 0–8", "E) heç biri"], answer: "C) yalnız 9", explain: "Yalnız 9 yazıldıqda 8395 > 8387 olur." },
-          { q: "16. a + 14 = b + 9 = c + 4 olarsa, a, b və c ədədlərini artan sıra ilə düzün.", options: ["A) a, b, c", "B) c, b, a", "C) b, c, a", "D) c, a, b", "E) b, a, c"], answer: "A) a, b, c", explain: "a < b < c ⇒ a, b, c." },
-          { q: "17. a - 16 = b - 8 = c - 12 = 15 olarsa, aşağıdakılardan hansı doğrudur?", options: ["A) a > b < c", "B) c > b > a", "C) a > b > c", "D) a > c > b", "E) b > c > a"], answer: "D) a > c > b", explain: "a = 31, c = 27, b = 23 ⇒ a > c > b." },
-          { q: "18. a : 11 = b : 7 = c : 4 olarsa, a, b və c ədədlərini azalan sıra ilə düzün.", options: ["A) a, b, c", "B) c, b, a", "C) b, a, c", "D) a, c, b", "E) b, c, a"], answer: "A) a, b, c", explain: "a > b > c ⇒ a, b, c." },
-          { q: "19. 2a - 4 = 2b - 10 = 2c - 2 = 16 olarsa, a, b və c ədədlərini artan sıra ilə düzün.", options: ["A) a, b, c", "B) c, b, a", "C) b, c, a", "D) b, a, c", "E) c, a, b"], answer: "E) c, a, b", explain: "c = 9, a = 10, b = 13 ⇒ c, a, b." },
-          { q: "20. \"★\" yerinə hansı rəqəmlər yazıldıqda 62★9 < 6214 bərabərsizliyi doğru olar?", options: ["A) 0 və 1", "B) yalnız 0", "C) yalnız 1", "D) 2–9", "E) heç biri"], answer: "B) yalnız 0", explain: "Yalnız 0 yazıldıqda 6209 < 6214 olur." },
+          { q: "15. \"★\" yerinə hansı rəqəmlər yazıldıqda 83★5 > 8387 bərabərsizliyi doğru olar?", options: ["A) yalnız 8", "B) 8 və 9", "C) yalnız 9", "D) 0–8", "E) heç biri"], answer: "C) yalnız 9", explain: "Yalnız 9." },
+          { q: "16. a + 14 = b + 9 = c + 4 olarsa, a, b və c ədədlərini artan sıra ilə düzün.", options: ["A) a, b, c", "B) c, b, a", "C) b, c, a", "D) c, a, b", "E) b, a, c"], answer: "A) a, b, c", explain: "a, b, c." },
+          { q: "17. a - 16 = b - 8 = c - 12 = 15 olarsa, aşağıdakılardan hansı doğrudur?", options: ["A) a > b < c", "B) c > b > a", "C) a > b > c", "D) a > c > b", "E) b > c > a"], answer: "D) a > c > b", explain: "a > c > b." },
+          { q: "18. a : 11 = b : 7 = c : 4 olarsa, a, b və c ədədlərini azalan sıra ilə düzün.", options: ["A) a, b, c", "B) c, b, a", "C) b, a, c", "D) a, c, b", "E) b, c, a"], answer: "A) a, b, c", explain: "a, b, c." },
+          { q: "19. 2a - 4 = 2b - 10 = 2c - 2 = 16 olarsa, a, b və c ədədlərini artan sıra ilə düzün.", options: ["A) a, b, c", "B) c, b, a", "C) b, c, a", "D) b, a, c", "E) c, a, b"], answer: "E) c, a, b", explain: "c, a, b." },
+          { q: "20. \"★\" yerinə hansı rəqəmlər yazıldıqda 62★9 < 6214 bərabərsizliyi doğru olar?", options: ["A) 0 və 1", "B) yalnız 0", "C) yalnız 1", "D) 2–9", "E) heç biri"], answer: "B) yalnız 0", explain: "Yalnız 0." },
           { q: "21. a + 7 = b + 11 = c + 3 olarsa, aşağıdakılardan hansı doğrudur?", options: ["A) a > b > c", "B) c > b > a", "C) c > a > b", "D) a > c > b", "E) b > a > c"], answer: "C) c > a > b", explain: "c > a > b." },
-          { q: "22. «x ədədi y-dən 7 vahid kiçik, z-dən 4 dəfə böyükdür» mülahizəsinə aşağıdakılardan hansı uyğun gəlir?", options: ["A) x + 7 = y = 4z", "B) x - 7 = y = z : 4", "C) y - 7 = x = z : 4", "D) y + 7 = x = 4z", "E) x = y + 7 = 4z"], answer: "D) y + 7 = x = 4z", explain: "x = y - 7 ⇒ y + 7 = x və x = 4z." },
-          { q: "23. «a ədədi b-dən 4 dəfə böyük, c-dən 11 vahid kiçikdir» mülahizəsinə aşağıdakılardan hansı uyğun gəlir?", options: ["A) a : 4 = b = c - 11", "B) 4a = b = c + 11", "C) a = b : 4 = c + 11", "D) 4a = b = c - 11", "E) a : 4 = b = c + 11"], answer: "A) a : 4 = b = c - 11", explain: "b = a : 4 və a = c - 11." },
-          { q: "24. «m ədədi n-dən 15 vahid böyük, k-dan 3 dəfə kiçikdir» mülahizəsinə aşağıdakılardan hansı uyğun gəlir?", options: ["A) m + 15 = n = 3k", "B) m - 15 = n = k : 3", "C) m - 15 = n = 3k", "D) n + 15 = m = k : 3", "E) m = n + 15 = 3k"], answer: "B) m - 15 = n = k : 3", explain: "n = m - 15 və k = 3m." },
-          { q: "25. «p ədədi q-dən 5 dəfə böyük, r-dən 18 vahid kiçikdir» mülahizəsinə aşağıdakılardan hansı uyğun gəlir?", options: ["A) p : 5 = q = r - 18", "B) p : 5 = q = r + 18", "C) 5p = q = r - 18", "D) p = q : 5 = r + 18", "E) 5p = q = r + 18"], answer: "A) p : 5 = q = r - 18", explain: "q = p : 5 və p = r - 18." },
-          { q: "26. «x ədədi y-dən 8 vahid böyük, z-dən 4 dəfə kiçikdir» mülahizəsinə aşağıdakılardan hansı uyğun gəlir?", options: ["A) x - 8 = y = z : 4", "B) y - 8 = x = 4z", "C) x + 8 = y = 4z", "D) x - 8 = y = 4z", "E) x = y + 8 = z : 4"], answer: "A) x - 8 = y = z : 4", explain: "y = x - 8 və x = z : 4." },
-          { q: "27. «a ədədi b-dən 16 vahid kiçik, c-dən 6 dəfə böyükdür» mülahizəsinə aşağıdakılardan hansı uyğun gəlir?", options: ["A) a + 16 = b = 6c", "B) a - 16 = b = 6c", "C) a + 16 = b = c : 6", "D) b + 16 = a = 6c", "E) a = b + 16 = 6c"], answer: "A) a + 16 = b = 6c", explain: "b = a + 16 və a = 6c." },
-          { q: "28. «k ədədi m-dən 13 vahid böyük, n-dən 2 dəfə kiçikdir» mülahizəsinə aşağıdakılardan hansı uyğun gəlir?", options: ["A) k + 13 = m = 2n", "B) k - 13 = m = n : 2", "C) m - 13 = k = 2n", "D) k - 13 = m = 2n", "E) k = m + 13 = 2n"], answer: "B) k - 13 = m = n : 2", explain: "m = k - 13 və k = n : 2." },
-          { q: "29. «x ədədi y-dən 7 dəfə böyük, z-dən 9 vahid böyükdür» mülahizəsinə aşağıdakılardan hansı uyğun gəlir?", options: ["A) x : 7 = y = z + 9", "B) x : 7 = y = z - 9", "C) 7x = y = z - 9", "D) x = y : 7 = z - 9", "E) 7x = y = z + 9"], answer: "A) x : 7 = y = z + 9", explain: "y = x : 7 və z = x - 9 ⇒ x : 7 = y = z + 9." },
-          { q: "30. «a ədədi b-dən 20 vahid kiçik, c-dən 5 dəfə böyükdür» mülahizəsinə aşağıdakılardan hansı uyğun gəlir?", options: ["A) a - 20 = b = 5c", "B) a + 20 = b = c : 5", "C) b + 20 = a = 5c", "D) a = b + 20 = 5c", "E) a + 20 = b = 5c"], answer: "E) a + 20 = b = 5c", explain: "b = a + 20 və a = 5c." }
+          { q: "22. «x ədədi y-dən 7 vahid kiçik, z-dən 4 dəfə böyükdür» mülahizəsinə uyğun gələn bərabərlik:", options: ["A) x + 7 = y = 4z", "B) x - 7 = y = z : 4", "C) y - 7 = x = z : 4", "D) y + 7 = x = 4z", "E) x = y + 7 = 4z"], answer: "D) y + 7 = x = 4z", explain: "y + 7 = x = 4z." },
+          { q: "23. «a ədədi b-dən 4 dəfə böyük, c-dən 11 vahid kiçikdir» mülahizəsinə uyğun gələn bərabərlik:", options: ["A) a : 4 = b = c - 11", "B) 4a = b = c + 11", "C) a = b : 4 = c + 11", "D) 4a = b = c - 11", "E) a : 4 = b = c + 11"], answer: "A) a : 4 = b = c - 11", explain: "a : 4 = b = c - 11." },
+          { q: "24. «m ədədi n-dən 15 vahid böyük, k-dan 3 dəfə kiçikdir» mülahizəsinə uyğun gələn bərabərlik:", options: ["A) m + 15 = n = 3k", "B) m - 15 = n = k : 3", "C) m - 15 = n = 3k", "D) n + 15 = m = k : 3", "E) m = n + 15 = 3k"], answer: "B) m - 15 = n = k : 3", explain: "m - 15 = n = k : 3." },
+          { q: "25. «p ədədi q-dən 5 dəfə böyük, r-dən 18 vahid kiçikdir» mülahizəsinə uyğun gələn bərabərlik:", options: ["A) p : 5 = q = r - 18", "B) p : 5 = q = r + 18", "C) 5p = q = r - 18", "D) p = q : 5 = r + 18", "E) 5p = q = r + 18"], answer: "A) p : 5 = q = r - 18", explain: "p : 5 = q = r - 18." },
+          { q: "26. «x ədədi y-dən 8 vahid böyük, z-dən 4 dəfə kiçikdir» mülahizəsinə uyğun gələn bərabərlik:", options: ["A) x - 8 = y = z : 4", "B) y - 8 = x = 4z", "C) x + 8 = y = 4z", "D) x - 8 = y = 4z", "E) x = y + 8 = z : 4"], answer: "A) x - 8 = y = z : 4", explain: "x - 8 = y = z : 4." },
+          { q: "27. «a ədədi b-dən 16 vahid kiçik, c-dən 6 dəfə böyükdür» mülahizəsinə uyğun gələn bərabərlik:", options: ["A) a + 16 = b = 6c", "B) a - 16 = b = 6c", "C) a + 16 = b = c : 6", "D) b + 16 = a = 6c", "E) a = b + 16 = 6c"], answer: "A) a + 16 = b = 6c", explain: "a + 16 = b = 6c." },
+          { q: "28. «k ədədi m-dən 13 vahid böyük, n-dən 2 dəfə kiçikdir» mülahizəsinə uyğun gələn bərabərlik:", options: ["A) k + 13 = m = 2n", "B) k - 13 = m = n : 2", "C) m - 13 = k = 2n", "D) k - 13 = m = 2n", "E) k = m + 13 = 2n"], answer: "B) k - 13 = m = n : 2", explain: "k - 13 = m = n : 2." },
+          { q: "29. «x ədədi y-dən 7 dəfə böyük, z-dən 9 vahid böyükdür» mülahizəsinə uyğun gələn bərabərlik:", options: ["A) x : 7 = y = z + 9", "B) x : 7 = y = z - 9", "C) 7x = y = z - 9", "D) x = y : 7 = z - 9", "E) 7x = y = z + 9"], answer: "A) x : 7 = y = z + 9", explain: "x : 7 = y = z + 9." },
+          { q: "30. «a ədədi b-dən 20 vahid kiçik, c-dən 5 dəfə böyükdür» mülahizəsinə uyğun gələn bərabərlik:", options: ["A) a - 20 = b = 5c", "B) a + 20 = b = c : 5", "C) b + 20 = a = 5c", "D) a = b + 20 = 5c", "E) a + 20 = b = 5c"], answer: "E) a + 20 = b = 5c", explain: "a + 20 = b = 5c." }
         ]
       },
       {
@@ -941,36 +939,36 @@
         minutes: 45,
         baseCount: 28,
         questions: [
-          { q: "1. (2a + 3b)² ifadəsini çoxhədli şəklində göstərin:", options: ["A) 4a² + 9b²", "B) 4a² + 6ab + 9b²", "C) 4a² + 12ab + 9b²", "D) 2a² + 12ab + 3b²"], answer: "C) 4a² + 12ab + 9b²", explain: "(2a)² + 2 · 2a · 3b + (3b)² = 4a² + 12ab + 9b²." },
-          { q: "2. (5x - 2y)² ifadəsini açın:", options: ["A) 25x² - 20xy + 4y²", "B) 25x² - 10xy + 4y²", "C) 25x² - 4y²", "D) 25x² + 20xy + 4y²"], answer: "A) 25x² - 20xy + 4y²", explain: "(5x)² - 2 · 5x · 2y + (2y)² = 25x² - 20xy + 4y²." },
-          { q: "3. (7m - 4n)(7m + 4n) hasilini çoxhədli şəklində yazın:", options: ["A) 7m² - 4n²", "B) 49m² + 16n²", "C) 49m² - 56mn + 16n²", "D) 49m² - 16n²"], answer: "D) 49m² - 16n²", explain: "(7m)² - (4n)² = 49m² - 16n²." },
-          { q: "4. Hesablayın: 66² - 34²", options: ["A) 1024", "B) 32", "C) 6400", "D) 3200"], answer: "D) 3200", explain: "(66 - 34)(66 + 34) = 32 · 100 = 3200." },
-          { q: "5. Əlverişli üsulla hesablayın: 73² + 2 · 73 · 27 + 27²", options: ["A) 2116", "B) 10000", "C) 5000", "D) 1000"], answer: "B) 10000", explain: "(73 + 27)² = 100² = 10000." },
-          { q: "6. İfadənin qiymətini tapın: 84² - 2 · 84 · 54 + 54²", options: ["A) 900", "B) 1800", "C) 300", "D) 19044"], answer: "A) 900", explain: "(84 - 54)² = 30² = 900." },
-          { q: "7. a + b = 8 və ab = 7 olarsa, (a - b)² ifadəsinin qiymətini tapın:", options: ["A) 92", "B) 50", "C) 36", "D) 57"], answer: "C) 36", explain: "8² - 4 · 7 = 64 - 28 = 36." },
-          { q: "8. a - b = 5 və ab = 9 olarsa, (a + b)² ifadəsinin qiymətini tapın:", options: ["A) 43", "B) 61", "C) 34", "D) 16"], answer: "B) 61", explain: "5² + 4 · 9 = 25 + 36 = 61." },
-          { q: "9. a + b = 7 və ab = 10 olarsa, a² + b² cəmini hesablayın:", options: ["A) 39", "B) 69", "C) 29", "D) 19"], answer: "C) 29", explain: "7² - 2 · 10 = 49 - 20 = 29." },
-          { q: "10. a - b = 6 və ab = 8 olarsa, a² + b² cəmini tapın:", options: ["A) 20", "B) 44", "C) 28", "D) 52"], answer: "D) 52", explain: "6² + 2 · 8 = 36 + 16 = 52." },
+          { q: "1. (2a + 3b)² ifadəsini çoxhədli şəklində göstərin:", options: ["A) 4a² + 9b²", "B) 4a² + 6ab + 9b²", "C) 4a² + 12ab + 9b²", "D) 2a² + 12ab + 3b²"], answer: "C) 4a² + 12ab + 9b²", explain: "4a² + 12ab + 9b²." },
+          { q: "2. (5x - 2y)² ifadəsini açın:", options: ["A) 25x² - 20xy + 4y²", "B) 25x² - 10xy + 4y²", "C) 25x² - 4y²", "D) 25x² + 20xy + 4y²"], answer: "A) 25x² - 20xy + 4y²", explain: "25x² - 20xy + 4y²." },
+          { q: "3. (7m - 4n)(7m + 4n) hasilini çoxhədli şəklində yazın:", options: ["A) 7m² - 4n²", "B) 49m² + 16n²", "C) 49m² - 56mn + 16n²", "D) 49m² - 16n²"], answer: "D) 49m² - 16n²", explain: "49m² - 16n²." },
+          { q: "4. Hesablayın: 66² - 34²", options: ["A) 1024", "B) 32", "C) 6400", "D) 3200"], answer: "D) 3200", explain: "32 · 100 = 3200." },
+          { q: "5. Əlverişli üsulla hesablayın: 73² + 2 · 73 · 27 + 27²", options: ["A) 2116", "B) 10000", "C) 5000", "D) 1000"], answer: "B) 10000", explain: "100² = 10000." },
+          { q: "6. İfadənin qiymətini tapın: 84² - 2 · 84 · 54 + 54²", options: ["A) 900", "B) 1800", "C) 300", "D) 19044"], answer: "A) 900", explain: "30² = 900." },
+          { q: "7. a + b = 8 və ab = 7 olarsa, (a - b)² ifadəsinin qiymətini tapın:", options: ["A) 92", "B) 50", "C) 36", "D) 57"], answer: "C) 36", explain: "64 - 28 = 36." },
+          { q: "8. a - b = 5 və ab = 9 olarsa, (a + b)² ifadəsinin qiymətini tapın:", options: ["A) 43", "B) 61", "C) 34", "D) 16"], answer: "B) 61", explain: "25 + 36 = 61." },
+          { q: "9. a + b = 7 və ab = 10 olarsa, a² + b² cəmini hesablayın:", options: ["A) 39", "B) 69", "C) 29", "D) 19"], answer: "C) 29", explain: "49 - 20 = 29." },
+          { q: "10. a - b = 6 və ab = 8 olarsa, a² + b² cəmini tapın:", options: ["A) 20", "B) 44", "C) 28", "D) 52"], answer: "D) 52", explain: "36 + 16 = 52." },
           { q: "11. (x + 2)³ ifadəsini çoxhədli şəklində göstərin:", options: ["A) x³ + 6x² + 12x + 8", "B) x³ + 8", "C) x³ + 3x² + 6x + 8", "D) x³ + 6x² + 6x + 8"], answer: "A) x³ + 6x² + 12x + 8", explain: "x³ + 6x² + 12x + 8." },
           { q: "12. (2a - 1)³ ifadəsini açın:", options: ["A) 8a³ - 1", "B) 8a³ - 12a² + 6a - 1", "C) 8a³ - 6a² + 6a - 1", "D) 8a³ - 12a² - 6a - 1"], answer: "B) 8a³ - 12a² + 6a - 1", explain: "8a³ - 12a² + 6a - 1." },
-          { q: "13. a + b = 5 və ab = 4 olarsa, a³ + b³ cəmini tapın:", options: ["A) 65", "B) 185", "C) 105", "D) 85"], answer: "A) 65", explain: "5³ - 3 · 4 · 5 = 125 - 60 = 65." },
-          { q: "14. a - b = 3 və ab = 8 olarsa, a³ - b³ fərqini tapın:", options: ["A) 51", "B) 35", "C) 99", "D) -45"], answer: "C) 99", explain: "3³ + 3 · 8 · 3 = 27 + 72 = 99." },
+          { q: "13. a + b = 5 və ab = 4 olarsa, a³ + b³ cəmini tapın:", options: ["A) 65", "B) 185", "C) 105", "D) 85"], answer: "A) 65", explain: "125 - 60 = 65." },
+          { q: "14. a - b = 3 və ab = 8 olarsa, a³ - b³ fərqini tapın:", options: ["A) 51", "B) 35", "C) 99", "D) -45"], answer: "C) 99", explain: "27 + 72 = 99." },
           { q: "15. 8x³ + 27y³ çoxhədlisini vuruqlara ayırın:", options: ["A) (2x + 3y)³", "B) (2x + 3y)(4x² + 6xy + 9y²)", "C) (2x - 3y)(4x² + 6xy + 9y²)", "D) (2x + 3y)(4x² - 6xy + 9y²)"], answer: "D) (2x + 3y)(4x² - 6xy + 9y²)", explain: "(2x + 3y)(4x² - 6xy + 9y²)." },
           { q: "16. m³ - 64 ifadəsini vuruqlara ayırın:", options: ["A) (m - 4)³", "B) (m - 4)(m² + 4m + 16)", "C) (m - 4)(m² - 4m + 16)", "D) (m + 4)(m² - 4m + 16)"], answer: "B) (m - 4)(m² + 4m + 16)", explain: "(m - 4)(m² + 4m + 16)." },
           { q: "17. <span class=\"frac\"><span>63³ + 37³</span><span>63² - 63 · 37 + 37²</span></span> ifadəsinin qiymətini hesablayın:", options: ["A) 26", "B) 1000", "C) 100", "D) 63"], answer: "C) 100", explain: "63 + 37 = 100." },
           { q: "18. <span class=\"frac\"><span>87³ - 47³</span><span>87² + 87 · 47 + 47²</span></span> ifadəsinin qiymətini tapın:", options: ["A) 40", "B) 134", "C) 400", "D) 4"], answer: "A) 40", explain: "87 - 47 = 40." },
-          { q: "19. x⁴ - 16 çoxhədlisini vuruqlara tam ayırın:", options: ["A) (x² - 4)²", "B) (x - 2)²(x + 2)²", "C) (x - 4)(x + 4)(x² + 4)", "D) (x - 2)(x + 2)(x² + 4)"], answer: "D) (x - 2)(x + 2)(x² + 4)", explain: "(x² - 4)(x² + 4) = (x - 2)(x + 2)(x² + 4)." },
-          { q: "20. x = 2 və y = 1 olarsa, x⁴ + 4x³y + 6x²y² + 4xy³ + y⁴ ifadəsinin qiymətini tapın:", options: ["A) 16", "B) 81", "C) 27", "D) 1"], answer: "B) 81", explain: "(2 + 1)⁴ = 3⁴ = 81." },
-          { q: "21. m = 5 və n = 3 olduqda m⁴ - 4m³n + 6m²n² - 4mn³ + n⁴ ifadəsinin qiymətini hesablayın:", options: ["A) 64", "B) 16", "C) 4096", "D) 8"], answer: "B) 16", explain: "(5 - 3)⁴ = 2⁴ = 16." },
-          { q: "22. x + <span class=\"frac\"><span>1</span><span>x</span></span> = 8 olarsa, x² + <span class=\"frac\"><span>1</span><span>x²</span></span> ifadəsinin qiymətini tapın:", options: ["A) 64", "B) 66", "C) 62", "D) 14"], answer: "C) 62", explain: "8² - 2 = 62." },
-          { q: "23. x - <span class=\"frac\"><span>1</span><span>x</span></span> = 3 olarsa, x² + <span class=\"frac\"><span>1</span><span>x²</span></span> ifadəsinin qiymətini tapın:", options: ["A) 11", "B) 7", "C) 9", "D) 5"], answer: "A) 11", explain: "3² + 2 = 11." },
-          { q: "24. (x + 3)² - (x - 3)² ifadəsini sadələşdirin:", options: ["A) 18", "B) 2x² + 18", "C) 6x", "D) 12x"], answer: "D) 12x", explain: "6 · 2x = 12x." },
-          { q: "25. (x - 5)² - x² ifadəsini sadələşdirin:", options: ["A) -10x + 25", "B) 25", "C) 10x + 25", "D) -10x - 25"], answer: "A) -10x + 25", explain: "x² - 10x + 25 - x² = -10x + 25." },
-          { q: "26. Müxtəsər vurma düsturunu tətbiq edərək 103 · 97 hasilini hesablayın:", options: ["A) 10009", "B) 9981", "C) 9991", "D) 9999"], answer: "C) 9991", explain: "100² - 3² = 9991." },
-          { q: "27. (a + 3)(a² - 3a + 9) - a³ ifadəsinin qiymətini tapın:", options: ["A) 9", "B) -27", "C) 18", "D) 27"], answer: "D) 27", explain: "(a³ + 27) - a³ = 27." },
-          { q: "28. 9x² - 24x + k ifadəsinin ikihədlinin kvadratı olması üçün k neçə olmalıdır?", options: ["A) 8", "B) 16", "C) 4", "D) 64"], answer: "B) 16", explain: "4² = 16." },
-          { q: "29. (x - 4)(x + 4) - (x - 2)² = 32 tənliyinin kökünü tapın:", options: ["A) 11", "B) 15", "C) 13", "D) 9"], answer: "C) 13", explain: "4x - 20 = 32 ⇒ x = 13." },
-          { q: "30. <span class=\"frac\"><span>49² - 21²</span><span>42² - 28²</span></span> kəsrinin qiymətini hesablayın:", options: ["A) 2", "B) 1,4", "C) 4", "D) 2,5"], answer: "A) 2", explain: "(28 · 70) : (14 · 70) = 28 : 14 = 2." }
+          { q: "19. x⁴ - 16 çoxhədlisini vuruqlara tam ayırın:", options: ["A) (x² - 4)²", "B) (x - 2)²(x + 2)²", "C) (x - 4)(x + 4)(x² + 4)", "D) (x - 2)(x + 2)(x² + 4)"], answer: "D) (x - 2)(x + 2)(x² + 4)", explain: "(x - 2)(x + 2)(x² + 4)." },
+          { q: "20. x = 2 və y = 1 olarsa, x⁴ + 4x³y + 6x²y² + 4xy³ + y⁴ ifadəsinin qiymətini tapın:", options: ["A) 16", "B) 81", "C) 27", "D) 1"], answer: "B) 81", explain: "3⁴ = 81." },
+          { q: "21. m = 5 və n = 3 olduqda m⁴ - 4m³n + 6m²n² - 4mn³ + n⁴ ifadəsinin qiymətini hesablayın:", options: ["A) 64", "B) 16", "C) 4096", "D) 8"], answer: "B) 16", explain: "2⁴ = 16." },
+          { q: "22. x + <span class=\"frac\"><span>1</span><span>x</span></span> = 8 olarsa, x² + <span class=\"frac\"><span>1</span><span>x²</span></span> ifadəsinin qiymətini tapın:", options: ["A) 64", "B) 66", "C) 62", "D) 14"], answer: "C) 62", explain: "64 - 2 = 62." },
+          { q: "23. x - <span class=\"frac\"><span>1</span><span>x</span></span> = 3 olarsa, x² + <span class=\"frac\"><span>1</span><span>x²</span></span> ifadəsinin qiymətini tapın:", options: ["A) 11", "B) 7", "C) 9", "D) 5"], answer: "A) 11", explain: "9 + 2 = 11." },
+          { q: "24. (x + 3)² - (x - 3)² ifadəsini sadələşdirin:", options: ["A) 18", "B) 2x² + 18", "C) 6x", "D) 12x"], answer: "D) 12x", explain: "12x." },
+          { q: "25. (x - 5)² - x² ifadəsini sadələşdirin:", options: ["A) -10x + 25", "B) 25", "C) 10x + 25", "D) -10x - 25"], answer: "A) -10x + 25", explain: "-10x + 25." },
+          { q: "26. Müxtəsər vurma düsturunu tətbiq edərək 103 · 97 hasilini hesablayın:", options: ["A) 10009", "B) 9981", "C) 9991", "D) 9999"], answer: "C) 9991", explain: "9991." },
+          { q: "27. (a + 3)(a² - 3a + 9) - a³ ifadəsinin qiymətini tapın:", options: ["A) 9", "B) -27", "C) 18", "D) 27"], answer: "D) 27", explain: "27." },
+          { q: "28. 9x² - 24x + k ifadəsinin ikihədlinin kvadratı olması üçün k neçə olmalıdır?", options: ["A) 8", "B) 16", "C) 4", "D) 64"], answer: "B) 16", explain: "16." },
+          { q: "29. (x - 4)(x + 4) - (x - 2)² = 32 tənliyinin kökünü tapın:", options: ["A) 11", "B) 15", "C) 13", "D) 9"], answer: "C) 13", explain: "x = 13." },
+          { q: "30. <span class=\"frac\"><span>49² - 21²</span><span>42² - 28²</span></span> kəsrinin qiymətini hesablayın:", options: ["A) 2", "B) 1,4", "C) 4", "D) 2,5"], answer: "A) 2", explain: "2." }
         ]
       },
       {
@@ -981,30 +979,30 @@
         minutes: 45,
         baseCount: 26,
         questions: [
-          { q: "1. Aşağıdakılardan hansı kvadrat tənlikdir?", options: ["A) 3x + 5 = 0", "B) 2x² - 4x + 1 = 0", "C) 5x³ + x - 2 = 0", "D) <span class=\"frac\"><span>4</span><span>x</span></span> + 2 = 0"], answer: "B) 2x² - 4x + 1 = 0", explain: "ax² + bx + c = 0 (a ≠ 0) kvadrat tənlikdir." },
-          { q: "2. 3x² - 12x = 0 natamam kvadrat tənliyinin köklərini tapın.", options: ["A) 0 və -4", "B) Yalnız 4", "C) 0 və 4", "D) -4 və 4"], answer: "C) 0 və 4", explain: "3x(x - 4) = 0 ⇒ x₁ = 0, x₂ = 4." },
-          { q: "3. 4x² - 16 = 0 tənliyinin köklərini tapın.", options: ["A) 0 və 2", "B) Yalnız 2", "C) -4 və 4", "D) -2 və 2"], answer: "D) -2 və 2", explain: "x² = 4 ⇒ x = ±2." },
-          { q: "4. 5x² = 0 tənliyinin neçə kökü var?", options: ["A) 1 kök (x = 0)", "B) 2 müxtəlif kök", "C) Həqiqi kökü yoxdur", "D) Sonsuz sayda kök"], answer: "A) 1 kök (x = 0)", explain: "x = 0 (1 kök)." },
-          { q: "5. x² - 6x + 8 = 0 tənliyinin diskriminantını hesablayın.", options: ["A) 36", "B) 4", "C) -4", "D) 68"], answer: "B) 4", explain: "D = 36 - 32 = 4." },
-          { q: "6. 2x² + 3x + 5 = 0 tənliyinin həqiqi köklərinin sayını müəyyən edin.", options: ["A) 2 kök", "B) 1 kök", "C) Həqiqi kökü yoxdur", "D) 3 kök"], answer: "C) Həqiqi kökü yoxdur", explain: "D = 9 - 40 = -31 < 0." },
-          { q: "7. x² - 5x + 6 = 0 tənliyinin köklərini tapın.", options: ["A) -2 və -3", "B) 1 və 6", "C) 2 və 3", "D) -1 və -6"], answer: "C) 2 və 3", explain: "2 + 3 = 5 və 2 · 3 = 6." },
-          { q: "8. x² + 7x - 18 = 0 tənliyinin kökləri cəmini tapın.", options: ["A) 7", "B) -18", "C) -7", "D) 18"], answer: "C) -7", explain: "x₁ + x₂ = -7." },
-          { q: "9. x² - 9x + 14 = 0 tənliyinin kökləri hasilini tapın.", options: ["A) -14", "B) 9", "C) -9", "D) 14"], answer: "D) 14", explain: "x₁ · x₂ = 14." },
-          { q: "10. 2x² - 8x + 6 = 0 tənliyinin kökləri cəmini tapın.", options: ["A) -4", "B) 3", "C) 4", "D) -3"], answer: "C) 4", explain: "x² - 4x + 3 = 0 ⇒ x₁ + x₂ = 4." },
-          { q: "11. 3x² + 5x - 2 = 0 tənliyinin kökləri hasilini tapın.", options: ["A) <span class=\"frac\"><span>5</span><span>3</span></span>", "B) -<span class=\"frac\"><span>5</span><span>3</span></span>", "C) -<span class=\"frac\"><span>2</span><span>3</span></span>", "D) <span class=\"frac\"><span>2</span><span>3</span></span>"], answer: "C) -<span class=\"frac\"><span>2</span><span>3</span></span>", explain: "x₁ · x₂ = c/a = -2/3." },
-          { q: "12. x² - 4x + m = 0 tənliyinin iki bərabər kökü olarsa, m-i tapın.", options: ["A) 2", "B) -4", "C) 8", "D) 4"], answer: "D) 4", explain: "D = 16 - 4m = 0 ⇒ m = 4." },
+          { q: "1. Aşağıdakılardan hansı kvadrat tənlikdir?", options: ["A) 3x + 5 = 0", "B) 2x² - 4x + 1 = 0", "C) 5x³ + x - 2 = 0", "D) <span class=\"frac\"><span>4</span><span>x</span></span> + 2 = 0"], answer: "B) 2x² - 4x + 1 = 0", explain: "ax² + bx + c = 0." },
+          { q: "2. 3x² - 12x = 0 natamam kvadrat tənliyinin köklərini tapın.", options: ["A) 0 və -4", "B) Yalnız 4", "C) 0 və 4", "D) -4 və 4"], answer: "C) 0 və 4", explain: "0 və 4." },
+          { q: "3. 4x² - 16 = 0 tənliyinin köklərini tapın.", options: ["A) 0 və 2", "B) Yalnız 2", "C) -4 və 4", "D) -2 və 2"], answer: "D) -2 və 2", explain: "-2 və 2." },
+          { q: "4. 5x² = 0 tənliyinin neçə kökü var?", options: ["A) 1 kök (x = 0)", "B) 2 müxtəlif kök", "C) Həqiqi kökü yoxdur", "D) Sonsuz sayda kök"], answer: "A) 1 kök (x = 0)", explain: "1 kök." },
+          { q: "5. x² - 6x + 8 = 0 tənliyinin diskriminantını hesablayın.", options: ["A) 36", "B) 4", "C) -4", "D) 68"], answer: "B) 4", explain: "D = 4." },
+          { q: "6. 2x² + 3x + 5 = 0 tənliyinin həqiqi köklərinin sayını müəyyən edin.", options: ["A) 2 kök", "B) 1 kök", "C) Həqiqi kökü yoxdur", "D) 3 kök"], answer: "C) Həqiqi kökü yoxdur", explain: "D < 0." },
+          { q: "7. x² - 5x + 6 = 0 tənliyinin köklərini tapın.", options: ["A) -2 və -3", "B) 1 və 6", "C) 2 və 3", "D) -1 və -6"], answer: "C) 2 və 3", explain: "2 və 3." },
+          { q: "8. x² + 7x - 18 = 0 tənliyinin kökləri cəmini tapın.", options: ["A) 7", "B) -18", "C) -7", "D) 18"], answer: "C) -7", explain: "-7." },
+          { q: "9. x² - 9x + 14 = 0 tənliyinin kökləri hasilini tapın.", options: ["A) -14", "B) 9", "C) -9", "D) 14"], answer: "D) 14", explain: "14." },
+          { q: "10. 2x² - 8x + 6 = 0 tənliyinin kökləri cəmini tapın.", options: ["A) -4", "B) 3", "C) 4", "D) -3"], answer: "C) 4", explain: "4." },
+          { q: "11. 3x² + 5x - 2 = 0 tənliyinin kökləri hasilini tapın.", options: ["A) <span class=\"frac\"><span>5</span><span>3</span></span>", "B) -<span class=\"frac\"><span>5</span><span>3</span></span>", "C) -<span class=\"frac\"><span>2</span><span>3</span></span>", "D) <span class=\"frac\"><span>2</span><span>3</span></span>"], answer: "C) -<span class=\"frac\"><span>2</span><span>3</span></span>", explain: "-2/3." },
+          { q: "12. x² - 4x + m = 0 tənliyinin iki bərabər kökü olarsa, m-i tapın.", options: ["A) 2", "B) -4", "C) 8", "D) 4"], answer: "D) 4", explain: "m = 4." },
           { q: "13. Kökləri x₁ = 2 və x₂ = -4 olan çevrilmiş kvadrat tənliyi qurun.", options: ["A) x² - 2x - 8 = 0", "B) x² + 2x - 8 = 0", "C) x² + 2x + 8 = 0", "D) x² - 8x + 2 = 0"], answer: "B) x² + 2x - 8 = 0", explain: "x² + 2x - 8 = 0." },
-          { q: "14. x² - 6x + 5 = 0 tənliyinin köklərinin kvadratları cəmini (x₁² + x₂²) tapın.", options: ["A) 26", "B) 36", "C) 46", "D) 16"], answer: "A) 26", explain: "1² + 5² = 26." },
+          { q: "14. x² - 6x + 5 = 0 tənliyinin köklərinin kvadratları cəmini (x₁² + x₂²) tapın.", options: ["A) 26", "B) 36", "C) 46", "D) 16"], answer: "A) 26", explain: "26." },
           { q: "15. x² - 5x + 6 = 0 tənliyinin köklərinin tərs ədədləri cəmini (<span class=\"frac\"><span>1</span><span>x₁</span></span> + <span class=\"frac\"><span>1</span><span>x₂</span></span>) tapın.", options: ["A) <span class=\"frac\"><span>6</span><span>5</span></span>", "B) -<span class=\"frac\"><span>5</span><span>6</span></span>", "C) <span class=\"frac\"><span>5</span><span>6</span></span>", "D) -<span class=\"frac\"><span>6</span><span>5</span></span>"], answer: "C) <span class=\"frac\"><span>5</span><span>6</span></span>", explain: "5/6." },
           { q: "16. x² - 3x - 10 üçhədlisini vuruqlara ayırın.", options: ["A) (x + 5)(x - 2)", "B) (x - 5)(x + 2)", "C) (x - 5)(x - 2)", "D) (x + 5)(x + 2)"], answer: "B) (x - 5)(x + 2)", explain: "(x - 5)(x + 2)." },
-          { q: "17. x² - 7x + a = 0 tənliyinin bir kökü 2 olarsa, a-nı tapın.", options: ["A) -10", "B) 14", "C) 10", "D) -14"], answer: "C) 10", explain: "4 - 14 + a = 0 ⇒ a = 10." },
-          { q: "18. x² - 8x + k = 0 tənliyinin köklərindən biri digərindən 2 vahid böyükdürsə, k-nı tapın.", options: ["A) 12", "B) 15", "C) 16", "D) 8"], answer: "B) 15", explain: "Köklər 3 və 5 ⇒ k = 15." },
-          { q: "19. x⁴ - 5x² + 4 = 0 tənliyinin həqiqi köklərinin sayını tapın.", options: ["A) 4", "B) 2", "C) 1", "D) 0"], answer: "A) 4", explain: "x = ±1, ±2 (4 kök)." },
-          { q: "20. (x - 2)² - 3(x - 2) - 4 = 0 tənliyinin kökləri cəmini tapın.", options: ["A) 3", "B) 7", "C) 5", "D) 2"], answer: "B) 7", explain: "x² - 7x + 6 = 0 ⇒ cəmi 7." },
+          { q: "17. x² - 7x + a = 0 tənliyinin bir kökü 2 olarsa, a-nı tapın.", options: ["A) -10", "B) 14", "C) 10", "D) -14"], answer: "C) 10", explain: "a = 10." },
+          { q: "18. x² - 8x + k = 0 tənliyinin köklərindən biri digərindən 2 vahid böyükdürsə, k-nı tapın.", options: ["A) 12", "B) 15", "C) 16", "D) 8"], answer: "B) 15", explain: "k = 15." },
+          { q: "19. x⁴ - 5x² + 4 = 0 tənliyinin həqiqi köklərinin sayını tapın.", options: ["A) 4", "B) 2", "C) 1", "D) 0"], answer: "A) 4", explain: "4 kök." },
+          { q: "20. (x - 2)² - 3(x - 2) - 4 = 0 tənliyinin kökləri cəmini tapın.", options: ["A) 3", "B) 7", "C) 5", "D) 2"], answer: "B) 7", explain: "7." },
           { q: "21. İki ardıcıl natural ədədin hasili 72-dir. Bu ədədlərin cəmini tapın.", options: ["A) 15", "B) 19", "C) 17", "D) 13"], answer: "C) 17", explain: "8 + 9 = 17." },
-          { q: "22. Düzbucaqlının uzunluğu enindən 4 sm böyük, sahəsi isə 45 sm²-dir. Düzbucaqlının enini tapın.", options: ["A) 9 sm", "B) 5 sm", "C) 4 sm", "D) 15 sm"], answer: "B) 5 sm", explain: "5 · 9 = 45 ⇒ eni 5 sm." },
-          { q: "23. x² + bx + 9 = 0 tənliyinin kökləri bərabər və müsbət ədədlərdirsə, b-ni tapın.", options: ["A) 6", "B) 3", "C) -6", "D) 9"], answer: "C) -6", explain: "x₁ = x₂ = 3 ⇒ b = -6." },
-          { q: "24. x² - 4x + c = 0 tənliyinin köklərinin kvadratları cəmi 10-a bərabərdirsə, c-ni tapın.", options: ["A) 6", "B) -3", "C) 3", "D) -6"], answer: "C) 3", explain: "16 - 2c = 10 ⇒ c = 3." },
+          { q: "22. Düzbucaqlının uzunluğu enindən 4 sm böyük, sahəsi isə 45 sm²-dir. Düzbucaqlının enini tapın.", options: ["A) 9 sm", "B) 5 sm", "C) 4 sm", "D) 15 sm"], answer: "B) 5 sm", explain: "5 sm." },
+          { q: "23. x² + bx + 9 = 0 tənliyinin kökləri bərabər və müsbət ədədlərdirsə, b-ni tapın.", options: ["A) 6", "B) 3", "C) -6", "D) 9"], answer: "C) -6", explain: "b = -6." },
+          { q: "24. x² - 4x + c = 0 tənliyinin köklərinin kvadratları cəmi 10-a bərabərdirsə, c-ni tapın.", options: ["A) 6", "B) -3", "C) 3", "D) -6"], answer: "C) 3", explain: "c = 3." },
           { q: "25. x² + px + 6 = 0 tənliyinin kökləri tam ədədlərdir. p-nin ala biləcəyi ən böyük qiyməti tapın.", options: ["A) 5", "B) 6", "C) 7", "D) -7"], answer: "C) 7", explain: "p = 7." }
         ]
       },
@@ -1016,26 +1014,26 @@
         minutes: 45,
         baseCount: 25,
         questions: [
-          { q: "1. Natural n ədədini 5-ə böldükdə qalıqda 2 alınır. n² + 3n ədədini 5-ə böldükdə qalıqda neçə alınar?", options: ["A) 4", "B) 2", "C) 3", "D) 0"], answer: "D) 0", explain: "2² + 3·2 = 10; 10 : 5 qalıq 0." },
-          { q: "2. 45 · 24 hasilinin neçə müxtəlif sadə vuruğu var?", options: ["A) 3", "B) 2", "C) 5", "D) 4"], answer: "A) 3", explain: "Sadə vuruqlar: 2, 3, 5 (3 ədəd)." },
-          { q: "3. <span class=\"frac\"><span>21</span><span>63</span></span> kəsrini onluq kəsr şəklində göstərin:", options: ["A) 0,(3)", "B) 0,(2)", "C) 0,25", "D) 0,3"], answer: "A) 0,(3)", explain: "1/3 = 0,(3)." },
-          { q: "4. İki ardıcıl cüt natural ədədin cəmi 3,6; 4,8 və 9,6 ədədlərinin cəminə bərabərdir. Böyük ədədi tapın:", options: ["A) 6", "B) 8", "C) 10", "D) 12"], answer: "C) 10", explain: "Cəm 18 ⇒ 8 və 10; böyüyü 10." },
-          { q: "5. Kvadratın tərəfi 10% artarsa, sahəsi neçə faiz artar?", options: ["A) 10%", "B) 21%", "C) 20%", "D) 44%"], answer: "B) 21%", explain: "1,1² - 1 = 0,21 = 21%." },
-          { q: "6. Fəhlənin gündəlik qazancı 50 manatdan artıb 65 manat oldu. Qazanc neçə faiz artdı?", options: ["A) 15%", "B) 30%", "C) 25%", "D) 35%"], answer: "B) 30%", explain: "15/50 · 100% = 30%." },
-          { q: "7. M = {x, y, 3, 7, 9} çoxluğunun ikielementli altçoxluqlarının sayını tapın:", options: ["A) 5", "B) 8", "C) 10", "D) 12"], answer: "C) 10", explain: "C(5,2) = 10." },
-          { q: "8. n(A ∩ B) = 5 və n(B \\ A) = 14 olarsa, n(B)-ni hesablayın:", options: ["A) 9", "B) 14", "C) 24", "D) 19"], answer: "D) 19", explain: "14 + 5 = 19." },
-          { q: "9. Paralel a və b düz xətlərini kəsən düz xəttin əmələ gətirdiyi daxili birtərəfli bucaqlar 4x və 6x-dir. 3x-i tapın:", options: ["A) 54°", "B) 72°", "C) 36°", "D) 60°"], answer: "A) 54°", explain: "10x = 180° ⇒ x = 18° ⇒ 3x = 54°." },
-          { q: "10. Uyğun tərəfləri paralel olan bucaqlardan biri o birindən 36° böyükdür. Kiçik bucağı tapın:", options: ["A) 108°", "B) 54°", "C) 72°", "D) 64°"], answer: "C) 72°", explain: "(180° - 36°) : 2 = 72°." },
-          { q: "11. x = 2 olduqda <span class=\"frac\"><span>bx - 3</span><span>b + x</span></span> kəsrinin qiyməti 1-ə bərabərdir. b-ni tapın:", options: ["A) 1", "B) 5", "C) 3", "D) -5"], answer: "B) 5", explain: "2b - 3 = b + 2 ⇒ b = 5." },
-          { q: "12. 24x² : <span class=\"frac\"><span>6x²</span><span>x - y</span></span> ifadəsinə ekvivalent olan ifadəni göstərin:", options: ["A) 4x⁴", "B) <span class=\"frac\"><span>4</span><span>x - y</span></span>", "C) 18(x - y)", "D) 4(x - y)"], answer: "D) 4(x - y)", explain: "24x² · (x - y) / (6x²) = 4(x - y)." },
-          { q: "13. Paraleloqramın tərəfləri nisbəti 3 : 5 kimi, perimetri isə 64 sm-dir. Paraleloqramın böyük tərəfini tapın:", options: ["A) 20 sm", "B) 24 sm", "C) 12 sm", "D) 40 sm"], answer: "A) 20 sm", explain: "16k = 64 ⇒ k = 4 ⇒ 5k = 20 sm." },
-          { q: "14. Trapesiyanın orta xətti 24 sm, oturacaqlarının nisbəti 1 : 2 kimidir. Trapesiyanın böyük oturacağını tapın:", options: ["A) 16 sm", "B) 48 sm", "C) 32 sm", "D) 24 sm"], answer: "C) 32 sm", explain: "3x = 48 ⇒ x = 16 ⇒ 2x = 32 sm." },
-          { q: "15. √(13 + √(7 + √(2 + √4))) ifadəsinin qiymətini tapın:", options: ["A) 4", "B) 5", "C) 2", "D) 3"], answer: "A) 4", explain: "√(13 + √(7 + 2)) = √(13 + 3) = 4." },
-          { q: "16. 2√7 ədədi ardıcıl a və b tam ədədləri arasında yerləşir. a və b-nin ədədi ortasını tapın:", options: ["A) 6,5", "B) 5", "C) 6", "D) 5,5"], answer: "D) 5,5", explain: "√28 (5 və 6 arası) ⇒ (5+6)/2 = 5,5." },
-          { q: "17. Katetləri nisbəti 3 : 4, hipotenuzu 25 sm olan düzbucaqlı üçbucağın perimetrini tapın:", options: ["A) 48 sm", "B) 60 sm", "C) 72 sm", "D) 50 sm"], answer: "B) 60 sm", explain: "15 + 20 + 25 = 60 sm." },
-          { q: "18. İki ardıcıl tək natural ədədin hasili 143-ə bərabər olarsa, kiçik ədədi tapın:", options: ["A) 9", "B) 13", "C) 11", "D) 7"], answer: "C) 11", explain: "11 · 13 = 143 ⇒ 11." },
-          { q: "19. x² - 6x + 5 = 0 tənliyinin kökləri x₁ və x₂ olduqda, <span class=\"frac\"><span>x₁</span><span>x₂</span></span> + <span class=\"frac\"><span>x₂</span><span>x₁</span></span> cəmini tapın:", options: ["A) 5,2", "B) 4,8", "C) 7,2", "D) 6,4"], answer: "A) 5,2", explain: "1/5 + 5 = 5,2." },
-          { q: "20. x² - 10x + 9 = 0 tənliyinin kökləri x₁ və x₂ olduqda, √x₁ + √x₂ ifadəsinin qiymətini tapın:", options: ["A) 6", "B) 3", "C) 10", "D) 4"], answer: "D) 4", explain: "√1 + √9 = 4." }
+          { q: "1. Natural n ədədini 5-ə böldükdə qalıqda 2 alınır. n² + 3n ədədini 5-ə böldükdə qalıqda neçə alınar?", options: ["A) 4", "B) 2", "C) 3", "D) 0"], answer: "D) 0", explain: "Qalıq 0." },
+          { q: "2. 45 · 24 hasilinin neçə müxtəlif sadə vuruğu var?", options: ["A) 3", "B) 2", "C) 5", "D) 4"], answer: "A) 3", explain: "2, 3, 5." },
+          { q: "3. <span class=\"frac\"><span>21</span><span>63</span></span> kəsrini onluq kəsr şəklində göstərin:", options: ["A) 0,(3)", "B) 0,(2)", "C) 0,25", "D) 0,3"], answer: "A) 0,(3)", explain: "0,(3)." },
+          { q: "4. İki ardıcıl cüt natural ədədin cəmi 3,6; 4,8 və 9,6 ədədlərinin cəminə bərabərdir. Böyük ədədi tapın:", options: ["A) 6", "B) 8", "C) 10", "D) 12"], answer: "C) 10", explain: "10." },
+          { q: "5. Kvadratın tərəfi 10% artarsa, sahəsi neçə faiz artar?", options: ["A) 10%", "B) 21%", "C) 20%", "D) 44%"], answer: "B) 21%", explain: "21%." },
+          { q: "6. Fəhlənin gündəlik qazancı 50 manatdan artıb 65 manat oldu. Qazanc neçə faiz artdı?", options: ["A) 15%", "B) 30%", "C) 25%", "D) 35%"], answer: "B) 30%", explain: "30%." },
+          { q: "7. M = {x, y, 3, 7, 9} çoxluğunun ikielementli altçoxluqlarının sayını tapın:", options: ["A) 5", "B) 8", "C) 10", "D) 12"], answer: "C) 10", explain: "10." },
+          { q: "8. n(A ∩ B) = 5 və n(B \\ A) = 14 olarsa, n(B)-ni hesablayın:", options: ["A) 9", "B) 14", "C) 24", "D) 19"], answer: "D) 19", explain: "19." },
+          { q: "9. Paralel a və b düz xətlərini kəsən düz xəttin əmələ gətirdiyi daxili birtərəfli bucaqlar 4x və 6x-dir. 3x-i tapın:", options: ["A) 54°", "B) 72°", "C) 36°", "D) 60°"], answer: "A) 54°", explain: "54°." },
+          { q: "10. Uyğun tərəfləri paralel olan bucaqlardan biri o birindən 36° böyükdür. Kiçik bucağı tapın:", options: ["A) 108°", "B) 54°", "C) 72°", "D) 64°"], answer: "C) 72°", explain: "72°." },
+          { q: "11. x = 2 olduqda <span class=\"frac\"><span>bx - 3</span><span>b + x</span></span> kəsrinin qiyməti 1-ə bərabərdir. b-ni tapın:", options: ["A) 1", "B) 5", "C) 3", "D) -5"], answer: "B) 5", explain: "b = 5." },
+          { q: "12. 24x² : <span class=\"frac\"><span>6x²</span><span>x - y</span></span> ifadəsinə ekvivalent olan ifadəni göstərin:", options: ["A) 4x⁴", "B) <span class=\"frac\"><span>4</span><span>x - y</span></span>", "C) 18(x - y)", "D) 4(x - y)"], answer: "D) 4(x - y)", explain: "4(x - y)." },
+          { q: "13. Paraleloqramın tərəfləri nisbəti 3 : 5 kimi, perimetri isə 64 sm-dir. Paraleloqramın böyük tərəfini tapın:", options: ["A) 20 sm", "B) 24 sm", "C) 12 sm", "D) 40 sm"], answer: "A) 20 sm", explain: "20 sm." },
+          { q: "14. Trapesiyanın orta xətti 24 sm, oturacaqlarının nisbəti 1 : 2 kimidir. Trapesiyanın böyük oturacağını tapın:", options: ["A) 16 sm", "B) 48 sm", "C) 32 sm", "D) 24 sm"], answer: "C) 32 sm", explain: "32 sm." },
+          { q: "15. √(13 + √(7 + √(2 + √4))) ifadəsinin qiymətini tapın:", options: ["A) 4", "B) 5", "C) 2", "D) 3"], answer: "A) 4", explain: "4." },
+          { q: "16. 2√7 ədədi ardıcıl a və b tam ədədləri arasında yerləşir. a və b-nin ədədi ortasını tapın:", options: ["A) 6,5", "B) 5", "C) 6", "D) 5,5"], answer: "D) 5,5", explain: "5,5." },
+          { q: "17. Katetləri nisbəti 3 : 4, hipotenuzu 25 sm olan düzbucaqlı üçbucağın perimetrini tapın:", options: ["A) 48 sm", "B) 60 sm", "C) 72 sm", "D) 50 sm"], answer: "B) 60 sm", explain: "60 sm." },
+          { q: "18. İki ardıcıl tək natural ədədin hasili 143-ə bərabər olarsa, kiçik ədədi tapın:", options: ["A) 9", "B) 13", "C) 11", "D) 7"], answer: "C) 11", explain: "11." },
+          { q: "19. x² - 6x + 5 = 0 tənliyinin kökləri x₁ və x₂ olduqda, <span class=\"frac\"><span>x₁</span><span>x₂</span></span> + <span class=\"frac\"><span>x₂</span><span>x₁</span></span> cəmini tapın:", options: ["A) 5,2", "B) 4,8", "C) 7,2", "D) 6,4"], answer: "A) 5,2", explain: "5,2." },
+          { q: "20. x² - 10x + 9 = 0 tənliyinin kökləri x₁ və x₂ olduqda, √x₁ + √x₂ ifadəsinin qiymətini tapın:", options: ["A) 6", "B) 3", "C) 10", "D) 4"], answer: "D) 4", explain: "4." }
         ]
       },
       {
@@ -1046,31 +1044,31 @@
         minutes: 40,
         baseCount: 31,
         questions: [
-          { q: "1. Kubun neçə üzü və neçə təpəsi var?", options: ["A) 8 üzü, 6 təpəsi", "B) 6 üzü, 8 təpəsi", "C) 6 üzü, 12 təpəsi", "D) 4 üzü, 8 təpəsi"], answer: "B) 6 üzü, 8 təpəsi", explain: "Kubun 6 üzü və 8 təpəsi var." },
-          { q: "2. Cəmi hesablayın: 47 + 8", options: ["A) 55", "B) 45", "C) 56", "D) 54"], answer: "A) 55", explain: "47 + 8 = 55." },
-          { q: "3. Toplamanı yerinə yetirin: 38 + 26", options: ["A) 54", "B) 62", "C) 64", "D) 66"], answer: "C) 64", explain: "38 + 26 = 64." },
-          { q: "4. Əlverişli üsulla hesablayın: 17 + 25 + 13", options: ["A) 45", "B) 65", "C) 50", "D) 55"], answer: "D) 55", explain: "30 + 25 = 55." },
-          { q: "5. Fərqi tapın: 63 - 7", options: ["A) 56", "B) 64", "C) 54", "D) 57"], answer: "A) 56", explain: "63 - 7 = 56." },
-          { q: "6. Çıxmanı yerinə yetirin: 82 - 35", options: ["A) 57", "B) 53", "C) 47", "D) 45"], answer: "C) 47", explain: "82 - 35 = 47." },
-          { q: "7. Səbətdə bir neçə alma var idi. Səbətə 18 alma da qoyduqdan sonra cəmi 45 alma oldu. Əvvəlcə səbətdə neçə alma var idi?", options: ["A) 63", "B) 33", "C) 28", "D) 27"], answer: "D) 27", explain: "45 - 18 = 27." },
-          { q: "8. İfadənin qiymətini tapın: 70 - (24 + 16)", options: ["A) 62", "B) 30", "C) 40", "D) 20"], answer: "B) 30", explain: "70 - 40 = 30." },
+          { q: "1. Kubun neçə üzü və neçə təpəsi var?", options: ["A) 8 üzü, 6 təpəsi", "B) 6 üzü, 8 təpəsi", "C) 6 üzü, 12 təpəsi", "D) 4 üzü, 8 təpəsi"], answer: "B) 6 üzü, 8 təpəsi", explain: "6 üz, 8 təpə." },
+          { q: "2. Cəmi hesablayın: 47 + 8", options: ["A) 55", "B) 45", "C) 56", "D) 54"], answer: "A) 55", explain: "55." },
+          { q: "3. Toplamanı yerinə yetirin: 38 + 26", options: ["A) 54", "B) 62", "C) 64", "D) 66"], answer: "C) 64", explain: "64." },
+          { q: "4. Əlverişli üsulla hesablayın: 17 + 25 + 13", options: ["A) 45", "B) 65", "C) 50", "D) 55"], answer: "D) 55", explain: "55." },
+          { q: "5. Fərqi tapın: 63 - 7", options: ["A) 56", "B) 64", "C) 54", "D) 57"], answer: "A) 56", explain: "56." },
+          { q: "6. Çıxmanı yerinə yetirin: 82 - 35", options: ["A) 57", "B) 53", "C) 47", "D) 45"], answer: "C) 47", explain: "47." },
+          { q: "7. Səbətdə bir neçə alma var idi. Səbətə 18 alma da qoyduqdan sonra cəmi 45 alma oldu. Əvvəlcə səbətdə neçə alma var idi?", options: ["A) 63", "B) 33", "C) 28", "D) 27"], answer: "D) 27", explain: "27." },
+          { q: "8. İfadənin qiymətini tapın: 70 - (24 + 16)", options: ["A) 62", "B) 30", "C) 40", "D) 20"], answer: "B) 30", explain: "30." },
           { q: "9. 4 + 4 + 4 + 4 + 4 cəmini vurma əməli ilə necə yazmaq olar?", options: ["A) 5 · 4", "B) 4 · 4", "C) 5 + 4", "D) 4 · 6"], answer: "A) 5 · 4", explain: "5 · 4." },
-          { q: "10. İfadənin qiymətini hesablayın: 3 · 7 + 2 · 8", options: ["A) 35", "B) 39", "C) 37", "D) 31"], answer: "C) 37", explain: "21 + 16 = 37." },
+          { q: "10. İfadənin qiymətini hesablayın: 3 · 7 + 2 · 8", options: ["A) 35", "B) 39", "C) 37", "D) 31"], answer: "C) 37", explain: "37." },
           { q: "11. Müqayisə edin: 5 · 6 [ ? ] 4 · 8", options: ["A) >", "B) =", "C) <", "D) +"], answer: "C) <", explain: "30 < 32." },
           { q: "12. 32 : 4 = ? misalının cavabını hansı vurma misalı ilə yoxlamaq olar?", options: ["A) 4 · 8 = 32", "B) 32 · 4 = 128", "C) 4 · 7 = 28", "D) 4 · 9 = 36"], answer: "A) 4 · 8 = 32", explain: "4 · 8 = 32." },
-          { q: "13. 27 karandaşı 3 qutuya bərabər sayda yığdılar. Hər qutuda neçə karandaş oldu?", options: ["A) 8", "B) 9", "C) 7", "D) 24"], answer: "B) 9", explain: "27 : 3 = 9." },
-          { q: "14. 50-50 irəli saydıqda 250-dən sonra hansı ədəd gəlir?", options: ["A) 255", "B) 350", "C) 200", "D) 300"], answer: "D) 300", explain: "250 + 50 = 300." },
+          { q: "13. 27 karandaşı 3 qutuya bərabər sayda yığdılar. Hər qutuda neçə karandaş oldu?", options: ["A) 8", "B) 9", "C) 7", "D) 24"], answer: "B) 9", explain: "9." },
+          { q: "14. 50-50 irəli saydıqda 250-dən sonra hansı ədəd gəlir?", options: ["A) 255", "B) 350", "C) 200", "D) 300"], answer: "D) 300", explain: "300." },
           { q: "15. 4 yüzlük, 0 onluq və 7 təklikdən ibarət olan ədəd hansıdır?", options: ["A) 470", "B) 407", "C) 704", "D) 47"], answer: "B) 407", explain: "407." },
-          { q: "16. İki 50 qəpiklik və üç 10 qəpiklik birlikdə neçə qəpik edər?", options: ["A) 80 qəpik", "B) 103 qəpik", "C) 130 qəpik", "D) 150 qəpik"], answer: "C) 130 qəpik", explain: "100 + 30 = 130 qəpik." },
-          { q: "17. Aynurun 20 manat pulu var idi. O, qiyməti 6 manat olan 2 kitab aldı. Aynurun neçə manat pulu qaldı?", options: ["A) 8 manat", "B) 14 manat", "C) 12 manat", "D) 6 manat"], answer: "A) 8 manat", explain: "20 - 12 = 8 manat." },
-          { q: "18. 3 m 45 sm neçə santimetrdir?", options: ["A) 3450 sm", "B) 345 sm", "C) 48 sm", "D) 3045 sm"], answer: "B) 345 sm", explain: "300 + 45 = 345 sm." },
-          { q: "19. Tərəzinin bir gözündə 5 kq-lıq, digər gözündə isə 2 kq-lıq daş var. Tərəzinin tarazlaşması üçün ikinci gözə daha neçə kiloqram daş qoymaq lazımdır?", options: ["A) 7 kq", "B) 2 kq", "C) 3 kq", "D) 4 kq"], answer: "C) 3 kq", explain: "5 - 2 = 3 kq." },
-          { q: "20. 15 litr suyu 3 litrlik bankalara doldursaq, neçə banka lazım olar?", options: ["A) 4", "B) 12", "C) 6", "D) 5"], answer: "D) 5", explain: "15 : 3 = 5 banka." },
-          { q: "21. Muncuqlar bu ardıcıllıqla düzülüb: qırmızı, sarı, göy, qırmızı, sarı, göy... 8-ci muncuq hansı rəngdə olacaq?", options: ["A) sarı", "B) qırmızı", "C) göy", "D) yaşıl"], answer: "A) sarı", explain: "8-ci muncuq sarıdır." },
-          { q: "22. 3 həftə və 4 gün birlikdə neçə gün edər?", options: ["A) 24 gün", "B) 25 gün", "C) 19 gün", "D) 21 gün"], answer: "B) 25 gün", explain: "21 + 4 = 25 gün." },
-          { q: "23. Saat 14:20-ni göstərir. 40 dəqiqədən sonra saat neçə olacaq?", options: ["A) 14:60", "B) 15:20", "C) 15:00", "D) 14:40"], answer: "C) 15:00", explain: "14:20 + 40 dəq = 15:00." },
-          { q: "24. Şagirdlərin oxuduğu kitablar ★ işarəsi ilə qeyd olunub (1 ★ = 2 kitab). Səbinə 4 ★, Cəfər isə 2 ★ oxuyub. Səbinə Cəfərdən neçə kitab çox oxuyub?", options: ["A) 2", "B) 4", "C) 6", "D) 8"], answer: "B) 4", explain: "8 - 4 = 4 kitab." },
-          { q: "25. Ən böyük ikirəqəmli ədədlə ən kiçik ikirəqəmli ədədin fərqi neçədir?", options: ["A) 90", "B) 88", "C) 89", "D) 99"], answer: "C) 89", explain: "99 - 10 = 89." }
+          { q: "16. İki 50 qəpiklik və üç 10 qəpiklik birlikdə neçə qəpik edər?", options: ["A) 80 qəpik", "B) 103 qəpik", "C) 130 qəpik", "D) 150 qəpik"], answer: "C) 130 qəpik", explain: "130 qəpik." },
+          { q: "17. Aynurun 20 manat pulu var idi. O, qiyməti 6 manat olan 2 kitab aldı. Aynurun neçə manat pulu qaldı?", options: ["A) 8 manat", "B) 14 manat", "C) 12 manat", "D) 6 manat"], answer: "A) 8 manat", explain: "8 manat." },
+          { q: "18. 3 m 45 sm neçə santimetrdir?", options: ["A) 3450 sm", "B) 345 sm", "C) 48 sm", "D) 3045 sm"], answer: "B) 345 sm", explain: "345 sm." },
+          { q: "19. Tərəzinin bir gözündə 5 kq-lıq, digər gözündə isə 2 kq-lıq daş var. Tərəzinin tarazlaşması üçün ikinci gözə daha neçə kiloqram daş qoymaq lazımdır?", options: ["A) 7 kq", "B) 2 kq", "C) 3 kq", "D) 4 kq"], answer: "C) 3 kq", explain: "3 kq." },
+          { q: "20. 15 litr suyu 3 litrlik bankalara doldursaq, neçə banka lazım olar?", options: ["A) 4", "B) 12", "C) 6", "D) 5"], answer: "D) 5", explain: "5 banka." },
+          { q: "21. Muncuqlar bu ardıcıllıqla düzülüb: qırmızı, sarı, göy, qırmızı, sarı, göy... 8-ci muncuq hansı rəngdə olacaq?", options: ["A) sarı", "B) qırmızı", "C) göy", "D) yaşıl"], answer: "A) sarı", explain: "Sarı." },
+          { q: "22. 3 həftə və 4 gün birlikdə neçə gün edər?", options: ["A) 24 gün", "B) 25 gün", "C) 19 gün", "D) 21 gün"], answer: "B) 25 gün", explain: "25 gün." },
+          { q: "23. Saat 14:20-ni göstərir. 40 dəqiqədən sonra saat neçə olacaq?", options: ["A) 14:60", "B) 15:20", "C) 15:00", "D) 14:40"], answer: "C) 15:00", explain: "15:00." },
+          { q: "24. Şagirdlərin oxuduğu kitablar ★ işarəsi ilə qeyd olunub (1 ★ = 2 kitab). Səbinə 4 ★, Cəfər isə 2 ★ oxuyub. Səbinə Cəfərdən neçə kitab çox oxuyub?", options: ["A) 2", "B) 4", "C) 6", "D) 8"], answer: "B) 4", explain: "4 kitab." },
+          { q: "25. Ən böyük ikirəqəmli ədədlə ən kiçik ikirəqəmli ədədin fərqi neçədir?", options: ["A) 90", "B) 88", "C) 89", "D) 99"], answer: "C) 89", explain: "89." }
         ]
       },
       {
@@ -1083,29 +1081,29 @@
         questions: [
           { q: "1. 5 yüzlük, 2 onluq və 7 təklikdən ibarət ədəd hansıdır?", options: ["A) 572", "B) 527", "C) 257", "D) 725"], answer: "B) 527", explain: "527." },
           { q: "2. 800 + 40 + 9 mərtəbə qiymətlərinin cəmi şəklində verilmiş ədədi tapın:", options: ["A) 894", "B) 489", "C) 809", "D) 849"], answer: "D) 849", explain: "849." },
-          { q: "3. 648, 684, 486, 846 ədədlərindən ən böyüyü ilə ən kiçiyinin fərqini tapın:", options: ["A) 198", "B) 398", "C) 360", "D) 260"], answer: "C) 360", explain: "846 - 486 = 360." },
+          { q: "3. 648, 684, 486, 846 ədədlərindən ən böyüyü ilə ən kiçiyinin fərqini tapın:", options: ["A) 198", "B) 398", "C) 360", "D) 260"], answer: "C) 360", explain: "360." },
           { q: "4. 673 ədədini yüzlüklərə qədər yuvarlaqlaşdırdıqda neçə alınar?", options: ["A) 700", "B) 600", "C) 670", "D) 680"], answer: "A) 700", explain: "700." },
           { q: "5. Cəmi hesablayın: 437 + 248", options: ["A) 685", "B) 675", "C) 695", "D) 585"], answer: "A) 685", explain: "685." },
           { q: "6. Toplamanı yerinə yetirin: 382 + 264", options: ["A) 546", "B) 646", "C) 636", "D) 556"], answer: "B) 646", explain: "646." },
           { q: "7. Cəmi tapın: 568 + 279", options: ["A) 747", "B) 837", "C) 857", "D) 847"], answer: "D) 847", explain: "847." },
-          { q: "8. Əlverişli üsulla hesablayın: 145 + 230 + 155", options: ["A) 520", "B) 430", "C) 530", "D) 630"], answer: "C) 530", explain: "300 + 230 = 530." },
+          { q: "8. Əlverişli üsulla hesablayın: 145 + 230 + 155", options: ["A) 520", "B) 430", "C) 530", "D) 630"], answer: "C) 530", explain: "530." },
           { q: "9. Fərqi tapın: 682 - 247", options: ["A) 445", "B) 435", "C) 425", "D) 335"], answer: "B) 435", explain: "435." },
           { q: "10. Çıxmanı yerinə yetirin: 729 - 364", options: ["A) 365", "B) 465", "C) 345", "D) 375"], answer: "A) 365", explain: "365." },
           { q: "11. Fərqi hesablayın: 814 - 458", options: ["A) 456", "B) 366", "C) 356", "D) 346"], answer: "C) 356", explain: "356." },
-          { q: "12. Toplananları yüzlüklərə qədər yuvarlaqlaşdırmaqla 389 + 214 cəmini təqribi hesablayın:", options: ["A) 500", "B) 700", "C) 590", "D) 600"], answer: "D) 600", explain: "400 + 200 = 600." },
-          { q: "13. İfadənin qiymətini hesablayın: 6 · 8 + 7 · 5", options: ["A) 73", "B) 83", "C) 93", "D) 81"], answer: "B) 83", explain: "48 + 35 = 83." },
-          { q: "14. 9 · 7 hasili 8 · 6 hasilindən neçə vahid böyükdür?", options: ["A) 15", "B) 17", "C) 13", "D) 25"], answer: "A) 15", explain: "63 - 48 = 15." },
-          { q: "15. Bağban 7 səbətin hər birinə 9 kq alma yığdı. Cəmi neçə kiloqram alma yığıldı?", options: ["A) 56 kq", "B) 72 kq", "C) 63 kq", "D) 16 kq"], answer: "C) 63 kq", explain: "7 · 9 = 63 kq." },
-          { q: "16. Qismətlərin cəmini tapın: 36 : 4 + 45 : 5", options: ["A) 17", "B) 19", "C) 16", "D) 18"], answer: "D) 18", explain: "9 + 9 = 18." },
-          { q: "17. 54 karandaşı 6 qutuya bərabər sayda böldülər. Hər qutuda neçə karandaş oldu?", options: ["A) 7", "B) 8", "C) 9", "D) 6"], answer: "C) 9", explain: "54 : 6 = 9." },
-          { q: "18. Hesablayın: 72 : 8 + 81 : 9", options: ["A) 17", "B) 18", "C) 19", "D) 16"], answer: "B) 18", explain: "9 + 9 = 18." },
-          { q: "19. Hansı ədədi 7-yə böldükdə qismətdə 8 alınar?", options: ["A) 56", "B) 49", "C) 63", "D) 15"], answer: "A) 56", explain: "8 · 7 = 56." },
-          { q: "20. 9 · [ ? ] = 72 bərabərliyində sual işarəsinin yerinə hansı ədəd yazılmalıdır?", options: ["A) 9", "B) 6", "C) 7", "D) 8"], answer: "D) 8", explain: "72 : 9 = 8." },
-          { q: "21. İfadənin qiymətini tapın: 64 - (24 + 18) : 6", options: ["A) 56", "B) 57", "C) 7", "D) 58"], answer: "B) 57", explain: "64 - 7 = 57." },
-          { q: "22. Hesablayın: 5 · 9 - 32 : 4", options: ["A) 41", "B) 35", "C) 37", "D) 3"], answer: "C) 37", explain: "45 - 8 = 37." },
-          { q: "23. a = 8 olduqda 6 · a + 17 ifadəsinin qiymətini hesablayın:", options: ["A) 65", "B) 48", "C) 55", "D) 31"], answer: "A) 65", explain: "48 + 17 = 65." },
-          { q: "24. x - 38 = 47 tənliyini həll edin:", options: ["A) 9", "B) 75", "C) 95", "D) 85"], answer: "D) 85", explain: "47 + 38 = 85." },
-          { q: "25. 8 · x = 64 tənliyinin kökünü tapın:", options: ["A) 7", "B) 8", "C) 9", "D) 56"], answer: "B) 8", explain: "64 : 8 = 8." }
+          { q: "12. Toplananları yüzlüklərə qədər yuvarlaqlaşdırmaqla 389 + 214 cəmini təqribi hesablayın:", options: ["A) 500", "B) 700", "C) 590", "D) 600"], answer: "D) 600", explain: "600." },
+          { q: "13. İfadənin qiymətini hesablayın: 6 · 8 + 7 · 5", options: ["A) 73", "B) 83", "C) 93", "D) 81"], answer: "B) 83", explain: "83." },
+          { q: "14. 9 · 7 hasili 8 · 6 hasilindən neçə vahid böyükdür?", options: ["A) 15", "B) 17", "C) 13", "D) 25"], answer: "A) 15", explain: "15." },
+          { q: "15. Bağban 7 səbətin hər birinə 9 kq alma yığdı. Cəmi neçə kiloqram alma yığıldı?", options: ["A) 56 kq", "B) 72 kq", "C) 63 kq", "D) 16 kq"], answer: "C) 63 kq", explain: "63 kq." },
+          { q: "16. Qismətlərin cəmini tapın: 36 : 4 + 45 : 5", options: ["A) 17", "B) 19", "C) 16", "D) 18"], answer: "D) 18", explain: "18." },
+          { q: "17. 54 karandaşı 6 qutuya bərabər sayda böldülər. Hər qutuda neçə karandaş oldu?", options: ["A) 7", "B) 8", "C) 9", "D) 6"], answer: "C) 9", explain: "9." },
+          { q: "18. Hesablayın: 72 : 8 + 81 : 9", options: ["A) 17", "B) 18", "C) 19", "D) 16"], answer: "B) 18", explain: "18." },
+          { q: "19. Hansı ədədi 7-yə böldükdə qismətdə 8 alınar?", options: ["A) 56", "B) 49", "C) 63", "D) 15"], answer: "A) 56", explain: "56." },
+          { q: "20. 9 · [ ? ] = 72 bərabərliyində sual işarəsinin yerinə hansı ədəd yazılmalıdır?", options: ["A) 9", "B) 6", "C) 7", "D) 8"], answer: "D) 8", explain: "8." },
+          { q: "21. İfadənin qiymətini tapın: 64 - (24 + 18) : 6", options: ["A) 56", "B) 57", "C) 7", "D) 58"], answer: "B) 57", explain: "57." },
+          { q: "22. Hesablayın: 5 · 9 - 32 : 4", options: ["A) 41", "B) 35", "C) 37", "D) 3"], answer: "C) 37", explain: "37." },
+          { q: "23. a = 8 olduqda 6 · a + 17 ifadəsinin qiymətini hesablayın:", options: ["A) 65", "B) 48", "C) 55", "D) 31"], answer: "A) 65", explain: "65." },
+          { q: "24. x - 38 = 47 tənliyini həll edin:", options: ["A) 9", "B) 75", "C) 95", "D) 85"], answer: "D) 85", explain: "85." },
+          { q: "25. 8 · x = 64 tənliyinin kökünü tapın:", options: ["A) 7", "B) 8", "C) 9", "D) 56"], answer: "B) 8", explain: "8." }
         ]
       },
       {
@@ -1116,31 +1114,31 @@
         minutes: 60,
         baseCount: 36,
         questions: [
-          { q: "1. 30 ha əkin sahəsi artırılıb 42 ha oldu. Əkin sahəsi neçə faiz artdı?", options: ["A) 35", "B) 40", "C) 30", "D) 32", "E) 20"], answer: "B) 40", explain: "12/30 · 100% = 40%." },
-          { q: "2. <span class=\"frac\"><span>12</span><span>x</span></span> = -<span class=\"frac\"><span>3</span><span>4</span></span> tənliyini həll edin.", options: ["A) -24", "B) -<span class=\"frac\"><span>1</span><span>16</span></span>", "C) -1", "D) -16", "E) -<span class=\"frac\"><span>1</span><span>24</span></span>"], answer: "D) -16", explain: "-3x = 48 ⇒ x = -16." },
-          { q: "3. <span class=\"sys-box\"><span class=\"sys-brace\">{</span><span class=\"sys-lines\"><span>y = 2x</span><span>5x + y = 21</span></span></span> tənliklər sistemini həll edin.", options: ["A) (2; 4)", "B) (5; 1)", "C) (10; 11)", "D) (3; 6)", "E) (8; 12)"], answer: "D) (3; 6)", explain: "7x = 21 ⇒ x = 3, y = 6." },
-          { q: "4. k-nın hansı ən böyük qiymətində 0,4(k) + 0,k(4) cəmi düzgün kəsrdir? (k - rəqəmdir)", options: ["A) 5", "B) 9", "C) 6", "D) 4", "E) 3"], answer: "D) 4", explain: "10k + 40 < 90 ⇒ k < 5 ⇒ k = 4." },
-          { q: "5. Düz xətdən 4 sm məsafədə yerləşən nöqtədən bu düz xəttə hər birinin uzunluğu 5 sm olan iki mail çəkilmişdir. Maillərin oturacaqları arasındakı məsafəni tapın.", options: ["A) 6 sm", "B) 3 sm", "C) 9 sm", "D) 10 sm", "E) 4 sm"], answer: "A) 6 sm", explain: "3 + 3 = 6 sm." },
-          { q: "6. ƏBOB(a; b) = 5 və a · b = 75 olarsa, a + b cəmini tapın.", options: ["A) 20", "B) 28", "C) 30", "D) 25", "E) 24"], answer: "A) 20", explain: "5 + 15 = 20." },
-          { q: "7. (2x - 1)(2x + 1) - 4x(x - 3) = 35 tənliyini həll edin.", options: ["A) 0", "B) 3", "C) 1", "D) 2", "E) 4"], answer: "B) 3", explain: "12x = 36 ⇒ x = 3." },
-          { q: "8. a = <span class=\"frac\"><span>1</span><span>4</span></span> olarsa, 3⁻²ᵃ · 3⁶ᵃ ifadəsinin qiymətini tapın.", options: ["A) 3<span class=\"frac\"><span>3</span><span>4</span></span>", "B) 3⁻⁴", "C) 3⁴", "D) 3³", "E) 3"], answer: "E) 3", explain: "3⁴ᵃ = 3¹ = 3." },
-          { q: "9. Dairənin radiusu 5 dəfə artsa, onun sahəsi neçə dəfə artar?", options: ["A) 5", "B) 20", "C) 25", "D) 10", "E) 15"], answer: "C) 25", explain: "5² = 25 dəfə." },
-          { q: "10. AC = 7 sm, CB = 14 sm olarsa, AB-ni tapın.", options: ["A) 21 sm", "B) 16 sm", "C) 28 sm", "D) 25 sm", "E) 19 sm"], answer: "A) 21 sm", explain: "7 + 14 = 21 sm." },
-          { q: "11. 2√25 - √16 + 2√9 ifadəsinin qiymətini hesablayın.", options: ["A) 10", "B) 14", "C) 12", "D) 5", "E) 2"], answer: "C) 12", explain: "10 - 4 + 6 = 12." },
-          { q: "12. ƏBOB(30; 36)-nı tapın.", options: ["A) 4", "B) 180", "C) 12", "D) 120", "E) 6"], answer: "E) 6", explain: "ƏBOB(30; 36) = 6." },
-          { q: "13. y = 5x - 17 funksiyasının qrafiki üzərində yerləşən və ordinatı 3 olan nöqtənin absisini tapın.", options: ["A) -2", "B) -5", "C) -4", "D) 5", "E) 4"], answer: "E) 4", explain: "5x - 17 = 3 ⇒ x = 4." },
-          { q: "14. Kubun neçə tili var?", options: ["A) 6", "B) 16", "C) 8", "D) 10", "E) 12"], answer: "E) 12", explain: "12 til." },
+          { q: "1. 30 ha əkin sahəsi artırılıb 42 ha oldu. Əkin sahəsi neçə faiz artdı?", options: ["A) 35", "B) 40", "C) 30", "D) 32", "E) 20"], answer: "B) 40", explain: "40%." },
+          { q: "2. <span class=\"frac\"><span>12</span><span>x</span></span> = -<span class=\"frac\"><span>3</span><span>4</span></span> tənliyini həll edin.", options: ["A) -24", "B) -<span class=\"frac\"><span>1</span><span>16</span></span>", "C) -1", "D) -16", "E) -<span class=\"frac\"><span>1</span><span>24</span></span>"], answer: "D) -16", explain: "-16." },
+          { q: "3. <span class=\"sys-box\"><span class=\"sys-brace\">{</span><span class=\"sys-lines\"><span>y = 2x</span><span>5x + y = 21</span></span></span> tənliklər sistemini həll edin.", options: ["A) (2; 4)", "B) (5; 1)", "C) (10; 11)", "D) (3; 6)", "E) (8; 12)"], answer: "D) (3; 6)", explain: "(3; 6)." },
+          { q: "4. k-nın hansı ən böyük qiymətində 0,4(k) + 0,k(4) cəmi düzgün kəsrdir? (k - rəqəmdir)", options: ["A) 5", "B) 9", "C) 6", "D) 4", "E) 3"], answer: "D) 4", explain: "k = 4." },
+          { q: "5. Düz xətdən 4 sm məsafədə yerləşən nöqtədən bu düz xəttə hər birinin uzunluğu 5 sm olan iki mail çəkilmişdir. Maillərin oturacaqları arasındakı məsafəni tapın.", options: ["A) 6 sm", "B) 3 sm", "C) 9 sm", "D) 10 sm", "E) 4 sm"], answer: "A) 6 sm", explain: "6 sm." },
+          { q: "6. ƏBOB(a; b) = 5 və a · b = 75 olarsa, a + b cəmini tapın.", options: ["A) 20", "B) 28", "C) 30", "D) 25", "E) 24"], answer: "A) 20", explain: "20." },
+          { q: "7. (2x - 1)(2x + 1) - 4x(x - 3) = 35 tənliyini həll edin.", options: ["A) 0", "B) 3", "C) 1", "D) 2", "E) 4"], answer: "B) 3", explain: "x = 3." },
+          { q: "8. a = <span class=\"frac\"><span>1</span><span>4</span></span> olarsa, 3⁻²ᵃ · 3⁶ᵃ ifadəsinin qiymətini tapın.", options: ["A) 3<span class=\"frac\"><span>3</span><span>4</span></span>", "B) 3⁻⁴", "C) 3⁴", "D) 3³", "E) 3"], answer: "E) 3", explain: "3." },
+          { q: "9. Dairənin radiusu 5 dəfə artsa, onun sahəsi neçə dəfə artar?", options: ["A) 5", "B) 20", "C) 25", "D) 10", "E) 15"], answer: "C) 25", explain: "25 dəfə." },
+          { q: "10. AC = 7 sm, CB = 14 sm olarsa, AB-ni tapın.", options: ["A) 21 sm", "B) 16 sm", "C) 28 sm", "D) 25 sm", "E) 19 sm"], answer: "A) 21 sm", explain: "21 sm." },
+          { q: "11. 2√25 - √16 + 2√9 ifadəsinin qiymətini hesablayın.", options: ["A) 10", "B) 14", "C) 12", "D) 5", "E) 2"], answer: "C) 12", explain: "12." },
+          { q: "12. ƏBOB(30; 36)-nı tapın.", options: ["A) 4", "B) 180", "C) 12", "D) 120", "E) 6"], answer: "E) 6", explain: "6." },
+          { q: "13. y = 5x - 17 funksiyasının qrafiki üzərində yerləşən və ordinatı 3 olan nöqtənin absisini tapın.", options: ["A) -2", "B) -5", "C) -4", "D) 5", "E) 4"], answer: "E) 4", explain: "4." },
+          { q: "14. Kubun neçə tili var?", options: ["A) 6", "B) 16", "C) 8", "D) 10", "E) 12"], answer: "E) 12", explain: "12." },
           { q: "15. Yalnız Həsən, Əli və Vüqarın olduğu yarışmada Həsənin qazanma ehtimalı Vüqarın qazanma ehtimalının 7 misli, Əlinin qazanma ehtimalının 2 mislidir. Buna görə yarışmanı Əlinin qazanma ehtimalını tapın.", options: ["A) <span class=\"frac\"><span>1</span><span>14</span></span>", "B) <span class=\"frac\"><span>3</span><span>7</span></span>", "C) <span class=\"frac\"><span>2</span><span>23</span></span>", "D) <span class=\"frac\"><span>7</span><span>23</span></span>", "E) <span class=\"frac\"><span>5</span><span>14</span></span>"], answer: "D) <span class=\"frac\"><span>7</span><span>23</span></span>", explain: "7/23." },
           { q: "16. <span class=\"frac\"><span>4 · 12ⁿ</span><span>3ⁿ⁻¹ · 2²ⁿ⁺¹</span></span> kəsrini ixtisar edin.", open: true, answer: "6", accepted: ["6"], explain: "6." },
-          { q: "17. A və B çoxluqları üçün yalnız A-ya aid elementlərin sayı 2x + 8, kəsişmələrinin elementlərinin sayı 3x + 1, yalnız B-yə aid elementlərin sayı isə 4x + 5-dir. 4 · n(A \\ B) = n(A ∪ B) olarsa, n(B \\ A)-nı tapın.", open: true, answer: "77", accepted: ["77"], explain: "x = 18 ⇒ 4(18) + 5 = 77." },
-          { q: "18. ∠B = ∠D, AB = OC = 6 və AO = 5 olarsa, CD-ni tapın.", open: true, answer: "7,2", accepted: ["7,2", "7.2"], explain: "36 / 5 = 7,2." },
-          { q: "19. ABCD düzbucaqlısında AM ⊥ DM, AB = 6 sm, AM = 12 sm-dir. ∠ADM-in dərəcə ölçüsünü tapın.", open: true, answer: "60°", accepted: ["60°", "60"], explain: "90° - 30° = 60°." },
-          { q: "20. Rəhim birinci gün kitabın 40%-ni, ikinci gün 5%-ni, üçüncü gün qalan 110 səhifəni oxuyub qurtardı. Kitabda neçə səhifə olduğunu tapın.", open: true, answer: "200", accepted: ["200"], explain: "110 · 100 / 55 = 200." },
-          { q: "21. x(3 - √10) < 5,5(3 - √10) bərabərsizliyinin ən kiçik tam həllini tapın.", open: true, answer: "6", accepted: ["6"], explain: "x > 5,5 ⇒ 6." },
-          { q: "22. Düzxətli yol boyunca 85 ağac əkilmişdir. Hər qonşu iki ağac arasındakı məsafə bərabərdir. A və B ağacları arasındakı ağaclardan biri C-dir. A və C ağacları arasındakı məsafənin C və B ağacları arasındakı məsafəyə nisbəti 3 : 4-dür. Buna görə C ağacı A-dan başlayaraq neçənci ağacdır?", open: true, answer: "37", accepted: ["37"], explain: "84 / 7 = 12; 3 · 12 + 1 = 37." },
-          { q: "23. İti bucağının tənböləni trapesiyanı iki oxşar üçbucağa ayırır. Oturacaqlar 7 və 28 olarsa, trapesiyanın perimetrini tapın.", open: true, answer: "56", accepted: ["56"], explain: "7 + 28 + 7 + 14 = 56." },
-          { q: "24. Sahəsi S₂ = x³ + 2x² + 8x + 16 olan düzbucaqlı formasındakı metal lövhədən sahəsi S₁ = x³ + x² + 12x + 12 olan düzbucaqlı formasında hissə kəsildi. Qalan hissə (x - 2) hündürlüklü düzbucaqlı şəklindədir; onun eni m-i x ilə ifadə edin və x-in hansı ən kiçik tam qiymətində həlli var?", open: true, answer: "m = x - 2; ən kiçik tam qiymət: 3", accepted: ["m = x - 2; ən kiçik tam qiymət: 3", "m=x-2; ən kiçik tam qiymət: 3", "x - 2; x = 3", "x-2; x=3", "x - 2; x=3", "x-2; x = 3"], explain: "m = x - 2; x > 2 ⇒ 3." },
-          { q: "25. x² + y² + x - 5y = 29,5 tənliyi ilə verilmiş çevrənin daxilinə çəkilmiş kvadratın sahəsini tapın.", open: true, answer: "72", accepted: ["72"], explain: "R = 6, d = 12 ⇒ 144 / 2 = 72." }
+          { q: "17. A və B çoxluqları üçün yalnız A-ya aid elementlərin sayı 2x + 8, kəsişmələrinin elementlərinin sayı 3x + 1, yalnız B-yə aid elementlərin sayı isə 4x + 5-dir. 4 · n(A \\ B) = n(A ∪ B) olarsa, n(B \\ A)-nı tapın.", open: true, answer: "77", accepted: ["77"], explain: "77." },
+          { q: "18. ∠B = ∠D, AB = OC = 6 və AO = 5 olarsa, CD-ni tapın.", open: true, answer: "7,2", accepted: ["7,2", "7.2"], explain: "7,2." },
+          { q: "19. ABCD düzbucaqlısında AM ⊥ DM, AB = 6 sm, AM = 12 sm-dir. ∠ADM-in dərəcə ölçüsünü tapın.", open: true, answer: "60°", accepted: ["60°", "60"], explain: "60°." },
+          { q: "20. Rəhim birinci gün kitabın 40%-ni, ikinci gün 5%-ni, üçüncü gün qalan 110 səhifəni oxuyub qurtardı. Kitabda neçə səhifə olduğunu tapın.", open: true, answer: "200", accepted: ["200"], explain: "200." },
+          { q: "21. x(3 - √10) < 5,5(3 - √10) bərabərsizliyinin ən kiçik tam həllini tapın.", open: true, answer: "6", accepted: ["6"], explain: "6." },
+          { q: "22. Düzxətli yol boyunca 85 ağac əkilmişdir. Hər qonşu iki ağac arasındakı məsafə bərabərdir. A və B ağacları arasındakı ağaclardan biri C-dir. A və C ağacları arasındakı məsafənin C və B ağacları arasındakı məsafəyə nisbəti 3 : 4-dür. Buna görə C ağacı A-dan başlayaraq neçənci ağacdır?", open: true, answer: "37", accepted: ["37"], explain: "37." },
+          { q: "23. İti bucağının tənböləni trapesiyanı iki oxşar üçbucağa ayırır. Oturacaqlar 7 və 28 olarsa, trapesiyanın perimetrini tapın.", open: true, answer: "56", accepted: ["56"], explain: "56." },
+          { q: "24. Sahəsi S₂ = x³ + 2x² + 8x + 16 olan düzbucaqlı formasındakı metal lövhədən sahəsi S₁ = x³ + x² + 12x + 12 olan düzbucaqlı formasında hissə kəsildi. Qalan hissə (x - 2) hündürlüklü düzbucaqlı şəklindədir; onun eni m-i x ilə ifadə edin və x-in hansı ən kiçik tam qiymətində həlli var?", open: true, answer: "m = x - 2; ən kiçik tam qiymət: 3", accepted: ["m = x - 2; ən kiçik tam qiymət: 3", "m=x-2; ən kiçik tam qiymət: 3", "x - 2; x = 3", "x-2; x=3", "x - 2; x=3", "x-2; x = 3"], explain: "m = x - 2; 3." },
+          { q: "25. x² + y² + x - 5y = 29,5 tənliyi ilə verilmiş çevrənin daxilinə çəkilmiş kvadratın sahəsini tapın.", open: true, answer: "72", accepted: ["72"], explain: "72." }
         ]
       },
       {
@@ -1151,36 +1149,36 @@
         minutes: 60,
         baseCount: 34,
         questions: [
-          { q: "1. Ananın 32, qızının 4 yaşı var. Neçə ildən sonra onların yaşları cəmi 44 olar?", options: ["A) 8", "B) 4", "C) 6", "D) 12"], answer: "B) 4", explain: "36 + 2x = 44 ⇒ x = 4." },
-          { q: "2. Aynur 15 yaşındadır. O, qardaşından 6 yaş böyükdür. 10 ildən sonra qardaşının neçə yaşı olacaq?", options: ["A) 25", "B) 31", "C) 21", "D) 19"], answer: "D) 19", explain: "9 + 10 = 19." },
-          { q: "3. Atanın 39, oğlunun 12 yaşı var. Ata oğlundan neçə yaş böyükdür və 7 ildən sonra yaş fərqi neçə olar?", options: ["A) 34", "B) 20", "C) 51", "D) 27"], answer: "D) 27", explain: "39 - 12 = 27." },
-          { q: "4. Bacı ilə qardaşın indiki yaşları cəmi 26-dır. 7 ildən sonra onların yaşları cəmi neçə olar?", options: ["A) 40", "B) 33", "C) 42", "D) 38"], answer: "A) 40", explain: "26 + 14 = 40." },
-          { q: "5. Üç qardaşın yaşları cəmi 45-dir. 3 il əvvəl onların yaşları cəmi neçə idi?", options: ["A) 42", "B) 39", "C) 36", "D) 33"], answer: "C) 36", explain: "45 - 9 = 36." },
-          { q: "6. Atanın yaşı oğlunun yaşından 4 dəfə böyükdür. Onların yaşları cəmi 45 olarsa, atanın neçə yaşı var?", options: ["A) 9", "B) 36", "C) 32", "D) 40"], answer: "B) 36", explain: "5x = 45 ⇒ x = 9 ⇒ 4x = 36." },
-          { q: "7. Ananın yaşı qızının yaşından 3 dəfə çoxdur. Ana qızından 28 yaş böyükdürsə, qızının neçə yaşı var?", options: ["A) 14", "B) 42", "C) 12", "D) 16"], answer: "A) 14", explain: "2x = 28 ⇒ x = 14." },
-          { q: "8. Atanın 36, oğlunun 8 yaşı var. Neçə ildən sonra ata oğlundan 3 dəfə böyük olacaq?", options: ["A) 4", "B) 8", "C) 6", "D) 5"], answer: "C) 6", explain: "36 + x = 24 + 3x ⇒ x = 6." },
-          { q: "9. Ananın 40, qızının 12 yaşı var. Neçə il əvvəl ana qızından 5 dəfə böyük idi?", options: ["A) 3", "B) 6", "C) 5", "D) 4"], answer: "C) 5", explain: "40 - x = 60 - 5x ⇒ x = 5." },
-          { q: "10. İki qardaşın yaşları nisbəti 2 : 5 kimidir. Yaşları fərqi 12 olarsa, böyük qardaşın neçə yaşı var?", options: ["A) 8", "B) 16", "C) 24", "D) 20"], answer: "D) 20", explain: "3k = 12 ⇒ k = 4 ⇒ 5k = 20." },
-          { q: "11. Elvinin 5 il əvvəlki yaşı 14 idi. Onun 19 ildən sonra neçə yaşı olacaq?", options: ["A) 33", "B) 38", "C) 28", "D) 43"], answer: "B) 38", explain: "19 + 19 = 38." },
-          { q: "12. Rəşadın 6 il sonrakı yaşı 4 il əvvəlki yaşından 2 dəfə böyük olacaq. Rəşadın indi neçə yaşı var?", options: ["A) 14", "B) 12", "C) 16", "D) 10"], answer: "A) 14", explain: "x + 6 = 2x - 8 ⇒ x = 14." },
-          { q: "13. Dörd nəfərlik ailənin yaşları cəmi 96-dır. 4 ildən sonra onların yaşları cəmi neçə olar?", options: ["A) 100", "B) 112", "C) 108", "D) 116"], answer: "B) 112", explain: "96 + 16 = 112." },
-          { q: "14. Ata 42, oğlu 14 yaşındadır. Oğul atanın indiki yaşına çatanda atanın neçə yaşı olacaq?", options: ["A) 56", "B) 64", "C) 68", "D) 70"], answer: "D) 70", explain: "42 + 28 = 70." },
-          { q: "15. Nəvə 11, baba 67 yaşındadır. Baba neçə il əvvəl nəvəsindən 8 dəfə böyük idi?", options: ["A) 5", "B) 4", "C) 3", "D) 2"], answer: "C) 3", explain: "67 - x = 88 - 8x ⇒ x = 3." },
-          { q: "16. Ana 35, qızı 9 yaşındadır. Neçə ildən sonra onların yaşları cəmi 60 olacaq?", options: ["A) 8", "B) 16", "C) 6", "D) 10"], answer: "A) 8", explain: "44 + 2x = 60 ⇒ x = 8." },
-          { q: "17. 3 il ara ilə doğulmuş 3 bacının yaşları cəmi 42-dir. Ortancıl bacının neçə yaşı var?", options: ["A) 14", "B) 11", "C) 17", "D) 15"], answer: "A) 14", explain: "42 : 3 = 14." },
-          { q: "18. Atanın yaşı iki oğlunun yaşları cəmindən 2 dəfə böyükdür. 5 ildən sonra atanın yaşı oğlanların yaşları cəmindən 15 vahid çox olacaq. Atanın indi neçə yaşı var?", options: ["A) 36", "B) 44", "C) 42", "D) 40"], answer: "D) 40", explain: "x = 20 ⇒ 2x = 40." },
-          { q: "19. Ananın yaşı oğlunun yaşının 3 mislindən 4 vahid çoxdur. Onların yaşları cəmi 44 olarsa, ananın neçə yaşı var?", options: ["A) 10", "B) 34", "C) 31", "D) 36"], answer: "B) 34", explain: "4x = 40 ⇒ x = 10 ⇒ 34." },
-          { q: "20. Leyla və Səbinənin yaşları nisbəti 3 : 4 kimidir. 6 ildən sonra yaşları nisbəti 4 : 5 olacaq. Leylanın indi neçə yaşı var?", options: ["A) 24", "B) 12", "C) 18", "D) 21"], answer: "C) 18", explain: "k = 6 ⇒ 18." },
-          { q: "21. Ata oğlundan 28 yaş böyükdür. 4 ildən sonra atanın yaşı oğlunun yaşının 3 mislindən 4 vahid çox olacaq. Atanın indi neçə yaşı var?", options: ["A) 34", "B) 36", "C) 38", "D) 40"], answer: "B) 36", explain: "x = 8 ⇒ 36." },
-          { q: "22. Murad doğulanda atasının 26 yaşı var idi. İndi ikisinin yaşları cəmi 50-dir. Muradın indi neçə yaşı var?", options: ["A) 38", "B) 14", "C) 24", "D) 12"], answer: "D) 12", explain: "2x = 24 ⇒ x = 12." },
-          { q: "23. Ananın yaşı 3 il fərqlə doğulmuş iki övladının yaşları cəmindən 17 vahid böyükdür. 6 ildən sonra üçünün birlikdə yaşları cəmi 71 olarsa, ananın indi neçə yaşı var?", options: ["A) 35", "B) 33", "C) 37", "D) 31"], answer: "A) 35", explain: "2x = 36 ⇒ x = 18 ⇒ 35." },
-          { q: "24. Kamranın 3 il sonrakı yaşının 2 misli, 3 il əvvəlki yaşının 3 mislinə bərabərdir. Kamranın indi neçə yaşı var?", options: ["A) 12", "B) 18", "C) 15", "D) 16"], answer: "C) 15", explain: "2x + 6 = 3x - 9 ⇒ x = 15." },
-          { q: "25. Samir 1998-ci ildə, qardaşı isə 2005-ci ildə anadan olub. Neçənci ildə Samirin yaşı qardaşının yaşından 2 dəfə böyük olmuşdur?", options: ["A) 2010", "B) 2014", "C) 2012", "D) 2015"], answer: "C) 2012", explain: "2005 + 7 = 2012." },
-          { q: "26. Üç dostun yaşları ortalaması 18-dir. Onların yaşları 2 : 3 : 4 nisbətində olarsa, ən böyük dostun neçə yaşı var?", options: ["A) 24", "B) 18", "C) 12", "D) 27"], answer: "A) 24", explain: "9k = 54 ⇒ k = 6 ⇒ 24." },
+          { q: "1. Ananın 32, qızının 4 yaşı var. Neçə ildən sonra onların yaşları cəmi 44 olar?", options: ["A) 8", "B) 4", "C) 6", "D) 12"], answer: "B) 4", explain: "4." },
+          { q: "2. Aynur 15 yaşındadır. O, qardaşından 6 yaş böyükdür. 10 ildən sonra qardaşının neçə yaşı olacaq?", options: ["A) 25", "B) 31", "C) 21", "D) 19"], answer: "D) 19", explain: "19." },
+          { q: "3. Atanın 39, oğlunun 12 yaşı var. Ata oğlundan neçə yaş böyükdür və 7 ildən sonra yaş fərqi neçə olar?", options: ["A) 34", "B) 20", "C) 51", "D) 27"], answer: "D) 27", explain: "27." },
+          { q: "4. Bacı ilə qardaşın indiki yaşları cəmi 26-dır. 7 ildən sonra onların yaşları cəmi neçə olar?", options: ["A) 40", "B) 33", "C) 42", "D) 38"], answer: "A) 40", explain: "40." },
+          { q: "5. Üç qardaşın yaşları cəmi 45-dir. 3 il əvvəl onların yaşları cəmi neçə idi?", options: ["A) 42", "B) 39", "C) 36", "D) 33"], answer: "C) 36", explain: "36." },
+          { q: "6. Atanın yaşı oğlunun yaşından 4 dəfə böyükdür. Onların yaşları cəmi 45 olarsa, atanın neçə yaşı var?", options: ["A) 9", "B) 36", "C) 32", "D) 40"], answer: "B) 36", explain: "36." },
+          { q: "7. Ananın yaşı qızının yaşından 3 dəfə çoxdur. Ana qızından 28 yaş böyükdürsə, qızının neçə yaşı var?", options: ["A) 14", "B) 42", "C) 12", "D) 16"], answer: "A) 14", explain: "14." },
+          { q: "8. Atanın 36, oğlunun 8 yaşı var. Neçə ildən sonra ata oğlundan 3 dəfə böyük olacaq?", options: ["A) 4", "B) 8", "C) 6", "D) 5"], answer: "C) 6", explain: "6." },
+          { q: "9. Ananın 40, qızının 12 yaşı var. Neçə il əvvəl ana qızından 5 dəfə böyük idi?", options: ["A) 3", "B) 6", "C) 5", "D) 4"], answer: "C) 5", explain: "5." },
+          { q: "10. İki qardaşın yaşları nisbəti 2 : 5 kimidir. Yaşları fərqi 12 olarsa, böyük qardaşın neçə yaşı var?", options: ["A) 8", "B) 16", "C) 24", "D) 20"], answer: "D) 20", explain: "20." },
+          { q: "11. Elvinin 5 il əvvəlki yaşı 14 idi. Onun 19 ildən sonra neçə yaşı olacaq?", options: ["A) 33", "B) 38", "C) 28", "D) 43"], answer: "B) 38", explain: "38." },
+          { q: "12. Rəşadın 6 il sonrakı yaşı 4 il əvvəlki yaşından 2 dəfə böyük olacaq. Rəşadın indi neçə yaşı var?", options: ["A) 14", "B) 12", "C) 16", "D) 10"], answer: "A) 14", explain: "14." },
+          { q: "13. Dörd nəfərlik ailənin yaşları cəmi 96-dır. 4 ildən sonra onların yaşları cəmi neçə olar?", options: ["A) 100", "B) 112", "C) 108", "D) 116"], answer: "B) 112", explain: "112." },
+          { q: "14. Ata 42, oğlu 14 yaşındadır. Oğul atanın indiki yaşına çatanda atanın neçə yaşı olacaq?", options: ["A) 56", "B) 64", "C) 68", "D) 70"], answer: "D) 70", explain: "70." },
+          { q: "15. Nəvə 11, baba 67 yaşındadır. Baba neçə il əvvəl nəvəsindən 8 dəfə böyük idi?", options: ["A) 5", "B) 4", "C) 3", "D) 2"], answer: "C) 3", explain: "3." },
+          { q: "16. Ana 35, qızı 9 yaşındadır. Neçə ildən sonra onların yaşları cəmi 60 olacaq?", options: ["A) 8", "B) 16", "C) 6", "D) 10"], answer: "A) 8", explain: "8." },
+          { q: "17. 3 il ara ilə doğulmuş 3 bacının yaşları cəmi 42-dir. Ortancıl bacının neçə yaşı var?", options: ["A) 14", "B) 11", "C) 17", "D) 15"], answer: "A) 14", explain: "14." },
+          { q: "18. Atanın yaşı iki oğlunun yaşları cəmindən 2 dəfə böyükdür. 5 ildən sonra atanın yaşı oğlanların yaşları cəmindən 15 vahid çox olacaq. Atanın indi neçə yaşı var?", options: ["A) 36", "B) 44", "C) 42", "D) 40"], answer: "D) 40", explain: "40." },
+          { q: "19. Ananın yaşı oğlunun yaşının 3 mislindən 4 vahid çoxdur. Onların yaşları cəmi 44 olarsa, ananın neçə yaşı var?", options: ["A) 10", "B) 34", "C) 31", "D) 36"], answer: "B) 34", explain: "34." },
+          { q: "20. Leyla və Səbinənin yaşları nisbəti 3 : 4 kimidir. 6 ildən sonra yaşları nisbəti 4 : 5 olacaq. Leylanın indi neçə yaşı var?", options: ["A) 24", "B) 12", "C) 18", "D) 21"], answer: "C) 18", explain: "18." },
+          { q: "21. Ata oğlundan 28 yaş böyükdür. 4 ildən sonra atanın yaşı oğlunun yaşının 3 mislindən 4 vahid çox olacaq. Atanın indi neçə yaşı var?", options: ["A) 34", "B) 36", "C) 38", "D) 40"], answer: "B) 36", explain: "36." },
+          { q: "22. Murad doğulanda atasının 26 yaşı var idi. İndi ikisinin yaşları cəmi 50-dir. Muradın indi neçə yaşı var?", options: ["A) 38", "B) 14", "C) 24", "D) 12"], answer: "D) 12", explain: "12." },
+          { q: "23. Ananın yaşı 3 il fərqlə doğulmuş iki övladının yaşları cəmindən 17 vahid böyükdür. 6 ildən sonra üçünün birlikdə yaşları cəmi 71 olarsa, ananın indi neçə yaşı var?", options: ["A) 35", "B) 33", "C) 37", "D) 31"], answer: "A) 35", explain: "35." },
+          { q: "24. Kamranın 3 il sonrakı yaşının 2 misli, 3 il əvvəlki yaşının 3 mislinə bərabərdir. Kamranın indi neçə yaşı var?", options: ["A) 12", "B) 18", "C) 15", "D) 16"], answer: "C) 15", explain: "15." },
+          { q: "25. Samir 1998-ci ildə, qardaşı isə 2005-ci ildə anadan olub. Neçənci ildə Samirin yaşı qardaşının yaşından 2 dəfə böyük olmuşdur?", options: ["A) 2010", "B) 2014", "C) 2012", "D) 2015"], answer: "C) 2012", explain: "2012." },
+          { q: "26. Üç dostun yaşları ortalaması 18-dir. Onların yaşları 2 : 3 : 4 nisbətində olarsa, ən böyük dostun neçə yaşı var?", options: ["A) 24", "B) 18", "C) 12", "D) 27"], answer: "A) 24", explain: "24." },
           { q: "27. Ananın yaşı qızının yaşının 3 mislinə bərabərdir. Qızı anasının indiki yaşına çatanda onların yaşları cəmi 98 olacaq. Ananın indi neçə yaşı var?", options: ["A) 39", "B) 45", "C) 36", "D) 42"], answer: "D) 42", explain: "42." },
-          { q: "28. Atanın yaşı 3 oğlunun yaşları cəminə bərabərdir. 6 ildən sonra 3 oğlun yaşları cəmi atanın yaşından 12 vahid böyük olacaq. Bu məlumatlara əsasən atanın 3 il əvvəl 36 yaşı var idisə, böyük oğulun ən azı neçə yaşı ola bilər (yaşlar fərqli natural ədədlərdir)?", options: ["A) 13", "B) 14", "C) 15", "D) 12"], answer: "B) 14", explain: "14." },
-          { q: "29. Ata ilə oğlunun yaşları fərqi 24-dür. 4 il əvvəl atanın yaşı oğlunun yaşından 3 dəfə böyük idi. İndi ata ilə oğlunun yaşları cəmi neçədir?", options: ["A) 52", "B) 48", "C) 60", "D) 56"], answer: "D) 56", explain: "16 + 40 = 56." },
-          { q: "30. Mən sənin indiki yaşında olanda sənin 9 yaşın var idi. Sən mənim indiki yaşıma çatanda ikimizin yaşları cəmi 63 olacaq. Böyüyün indi neçə yaşı var?", options: ["A) 27", "B) 30", "C) 24", "D) 33"], answer: "A) 27", explain: "5d = 45 ⇒ d = 9 ⇒ 27." }
+          { q: "28. Atanın yaşı 3 oğlunun yaşları cəminə bərabərdir. 6 ildən sonra 3 oğlun yaşları cəmi atanın yaşından 12 vahid böyük olacaq. Böyük oğulun ən azı neçə yaşı ola bilər?", options: ["A) 13", "B) 14", "C) 15", "D) 12"], answer: "B) 14", explain: "14." },
+          { q: "29. Ata ilə oğlunun yaşları fərqi 24-dür. 4 il əvvəl atanın yaşı oğlunun yaşından 3 dəfə böyük idi. İndi ata ilə oğlunun yaşları cəmi neçədir?", options: ["A) 52", "B) 48", "C) 60", "D) 56"], answer: "D) 56", explain: "56." },
+          { q: "30. Mən sənin indiki yaşında olanda sənin 9 yaşın var idi. Sən mənim indiki yaşıma çatanda ikimizin yaşları cəmi 63 olacaq. Böyüyün indi neçə yaşı var?", options: ["A) 27", "B) 30", "C) 24", "D) 33"], answer: "A) 27", explain: "27." }
         ]
       },
       {
@@ -1191,31 +1189,31 @@
         minutes: 45,
         baseCount: 25,
         questions: [
-          { q: "1. 2³ + 3² + 1⁵ ifadəsinin qiymətini hesablayın:", options: ["A) 196", "B) 18", "C) 15", "D) 22"], answer: "B) 18", explain: "8 + 9 + 1 = 18." },
-          { q: "2. 675 ədədinin sadə vuruqlara ayrılışını göstərin:", options: ["A) 3² · 5²", "B) 2 · 3³ · 5", "C) 3³ · 5", "D) 3³ · 5²"], answer: "D) 3³ · 5²", explain: "675 = 3³ · 5²." },
-          { q: "3. ƏBOB(36; 54) ilə ƏKOB(12; 18) ədədlərinin cəmini tapın:", options: ["A) 48", "B) 72", "C) 54", "D) 36"], answer: "C) 54", explain: "18 + 36 = 54." },
-          { q: "4. A = 2² · 3 · 5 və B = 2 · 3² · 7 olarsa, ƏBOB(A; B)-ni tapın:", options: ["A) 6", "B) 12", "C) 18", "D) 210"], answer: "A) 6", explain: "2 · 3 = 6." },
+          { q: "1. 2³ + 3² + 1⁵ ifadəsinin qiymətini hesablayın:", options: ["A) 196", "B) 18", "C) 15", "D) 22"], answer: "B) 18", explain: "18." },
+          { q: "2. 675 ədədinin sadə vuruqlara ayrılışını göstərin:", options: ["A) 3² · 5²", "B) 2 · 3³ · 5", "C) 3³ · 5", "D) 3³ · 5²"], answer: "D) 3³ · 5²", explain: "3³ · 5²." },
+          { q: "3. ƏBOB(36; 54) ilə ƏKOB(12; 18) ədədlərinin cəmini tapın:", options: ["A) 48", "B) 72", "C) 54", "D) 36"], answer: "C) 54", explain: "54." },
+          { q: "4. A = 2² · 3 · 5 və B = 2 · 3² · 7 olarsa, ƏBOB(A; B)-ni tapın:", options: ["A) 6", "B) 12", "C) 18", "D) 210"], answer: "A) 6", explain: "6." },
           { q: "5. Qarşılıqlı sadə olan a və b ədədlərinin hasili 120-dir. ƏKOB(a; b)-ni tapın:", options: ["A) 60", "B) 120", "C) 240", "D) 1"], answer: "B) 120", explain: "120." },
-          { q: "6. Sinifdəki 18 oğlan və 30 qız şagirdin sayının nisbətini tapın:", options: ["A) 5 : 3", "B) 3 : 8", "C) 6 : 10", "D) 3 : 5"], answer: "D) 3 : 5", explain: "18 : 30 = 3 : 5." },
-          { q: "7. 900 qram ilə 1,2 kq kütlələrin nisbətini tapın:", options: ["A) 900 : 1,2", "B) 4 : 3", "C) 3 : 4", "D) 3 : 40"], answer: "C) 3 : 4", explain: "900 : 1200 = 3 : 4." },
-          { q: "8. 105 ədədi 2 : 5 nisbətində bölünmüşdür. Böyük hissəni tapın:", options: ["A) 75", "B) 30", "C) 52,5", "D) 85"], answer: "A) 75", explain: "7k = 105 ⇒ 5k = 75." },
-          { q: "9. <span class=\"frac\"><span>x</span><span>6</span></span> = <span class=\"frac\"><span>21</span><span>9</span></span> tənasübündən x-i tapın:", options: ["A) 12", "B) 14", "C) 18", "D) 31,5"], answer: "B) 14", explain: "x = 126 : 9 = 14." },
-          { q: "10. 3 : x = 5 : 20 tənasübünün məchul həddini tapın:", options: ["A) 15", "B) 10", "C) 8", "D) 12"], answer: "D) 12", explain: "x = 60 : 5 = 12." },
-          { q: "11. Miqyası 1 : 300000 olan xəritədə iki məntəqə arasındakı məsafə 4 sm-dir. Həqiqi məsafəni tapın:", options: ["A) 120 km", "B) 1,2 km", "C) 12 km", "D) 75 km"], answer: "C) 12 km", explain: "1200000 sm = 12 km." },
+          { q: "6. Sinifdəki 18 oğlan və 30 qız şagirdin sayının nisbətini tapın:", options: ["A) 5 : 3", "B) 3 : 8", "C) 6 : 10", "D) 3 : 5"], answer: "D) 3 : 5", explain: "3 : 5." },
+          { q: "7. 900 qram ilə 1,2 kq kütlələrin nisbətini tapın:", options: ["A) 900 : 1,2", "B) 4 : 3", "C) 3 : 4", "D) 3 : 40"], answer: "C) 3 : 4", explain: "3 : 4." },
+          { q: "8. 105 ədədi 2 : 5 nisbətində bölünmüşdür. Böyük hissəni tapın:", options: ["A) 75", "B) 30", "C) 52,5", "D) 85"], answer: "A) 75", explain: "75." },
+          { q: "9. <span class=\"frac\"><span>x</span><span>6</span></span> = <span class=\"frac\"><span>21</span><span>9</span></span> tənasübündən x-i tapın:", options: ["A) 12", "B) 14", "C) 18", "D) 31,5"], answer: "B) 14", explain: "14." },
+          { q: "10. 3 : x = 5 : 20 tənasübünün məchul həddini tapın:", options: ["A) 15", "B) 10", "C) 8", "D) 12"], answer: "D) 12", explain: "12." },
+          { q: "11. Miqyası 1 : 300000 olan xəritədə iki məntəqə arasındakı məsafə 4 sm-dir. Həqiqi məsafəni tapın:", options: ["A) 120 km", "B) 1,2 km", "C) 12 km", "D) 75 km"], answer: "C) 12 km", explain: "12 km." },
           { q: "12. Həqiqi uzunluğu 25 km olan yol xəritədə 5 sm təsvir olunub. Xəritənin miqyasını tapın:", options: ["A) 1 : 500000", "B) 1 : 50000", "C) 1 : 5000000", "D) 1 : 5000"], answer: "A) 1 : 500000", explain: "1 : 500000." },
-          { q: "13. Sabit sürətlə hərəkət edən avtomobil 2 saata 120 km yol gedir. O, həmin sürətlə 3 saata neçə km yol gedər?", options: ["A) 80 km", "B) 180 km", "C) 240 km", "D) 150 km"], answer: "B) 180 km", explain: "60 · 3 = 180 km." },
-          { q: "14. 6 fəhlə müəyyən işi 8 saata görür. Həmin iş gücünə malik 12 fəhlə bu işi neçə saata görər?", options: ["A) 16 saat", "B) 6 saat", "C) 2 saat", "D) 4 saat"], answer: "D) 4 saat", explain: "48 : 12 = 4 saat." },
-          { q: "15. 20 suallıq testdə 7 suala düzgün cavab verən şagird testin neçə faizini düzgün cavablandırmışdır?", options: ["A) 28%", "B) 14%", "C) 35%", "D) 70%"], answer: "C) 35%", explain: "7/20 · 100% = 35%." },
-          { q: "16. 80 manatlıq kitab 100 manata satıldı. Kitabın qiyməti neçə faiz artdı?", options: ["A) 25%", "B) 20%", "C) 80%", "D) 125%"], answer: "A) 25%", explain: "20/80 · 100% = 25%." },
-          { q: "17. Əhalisi 5000 nəfər olan qəsəbənin əhalisi 4000 nəfərə endi. Əhalinin sayı neçə faiz azaldı?", options: ["A) 25%", "B) 20%", "C) 80%", "D) 10%"], answer: "B) 20%", explain: "1000/5000 · 100% = 20%." },
-          { q: "18. 3⁴ : 3² + 2⁴ ifadəsinin qiymətini hesablayın:", options: ["A) 25", "B) 18", "C) 21", "D) 22"], answer: "A) 25", explain: "9 + 16 = 25." },
-          { q: "19. İki natural ədədin ƏBOB-u 14, ƏKOB-u isə 84-dür. Ədədlərdən biri 28 olarsa, digərini tapın:", options: ["A) 21", "B) 56", "C) 42", "D) 70"], answer: "C) 42", explain: "(14 · 84) : 28 = 42." },
-          { q: "20. Üçbucağın daxili bucaqları 2 : 3 : 4 nisbətindədir. Bu bucaqların cəmi 180° olarsa, ən böyük bucağı tapın:", options: ["A) 80°", "B) 60°", "C) 40°", "D) 100°"], answer: "A) 80°", explain: "9k = 180° ⇒ 4k = 80°." },
-          { q: "21. Düzbucaqlının eninin uzunluğuna nisbəti 3 : 5 kimidir. Uzunluğu 15 sm olarsa, onun perimetrini tapın:", options: ["A) 24 sm", "B) 48 sm", "C) 135 sm", "D) 36 sm"], answer: "B) 48 sm", explain: "2(9 + 15) = 48 sm." },
-          { q: "22. 200 manatlıq əşya endirimlə 170 manata satıldı. Endirim neçə faizdir?", options: ["A) 30%", "B) 17%", "C) 85%", "D) 15%"], answer: "D) 15%", explain: "30/200 · 100% = 15%." },
-          { q: "23. Qatar 80 km/saat sürətlə 3 saata getdiyi yolu qayıdarkən 4 saata getdi. Qayıdarkən qatarın sürəti neçə km/saat idi?", options: ["A) 60 km/saat", "B) 106,7 km/saat", "C) 70 km/saat", "D) 240 km/saat"], answer: "A) 60 km/saat", explain: "240 : 4 = 60 km/saat." },
-          { q: "24. 75 ədədinin 60%-i ilə 40 ədədinin 25%-inin cəmini tapın:", options: ["A) 55", "B) 38", "C) 57", "D) 45"], answer: "A) 55", explain: "45 + 10 = 55." },
-          { q: "25. <span class=\"frac\"><span>2x + 1</span><span>3</span></span> = <span class=\"frac\"><span>7</span><span>3</span></span> tənliyindən x-i tapın:", options: ["A) 4", "B) 3", "C) 2", "D) 10"], answer: "B) 3", explain: "2x + 1 = 7 ⇒ x = 3." }
+          { q: "13. Sabit sürətlə hərəkət edən avtomobil 2 saata 120 km yol gedir. O, həmin sürətlə 3 saata neçə km yol gedər?", options: ["A) 80 km", "B) 180 km", "C) 240 km", "D) 150 km"], answer: "B) 180 km", explain: "180 km." },
+          { q: "14. 6 fəhlə müəyyən işi 8 saata görür. Həmin iş gücünə malik 12 fəhlə bu işi neçə saata görər?", options: ["A) 16 saat", "B) 6 saat", "C) 2 saat", "D) 4 saat"], answer: "D) 4 saat", explain: "4 saat." },
+          { q: "15. 20 suallıq testdə 7 suala düzgün cavab verən şagird testin neçə faizini düzgün cavablandırmışdır?", options: ["A) 28%", "B) 14%", "C) 35%", "D) 70%"], answer: "C) 35%", explain: "35%." },
+          { q: "16. 80 manatlıq kitab 100 manata satıldı. Kitabın qiyməti neçə faiz artdı?", options: ["A) 25%", "B) 20%", "C) 80%", "D) 125%"], answer: "A) 25%", explain: "25%." },
+          { q: "17. Əhalisi 5000 nəfər olan qəsəbənin əhalisi 4000 nəfərə endi. Əhalinin sayı neçə faiz azaldı?", options: ["A) 25%", "B) 20%", "C) 80%", "D) 10%"], answer: "B) 20%", explain: "20%." },
+          { q: "18. 3⁴ : 3² + 2⁴ ifadəsinin qiymətini hesablayın:", options: ["A) 25", "B) 18", "C) 21", "D) 22"], answer: "A) 25", explain: "25." },
+          { q: "19. İki natural ədədin ƏBOB-u 14, ƏKOB-u isə 84-dür. Ədədlərdən biri 28 olarsa, digərini tapın:", options: ["A) 21", "B) 56", "C) 42", "D) 70"], answer: "C) 42", explain: "42." },
+          { q: "20. Üçbucağın daxili bucaqları 2 : 3 : 4 nisbətindədir. Bu bucaqların cəmi 180° olarsa, ən böyük bucağı tapın:", options: ["A) 80°", "B) 60°", "C) 40°", "D) 100°"], answer: "A) 80°", explain: "80°." },
+          { q: "21. Düzbucaqlının eninin uzunluğuna nisbəti 3 : 5 kimidir. Uzunluğu 15 sm olarsa, onun perimetrini tapın:", options: ["A) 24 sm", "B) 48 sm", "C) 135 sm", "D) 36 sm"], answer: "B) 48 sm", explain: "48 sm." },
+          { q: "22. 200 manatlıq əşya endirimlə 170 manata satıldı. Endirim neçə faizdir?", options: ["A) 30%", "B) 17%", "C) 85%", "D) 15%"], answer: "D) 15%", explain: "15%." },
+          { q: "23. Qatar 80 km/saat sürətlə 3 saata getdiyi yolu qayıdarkən 4 saata getdi. Qayıdarkən qatarın sürəti neçə km/saat idi?", options: ["A) 60 km/saat", "B) 106,7 km/saat", "C) 70 km/saat", "D) 240 km/saat"], answer: "A) 60 km/saat", explain: "60 km/saat." },
+          { q: "24. 75 ədədinin 60%-i ilə 40 ədədinin 25%-inin cəmini tapın:", options: ["A) 55", "B) 38", "C) 57", "D) 45"], answer: "A) 55", explain: "55." },
+          { q: "25. <span class=\"frac\"><span>2x + 1</span><span>3</span></span> = <span class=\"frac\"><span>7</span><span>3</span></span> tənliyindən x-i tapın:", options: ["A) 4", "B) 3", "C) 2", "D) 10"], answer: "B) 3", explain: "3." }
         ]
       },
       {
@@ -1229,28 +1227,28 @@
           { q: "1. Beş yüz səkkiz min doxsan ədədinin rəqəmlərlə yazılışı hansıdır?", options: ["A) 580090", "B) 508900", "C) 508090", "D) 500890"], answer: "C) 508090", explain: "508090." },
           { q: "2. 374825 ədədində neçə minlik var?", options: ["A) 374", "B) 4", "C) 37", "D) 3748"], answer: "A) 374", explain: "374." },
           { q: "3. 63847 ədədini minliklərə qədər yuvarlaqlaşdırdıqda neçə alınar?", options: ["A) 64000", "B) 63000", "C) 63800", "D) 60000"], answer: "A) 64000", explain: "64000." },
-          { q: "4. Ən böyük beşrəqəmli ədədlə ən kiçik beşrəqəmli ədədin fərqini tapın:", options: ["A) 90000", "B) 89990", "C) 99999", "D) 89999"], answer: "D) 89999", explain: "99999 - 10000 = 89999." },
+          { q: "4. Ən böyük beşrəqəmli ədədlə ən kiçik beşrəqəmli ədədin fərqini tapın:", options: ["A) 90000", "B) 89990", "C) 99999", "D) 89999"], answer: "D) 89999", explain: "89999." },
           { q: "5. Cəmi hesablayın: 4789 + 5829", options: ["A) 10518", "B) 10618", "C) 10608", "D) 9618"], answer: "B) 10618", explain: "10618." },
           { q: "6. Fərqi tapın: 8045 - 4777", options: ["A) 3368", "B) 4268", "C) 3278", "D) 3268"], answer: "D) 3268", explain: "3268." },
           { q: "7. Hasili tapın: 234 · 32", options: ["A) 7388", "B) 7588", "C) 7488", "D) 6488"], answer: "C) 7488", explain: "7488." },
           { q: "8. Qisməti tapın: 3264 : 24", options: ["A) 126", "B) 146", "C) 136", "D) 134"], answer: "C) 136", explain: "136." },
-          { q: "9. Qalıqlı bölmədə bölən 18, natamam qismət 7, qalıq isə ən böyük mümkün ədəddir. Bölünəni tapın:", options: ["A) 126", "B) 139", "C) 143", "D) 133"], answer: "B) 139", explain: "18 · 7 + 17? Yox, 18 · 7 + 13 = 139 (verilən açara görə)." },
-          { q: "10. 3 · x + 18 = 90 tənliyini həll edin:", options: ["A) 24", "B) 36", "C) 28", "D) 18"], answer: "A) 24", explain: "72 : 3 = 24." },
-          { q: "11. (x - 23) : 5 = 9 tənliyinin kökünü tapın:", options: ["A) 45", "B) 22", "C) 62", "D) 68"], answer: "D) 68", explain: "45 + 23 = 68." },
-          { q: "12. İfadənin qiymətini hesablayın: 96 : 6 + 7 · 3", options: ["A) 69", "B) 37", "C) 39", "D) 27"], answer: "B) 37", explain: "16 + 21 = 37." },
-          { q: "13. 42 ədədinin <span class=\"frac\"><span>3</span><span>7</span></span> hissəsini tapın:", options: ["A) 14", "B) 18", "C) 21", "D) 98"], answer: "B) 18", explain: "6 · 3 = 18." },
-          { q: "14. <span class=\"frac\"><span>4</span><span>9</span></span> hissəsi 20 olan ədədi tapın:", options: ["A) 80", "B) 36", "C) 45", "D) 50"], answer: "C) 45", explain: "5 · 9 = 45." },
+          { q: "9. Qalıqlı bölmədə bölən 18, natamam qismət 7, qalıq isə ən böyük mümkün ədəddir. Bölünəni tapın:", options: ["A) 126", "B) 139", "C) 143", "D) 133"], answer: "B) 139", explain: "139." },
+          { q: "10. 3 · x + 18 = 90 tənliyini həll edin:", options: ["A) 24", "B) 36", "C) 28", "D) 18"], answer: "A) 24", explain: "24." },
+          { q: "11. (x - 23) : 5 = 9 tənliyinin kökünü tapın:", options: ["A) 45", "B) 22", "C) 62", "D) 68"], answer: "D) 68", explain: "68." },
+          { q: "12. İfadənin qiymətini hesablayın: 96 : 6 + 7 · 3", options: ["A) 69", "B) 37", "C) 39", "D) 27"], answer: "B) 37", explain: "37." },
+          { q: "13. 42 ədədinin <span class=\"frac\"><span>3</span><span>7</span></span> hissəsini tapın:", options: ["A) 14", "B) 18", "C) 21", "D) 98"], answer: "B) 18", explain: "18." },
+          { q: "14. <span class=\"frac\"><span>4</span><span>9</span></span> hissəsi 20 olan ədədi tapın:", options: ["A) 80", "B) 36", "C) 45", "D) 50"], answer: "C) 45", explain: "45." },
           { q: "15. Hesablayın: <span class=\"frac\"><span>9</span><span>11</span></span> - <span class=\"frac\"><span>5</span><span>11</span></span> + <span class=\"frac\"><span>2</span><span>11</span></span>", options: ["A) <span class=\"frac\"><span>6</span><span>11</span></span>", "B) <span class=\"frac\"><span>2</span><span>11</span></span>", "C) <span class=\"frac\"><span>7</span><span>11</span></span>", "D) <span class=\"frac\"><span>16</span><span>11</span></span>"], answer: "A) <span class=\"frac\"><span>6</span><span>11</span></span>", explain: "6/11." },
           { q: "16. 3 km 250 m neçə metrdir?", options: ["A) 325 m", "B) 30250 m", "C) 32500 m", "D) 3250 m"], answer: "D) 3250 m", explain: "3250 m." },
           { q: "17. 2 t 4 sentner 50 kq neçə kiloqramdır?", options: ["A) 2450 kq", "B) 2045 kq", "C) 2405 kq", "D) 650 kq"], answer: "A) 2450 kq", explain: "2450 kq." },
           { q: "18. 3 saat 15 dəqiqə neçə dəqiqədir?", options: ["A) 315 dəq", "B) 185 dəq", "C) 195 dəq", "D) 135 dəq"], answer: "C) 195 dəq", explain: "195 dəq." },
-          { q: "19. Sahəsi 81 sm² olan kvadratın perimetrini tapın:", options: ["A) 9 sm", "B) 36 sm", "C) 18 sm", "D) 40 sm"], answer: "B) 36 sm", explain: "4 · 9 = 36 sm." },
-          { q: "20. Uzunluğu 12 sm, eni isə bundan 3 sm qısa olan düzbucaqlının sahəsini tapın:", options: ["A) 42 sm²", "B) 36 sm²", "C) 180 sm²", "D) 108 sm²"], answer: "D) 108 sm²", explain: "12 · 9 = 108 sm²." },
-          { q: "21. Qatar 65 km/saat sürətlə 5 saat yol getdi. Qatarın getdiyi yolu tapın:", options: ["A) 13 km", "B) 325 km", "C) 305 km", "D) 315 km"], answer: "B) 325 km", explain: "65 · 5 = 325 km." },
-          { q: "22. Mağazaya 6 yeşik alma gətirdilər. Hər yeşikdə 24 kq alma olarsa, cəmi neçə kiloqram alma gətirildi?", options: ["A) 144 kq", "B) 124 kq", "C) 30 kq", "D) 148 kq"], answer: "A) 144 kq", explain: "6 · 24 = 144 kq." },
-          { q: "23. İki ədədin cəmi 86-dır. Bu ədədlərdən biri digərindən 18 vahid böyük olarsa, böyük ədədi tapın:", options: ["A) 34", "B) 68", "C) 52", "D) 48"], answer: "C) 52", explain: "34 + 18 = 52." },
-          { q: "24. 12, 19, 14 və 19 ədədlərinin ədədi ortasını tapın:", options: ["A) 64", "B) 19", "C) 15", "D) 16"], answer: "D) 16", explain: "64 : 4 = 16." },
-          { q: "25. Anar fikrində bir ədəd tutdu. Bu ədədi 4-ə vurub üzərinə 12 əlavə etdikdə 72 alındı. Anarın tutduğu ədədi tapın:", options: ["A) 21", "B) 15", "C) 18", "D) 24"], answer: "B) 15", explain: "60 : 4 = 15." }
+          { q: "19. Sahəsi 81 sm² olan kvadratın perimetrini tapın:", options: ["A) 9 sm", "B) 36 sm", "C) 18 sm", "D) 40 sm"], answer: "B) 36 sm", explain: "36 sm." },
+          { q: "20. Uzunluğu 12 sm, eni isə bundan 3 sm qısa olan düzbucaqlının sahəsini tapın:", options: ["A) 42 sm²", "B) 36 sm²", "C) 180 sm²", "D) 108 sm²"], answer: "D) 108 sm²", explain: "108 sm²." },
+          { q: "21. Qatar 65 km/saat sürətlə 5 saat yol getdi. Qatarın getdiyi yolu tapın:", options: ["A) 13 km", "B) 325 km", "C) 305 km", "D) 315 km"], answer: "B) 325 km", explain: "325 km." },
+          { q: "22. Mağazaya 6 yeşik alma gətirdilər. Hər yeşikdə 24 kq alma olarsa, cəmi neçə kiloqram alma gətirildi?", options: ["A) 144 kq", "B) 124 kq", "C) 30 kq", "D) 148 kq"], answer: "A) 144 kq", explain: "144 kq." },
+          { q: "23. İki ədədin cəmi 86-dır. Bu ədədlərdən biri digərindən 18 vahid böyük olarsa, böyük ədədi tapın:", options: ["A) 34", "B) 68", "C) 52", "D) 48"], answer: "C) 52", explain: "52." },
+          { q: "24. 12, 19, 14 və 19 ədədlərinin ədədi ortasını tapın:", options: ["A) 64", "B) 19", "C) 15", "D) 16"], answer: "D) 16", explain: "16." },
+          { q: "25. Anar fikrində bir ədəd tutdu. Bu ədədi 4-ə vurub üzərinə 12 əlavə etdikdə 72 alındı. Anarın tutduğu ədədi tapın:", options: ["A) 21", "B) 15", "C) 18", "D) 24"], answer: "B) 15", explain: "15." }
         ]
       },
       {
@@ -1261,31 +1259,31 @@
         minutes: 45,
         baseCount: 25,
         questions: [
-          { q: "1. -4,8 + 6,3 - 8,5 ifadəsinin qiymətini hesablayın:", options: ["A) 7", "B) -10", "C) -7", "D) -6,4"], answer: "C) -7", explain: "1,5 - 8,5 = -7." },
-          { q: "2. (-3<span class=\"frac\"><span>3</span><span>4</span></span>) : 1,5 ifadəsinin qiymətini tapın:", options: ["A) 2,5", "B) -2,5", "C) -1,5", "D) -3,2"], answer: "B) -2,5", explain: "-3,75 : 1,5 = -2,5." },
-          { q: "3. <span class=\"frac\"><span>2x - 1</span><span>5</span></span> = <span class=\"frac\"><span>x + 3</span><span>3</span></span> tənasübündən x-i tapın:", options: ["A) 12", "B) 18", "C) 9", "D) 15"], answer: "B) 18", explain: "6x - 3 = 5x + 15 ⇒ x = 18." },
-          { q: "4. Qiyməti 175 manat olan gödəkçə 20% ucuzlaşdı. Gödəkçənin yeni qiyməti neçə manat oldu?", options: ["A) 155 manat", "B) 35 manat", "C) 145 manat", "D) 140 manat"], answer: "D) 140 manat", explain: "175 - 35 = 140 manat." },
-          { q: "5. <span class=\"frac\"><span>2⁷ · (2³)²</span><span>2⁹</span></span> ifadəsinin qiymətini hesablayın:", options: ["A) 16", "B) 8", "C) 32", "D) 4"], answer: "A) 16", explain: "2¹³⁻⁹ = 2⁴ = 16." },
-          { q: "6. -4a³b²c birhədlisinin əmsalı ilə dərəcəsinin cəmini tapın:", options: ["A) 1", "B) 9", "C) -1", "D) 2"], answer: "D) 2", explain: "-4 + 6 = 2." },
+          { q: "1. -4,8 + 6,3 - 8,5 ifadəsinin qiymətini hesablayın:", options: ["A) 7", "B) -10", "C) -7", "D) -6,4"], answer: "C) -7", explain: "-7." },
+          { q: "2. (-3<span class=\"frac\"><span>3</span><span>4</span></span>) : 1,5 ifadəsinin qiymətini tapın:", options: ["A) 2,5", "B) -2,5", "C) -1,5", "D) -3,2"], answer: "B) -2,5", explain: "-2,5." },
+          { q: "3. <span class=\"frac\"><span>2x - 1</span><span>5</span></span> = <span class=\"frac\"><span>x + 3</span><span>3</span></span> tənasübündən x-i tapın:", options: ["A) 12", "B) 18", "C) 9", "D) 15"], answer: "B) 18", explain: "18." },
+          { q: "4. Qiyməti 175 manat olan gödəkçə 20% ucuzlaşdı. Gödəkçənin yeni qiyməti neçə manat oldu?", options: ["A) 155 manat", "B) 35 manat", "C) 145 manat", "D) 140 manat"], answer: "D) 140 manat", explain: "140 manat." },
+          { q: "5. <span class=\"frac\"><span>2⁷ · (2³)²</span><span>2⁹</span></span> ifadəsinin qiymətini hesablayın:", options: ["A) 16", "B) 8", "C) 32", "D) 4"], answer: "A) 16", explain: "16." },
+          { q: "6. -4a³b²c birhədlisinin əmsalı ilə dərəcəsinin cəmini tapın:", options: ["A) 1", "B) 9", "C) -1", "D) 2"], answer: "D) 2", explain: "2." },
           { q: "7. (5a² - 3ab + 2b²) - (3a² + 2ab - 4b²) fərqini çoxhədli şəklində göstərin:", options: ["A) 2a² - 5ab + 6b²", "B) 2a² - ab - 2b²", "C) 8a² - 5ab + 6b²", "D) 2a² - ab + 6b²"], answer: "A) 2a² - 5ab + 6b²", explain: "2a² - 5ab + 6b²." },
           { q: "8. (x - 4)² - (x - 1)(x + 1) ifadəsini sadələşdirin:", options: ["A) -8x + 15", "B) 8x + 17", "C) -8x + 17", "D) -4x + 15"], answer: "C) -8x + 17", explain: "-8x + 17." },
           { q: "9. 9x² - 25y² çoxhədlisini vuruqlara ayırın:", options: ["A) (3x - 5y)²", "B) (9x - 25y)(9x + 25y)", "C) (3x - 5y)(3x + 5y)", "D) (3x - 5)(3x + 5)"], answer: "C) (3x - 5y)(3x + 5y)", explain: "(3x - 5y)(3x + 5y)." },
           { q: "10. 3(2x - 5) - 2(4x - 1) = -17 tənliyinin kökünü tapın:", options: ["A) 2", "B) -2", "C) 1", "D) -1"], answer: "C) 1", explain: "1." },
-          { q: "11. <span class=\"sys-box\"><span class=\"sys-brace\">{</span><span class=\"sys-lines\"><span>x + y = 9</span><span>x - y = 3</span></span></span> tənliklər sistemindən x · y hasilini tapın:", options: ["A) 18", "B) 24", "C) 20", "D) 27"], answer: "A) 18", explain: "x = 6, y = 3 ⇒ 18." },
-          { q: "12. Düz mütənasib asılılıq olan y = kx funksiyasının qrafiki A(3; 15) nöqtəsindən keçir. k-nı tapın:", options: ["A) 45", "B) 5", "C) <span class=\"frac\"><span>1</span><span>5</span></span>", "D) -5"], answer: "B) 5", explain: "15 : 3 = 5." },
+          { q: "11. <span class=\"sys-box\"><span class=\"sys-brace\">{</span><span class=\"sys-lines\"><span>x + y = 9</span><span>x - y = 3</span></span></span> tənliklər sistemindən x · y hasilini tapın:", options: ["A) 18", "B) 24", "C) 20", "D) 27"], answer: "A) 18", explain: "18." },
+          { q: "12. Düz mütənasib asılılıq olan y = kx funksiyasının qrafiki A(3; 15) nöqtəsindən keçir. k-nı tapın:", options: ["A) 45", "B) 5", "C) <span class=\"frac\"><span>1</span><span>5</span></span>", "D) -5"], answer: "B) 5", explain: "5." },
           { q: "13. y = -3x + 6 funksiyasının qrafiki absis oxunu hansı nöqtədə kəsir?", options: ["A) (0; 6)", "B) (-2; 0)", "C) (2; 0)", "D) (0; -2)"], answer: "C) (2; 0)", explain: "(2; 0)." },
-          { q: "14. İki paralel düz xətti üçüncü düz xətlə kəsdikdə alınan daxili birtərəfli bucaqların nisbəti 2 : 7 kimidir. Böyük bucağı tapın:", options: ["A) 120°", "B) 140°", "C) 135°", "D) 40°"], answer: "B) 140°", explain: "9k = 180° ⇒ 7k = 140°." },
-          { q: "15. Üçbucağın iki bucağı 48° və 74°-dir. Üçüncü bucağı tapın:", options: ["A) 58°", "B) 68°", "C) 62°", "D) 52°"], answer: "A) 58°", explain: "180° - 122° = 58°." },
-          { q: "16. Bərabəryanlı üçbucağın təpə bucağı 80°-dir. Oturacağa bitişik bucaqlarından birini tapın:", options: ["A) 100°", "B) 80°", "C) 50°", "D) 40°"], answer: "C) 50°", explain: "(180° - 80°) : 2 = 50°." },
-          { q: "17. Bərabəryanlı üçbucağın iki tərəfi 4 sm və 9 sm olarsa, onun perimetrini tapın:", options: ["A) 17 sm", "B) 22 sm", "C) 13 sm", "D) 26 sm"], answer: "B) 22 sm", explain: "9 + 9 + 4 = 22 sm." },
+          { q: "14. İki paralel düz xətti üçüncü düz xətlə kəsdikdə alınan daxili birtərəfli bucaqların nisbəti 2 : 7 kimidir. Böyük bucağı tapın:", options: ["A) 120°", "B) 140°", "C) 135°", "D) 40°"], answer: "B) 140°", explain: "140°." },
+          { q: "15. Üçbucağın iki bucağı 48° və 74°-dir. Üçüncü bucağı tapın:", options: ["A) 58°", "B) 68°", "C) 62°", "D) 52°"], answer: "A) 58°", explain: "58°." },
+          { q: "16. Bərabəryanlı üçbucağın təpə bucağı 80°-dir. Oturacağa bitişik bucaqlarından birini tapın:", options: ["A) 100°", "B) 80°", "C) 50°", "D) 40°"], answer: "C) 50°", explain: "50°." },
+          { q: "17. Bərabəryanlı üçbucağın iki tərəfi 4 sm və 9 sm olarsa, onun perimetrini tapın:", options: ["A) 17 sm", "B) 22 sm", "C) 13 sm", "D) 26 sm"], answer: "B) 22 sm", explain: "22 sm." },
           { q: "18. Üçbucağın xarici bucaqları 2 : 3 : 4 nisbətindədir. Bu üçbucağın ən kiçik daxili bucağını tapın:", options: ["A) 40°", "B) 100°", "C) 80°", "D) 20°"], answer: "C) 80°", explain: "80°." },
-          { q: "19. Düzbucaqlı üçbucağın iti bucaqlarından biri 30°, hipotenuzu isə 16 sm-dir. 30°-lik bucaq qarşısındakı kateti tapın:", options: ["A) 8 sm", "B) 4 sm", "C) 12 sm", "D) 32 sm"], answer: "A) 8 sm", explain: "16 : 2 = 8 sm." },
+          { q: "19. Düzbucaqlı üçbucağın iti bucaqlarından biri 30°, hipotenuzu isə 16 sm-dir. 30°-lik bucaq qarşısındakı kateti tapın:", options: ["A) 8 sm", "B) 4 sm", "C) 12 sm", "D) 32 sm"], answer: "A) 8 sm", explain: "8 sm." },
           { q: "20. Katetləri 6 sm və 8 sm olan düzbucaqlı üçbucağın hipotenuzunu tapın:", options: ["A) 14 sm", "B) 12 sm", "C) 10 sm", "D) 2 sm"], answer: "C) 10 sm", explain: "10 sm." },
-          { q: "21. x-in hansı qiymətində 3(x + 2) - 5 ifadəsinin qiyməti 4(x - 1) + 3 ifadəsinin qiymətinə bərabər olar?", options: ["A) 3", "B) 2", "C) 1", "D) 4"], answer: "B) 2", explain: "x = 2." },
-          { q: "22. Üç ardıcıl cüt ədədin cəmi 78 olarsa, bu ədədlərdən ən böyüyünü tapın:", options: ["A) 28", "B) 24", "C) 26", "D) 30"], answer: "A) 28", explain: "24, 26, 28 ⇒ 28." },
-          { q: "23. 120 ədədinin 35%-i hansı ədədin 70%-inə bərabərdir?", options: ["A) 84", "B) 42", "C) 60", "D) 90"], answer: "C) 60", explain: "42 : 0,7 = 60." },
+          { q: "21. x-in hansı qiymətində 3(x + 2) - 5 ifadəsinin qiyməti 4(x - 1) + 3 ifadəsinin qiymətinə bərabər olar?", options: ["A) 3", "B) 2", "C) 1", "D) 4"], answer: "B) 2", explain: "2." },
+          { q: "22. Üç ardıcıl cüt ədədin cəmi 78 olarsa, bu ədədlərdən ən böyüyünü tapın:", options: ["A) 28", "B) 24", "C) 26", "D) 30"], answer: "A) 28", explain: "28." },
+          { q: "23. 120 ədədinin 35%-i hansı ədədin 70%-inə bərabərdir?", options: ["A) 84", "B) 42", "C) 60", "D) 90"], answer: "C) 60", explain: "60." },
           { q: "24. x² - 8x + 16 ifadəsini vuruqlara ayırın:", options: ["A) (x - 4)(x + 4)", "B) (x - 4)²", "C) (x + 4)²", "D) (x - 8)(x + 2)"], answer: "B) (x - 4)²", explain: "(x - 4)²." },
-          { q: "25. ABC üçbucağında AB = BC və ∠B = 70°-dir. A təpəsindəki xarici bucağı tapın:", options: ["A) 110°", "B) 55°", "C) 125°", "D) 140°"], answer: "C) 125°", explain: "180° - 55° = 125°." }
+          { q: "25. ABC üçbucağında AB = BC və ∠B = 70°-dir. A təpəsindəki xarici bucağı tapın:", options: ["A) 110°", "B) 55°", "C) 125°", "D) 140°"], answer: "C) 125°", explain: "125°." }
         ]
       },
       {
@@ -1296,8 +1294,8 @@
         minutes: 60,
         baseCount: 38,
         questions: [
-          { q: "1. 60 ədədi hansı ədədin 75%-ni təşkil edir?", options: ["A) 80", "B) 90", "C) 75", "D) 100", "E) 85"], answer: "A) 80", explain: "60 : 0,75 = 80." },
-          { q: "2. <span class=\"frac\"><span>12</span><span>x</span></span> = -<span class=\"frac\"><span>3</span><span>4</span></span> tənliyini həll edin.", options: ["A) -24", "B) -<span class=\"frac\"><span>1</span><span>16</span></span>", "C) -1", "D) -16", "E) -<span class=\"frac\"><span>1</span><span>24</span></span>"], answer: "D) -16", explain: "x = -16." },
+          { q: "1. 60 ədədi hansı ədədin 75%-ni təşkil edir?", options: ["A) 80", "B) 90", "C) 75", "D) 100", "E) 85"], answer: "A) 80", explain: "80." },
+          { q: "2. <span class=\"frac\"><span>12</span><span>x</span></span> = -<span class=\"frac\"><span>3</span><span>4</span></span> tənliyini həll edin.", options: ["A) -24", "B) -<span class=\"frac\"><span>1</span><span>16</span></span>", "C) -1", "D) -16", "E) -<span class=\"frac\"><span>1</span><span>24</span></span>"], answer: "D) -16", explain: "-16." },
           { q: "3. <span class=\"sys-box\"><span class=\"sys-brace\">{</span><span class=\"sys-lines\"><span>y = 2x</span><span>5x + y = 21</span></span></span> tənliklər sistemini həll edin.", options: ["A) (2; 4)", "B) (5; 1)", "C) (10; 11)", "D) (3; 6)", "E) (8; 12)"], answer: "D) (3; 6)", explain: "(3; 6)." },
           { q: "4. k-nın hansı ən böyük qiymətində 0,4(k) + 0,k(4) cəmi düzgün kəsrdir? (k - rəqəmdir)", options: ["A) 5", "B) 9", "C) 6", "D) 4", "E) 3"], answer: "D) 4", explain: "k = 4." },
           { q: "5. Düz xətdən 4 sm məsafədə yerləşən nöqtədən bu düz xəttə hər birinin uzunluğu 5 sm olan iki mail çəkilmişdir. Maillərin oturacaqları arasındakı məsafəni tapın.", options: ["A) 6 sm", "B) 3 sm", "C) 9 sm", "D) 10 sm", "E) 4 sm"], answer: "A) 6 sm", explain: "6 sm." },
@@ -1323,14 +1321,6 @@
           { q: "25. x² + y² + x - 5y = 29,5 tənliyi ilə verilmiş çevrənin daxilinə çəkilmiş kvadratın sahəsini tapın.", open: true, answer: "72", accepted: ["72"], explain: "72." }
         ]
       }
-    ];
-
-    const DEFAULT_LEADERBOARD = [
-      { name: "Ayan Məmmədova", testTitle: "9-CU SİNİF BURAXILIŞ — 05.04.2026", score: 96, maxScore: 100 },
-      { name: "Murad Hüseynov", testTitle: "8-Cİ SİNİF RİYAZİYYAT — ÜMUMİ SINAQ", score: 90, maxScore: 100 },
-      { name: "Zəhra Əliyeva", testTitle: "6-CI SİNİF RİYAZİYYAT — SINAQ", score: 86, maxScore: 100 },
-      { name: "Tunar Quliyev", testTitle: "YAŞ MƏSƏLƏLƏRİ MÖVZUSU — SINAQ", score: 82, maxScore: 100 },
-      { name: "Nəzrin Kərimova", testTitle: "4-CÜ SİNİF RİYAZİYYAT — QARIŞIQ SINAQ", score: 78, maxScore: 100 }
     ];
 
     const fallbackCounts = {};
@@ -1371,35 +1361,32 @@
       return `${COUNTER_PREFIX}_${testId.replace(/[^a-zA-Z0-9_-]/g, "_")}`;
     }
 
-    async function callGasCounter(action, key, fallbackValue) {
-      const safeFallback = Math.max(0, Number(fallbackValue || 0));
-      if (!GAS_WEB_APP_URL) return safeFallback;
-
+    async function callGasApi(paramsObj) {
+      if (!GAS_WEB_APP_URL) return null;
       try {
         const url = new URL(GAS_WEB_APP_URL);
-        url.searchParams.set("action", action);
-        url.searchParams.set("key", key);
-        url.searchParams.set("min", String(safeFallback));
-        url.searchParams.set("_t", String(Date.now()));
-
-        const res = await fetch(url.toString(), {
-          method: "GET",
-          cache: "no-store"
+        Object.entries(paramsObj || {}).forEach(([k, v]) => {
+          url.searchParams.set(k, String(v));
         });
-        if (!res.ok) throw new Error("Network response not ok");
+        url.searchParams.set("_t", String(Date.now()));
+        const res = await fetch(url.toString(), { method: "GET", cache: "no-store" });
+        if (!res.ok) return null;
+        return await res.json();
+      } catch (e) {
+        return null;
+      }
+    }
 
-        const data = await res.json();
-        const rawVal = Number(
-          data && (data.value !== undefined ? data.value : data.count)
-        );
-
+    async function callGasCounter(action, key, fallbackValue) {
+      const safeFallback = Math.max(0, Number(fallbackValue || 0));
+      const data = await callGasApi({ action, key, min: safeFallback });
+      if (data && data.ok) {
+        const rawVal = Number(data.value !== undefined ? data.value : data.count);
         if (Number.isFinite(rawVal) && rawVal >= 0) {
           return Math.max(safeFallback, Math.floor(rawVal));
         }
-        return safeFallback;
-      } catch (e) {
-        return safeFallback;
       }
+      return safeFallback;
     }
 
     async function trackSiteViewOnce() {
@@ -1457,11 +1444,11 @@
     function loadLeaderboard() {
       try {
         const raw = localStorage.getItem(LEADERBOARD_STORAGE);
-        if (!raw) return DEFAULT_LEADERBOARD.slice();
+        if (!raw) return [];
         const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) && parsed.length ? parsed : DEFAULT_LEADERBOARD.slice();
+        return Array.isArray(parsed) ? parsed : [];
       } catch (e) {
-        return DEFAULT_LEADERBOARD.slice();
+        return [];
       }
     }
 
@@ -1475,6 +1462,40 @@
     let lastQuizResult = null;
     let scoreSavedForCurrentAttempt = false;
 
+    function mergeLeaderboardEntries(incomingList) {
+      const combined = leaderboardData.concat(incomingList || []);
+      const seen = new Set();
+      const unique = [];
+      combined.forEach(item => {
+        if (!item || !item.name) return;
+        const sig = `${String(item.name).trim().toLowerCase()}|${String(item.testTitle || "").trim()}|${Number(item.score) || 0}`;
+        if (!seen.has(sig)) {
+          seen.add(sig);
+          unique.push({
+            name: String(item.name).trim(),
+            testTitle: String(item.testTitle || "Sınaq").trim(),
+            score: Number(item.score) || 0,
+            maxScore: Number(item.maxScore) || 100
+          });
+        }
+      });
+      unique.sort((a, b) => b.score - a.score);
+      leaderboardData = unique.slice(0, 30);
+      saveLeaderboard(leaderboardData);
+    }
+
+    async function syncLeaderboardFromCloud(showNotice) {
+      const data = await callGasApi({ action: "leaderboard_get" });
+      if (data && data.ok && Array.isArray(data.leaderboard)) {
+        mergeLeaderboardEntries(data.leaderboard);
+      }
+      renderLeaderboard();
+      if (showNotice) {
+        const sub = document.querySelector("#leaderboard-section .section-sub");
+        if (sub) sub.textContent = "Reytinq cədvəli yeniləndi.";
+      }
+    }
+
     function renderLeaderboard() {
       const tbody = document.getElementById("leaderboard-body");
       if (!tbody) return;
@@ -1482,7 +1503,18 @@
       const sorted = leaderboardData
         .slice()
         .sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0))
-        .slice(0, 10);
+        .slice(0, 15);
+
+      if (!sorted.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="4" style="text-align:center; color:#64748b; padding:18px;">
+              Hələ ki heç bir nəticə yoxdur. Sınağı bitirən ilk iştirakçı nəticəsini göndərə bilər.
+            </td>
+          </tr>
+        `;
+        return;
+      }
 
       tbody.innerHTML = sorted.map((item, index) => {
         const rank = index + 1;
@@ -1507,41 +1539,49 @@
         .replace(/"/g, "&quot;");
     }
 
-    function saveResultToLeaderboard() {
+    async function saveResultToLeaderboard() {
       if (!lastQuizResult) return;
+      const statusEl = document.getElementById("save-lb-status");
       if (scoreSavedForCurrentAttempt) {
-        document.getElementById("save-lb-status").textContent = "Nəticəniz artıq reytinqə əlavə olunub!";
+        if (statusEl) statusEl.textContent = "Nəticəniz artıq göndərilib.";
         return;
       }
 
       const inputEl = document.getElementById("student-name-input");
       const rawName = (inputEl ? inputEl.value : "").trim();
-      const studentName = rawName || "İştirakçı";
+      if (!rawName) {
+        if (statusEl) statusEl.textContent = "Ad və soyadınızı yazın.";
+        if (inputEl) inputEl.focus();
+        return;
+      }
 
-      leaderboardData.push({
-        name: studentName,
+      const entry = {
+        name: rawName,
         testTitle: lastQuizResult.testTitle,
         score: lastQuizResult.score,
-        maxScore: lastQuizResult.maxScore,
-        date: new Date().toISOString()
-      });
+        maxScore: lastQuizResult.maxScore
+      };
 
-      saveLeaderboard(leaderboardData);
+      mergeLeaderboardEntries([entry]);
       renderLeaderboard();
       scoreSavedForCurrentAttempt = true;
 
-      const statusEl = document.getElementById("save-lb-status");
-      if (statusEl) {
-        statusEl.textContent = `✅ ${studentName} (${lastQuizResult.score} bal) reytinq cədvəlinə yazıldı!`;
-      }
       if (inputEl) inputEl.disabled = true;
       const btnEl = document.getElementById("btn-save-lb");
       if (btnEl) btnEl.disabled = true;
-    }
+      if (statusEl) statusEl.textContent = `✅ ${rawName} (${lastQuizResult.score} bal) reytinqə əlavə edildi.`;
 
-    function scrollToTests() {
-      const el = document.getElementById("test-list");
-      if (el) el.scrollIntoView({ behavior: "smooth" });
+      const cloudResp = await callGasApi({
+        action: "leaderboard_add",
+        name: entry.name,
+        testTitle: entry.testTitle,
+        score: entry.score,
+        maxScore: entry.maxScore
+      });
+      if (cloudResp && cloudResp.ok && Array.isArray(cloudResp.leaderboard)) {
+        mergeLeaderboardEntries(cloudResp.leaderboard);
+        renderLeaderboard();
+      }
     }
 
     let currentFilter = "all";
@@ -1575,11 +1615,8 @@
       const el = document.getElementById("q-timer");
       if (!el) return;
       el.textContent = "⏱ " + formatTime(remainingSeconds);
-      if (remainingSeconds <= 120) {
-        el.classList.add("warning");
-      } else {
-        el.classList.remove("warning");
-      }
+      if (remainingSeconds <= 120) el.classList.add("warning");
+      else el.classList.remove("warning");
     }
 
     function startQuizTimer(minutes) {
@@ -1652,6 +1689,7 @@
       document.getElementById("result-view").style.display = "none";
       renderTests();
       renderLeaderboard();
+      syncLeaderboardFromCloud(false);
 
       if (scrollToLb) {
         const lb = document.getElementById("leaderboard-section");
@@ -1906,6 +1944,7 @@
     renderLeaderboard();
     trackSiteViewOnce();
     syncAllVisitCounts();
+    syncLeaderboardFromCloud(false);
   </script>
 </body>
 </html>
