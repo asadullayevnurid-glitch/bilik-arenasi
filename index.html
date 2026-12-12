@@ -3597,8 +3597,8 @@
           } else if (opt === chosen) {
             cls += " picked";
           }
-          return `<button type="button" class="${cls}" ${isConf ? "disabled" : ""} onclick="selectOption('${opt.replace(/'/g, "\\'")}')">${opt}</button>`;
-        }).join("");
+          return `<button type="button" class="${cls}" ${isConf ? "disabled" : ""} onclick='selectOption(${JSON.stringify(opt)})'>${opt}</button>`;
+
       }
 
       const confirmBtn = document.getElementById("btn-confirm");
