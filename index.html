@@ -3589,7 +3589,7 @@
       } else {
         optsEl.style.display = "flex";
         openWrap.style.display = "none";
-        optsEl.innerHTML = q.options.map(opt => {
+                optsEl.innerHTML = q.options.map((opt, idx) => {
           let cls = "opt-btn";
           if (isConf) {
             if (opt === q.answer) cls += " correct";
@@ -3597,7 +3597,8 @@
           } else if (opt === chosen) {
             cls += " picked";
           }
-          return `<button type="button" class="${cls}" ${isConf ? "disabled" : ""} onclick='selectOption(${JSON.stringify(opt)})'>${opt}</button>`;
+          return `<button type="button" class="${cls}" ${isConf ? "disabled" : ""} data-idx="${idx}" onclick="selectOption(currentQuestions[currentIndex].options[Number(this.dataset.idx)])">${opt}</button>`;
+        }).join("");
 }
  const confirmBtn = document.getElementById("btn-confirm");
       confirmBtn.style.display = isConf ? "none" : "inline-block";
