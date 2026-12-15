@@ -753,7 +753,7 @@
           return {
             ...q,
             open: true,
-            points: pts,
+            points: Number(q.points) || pts,
             answer: String(q.answer).trim(),
             accepted: Array.isArray(q.accepted) ? q.accepted.map(a => String(a).trim()) : [String(q.answer).trim()]
           };
@@ -774,7 +774,7 @@
 
         return {
           ...q,
-          points: pts,
+          points: Number(q.points) || pts,
           options: relabeled.map(o => o.label),
           answer: correctOption.label
         };
