@@ -646,7 +646,61 @@
       </div>
 
       <div class="test-list" id="test-list"></div>
-    </div>
+    </div> <div style="margin-top:24px; background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:16px;">
+  <h3 style="margin:0 0 8px; font-size:1rem;">İştirakçı Məlumatı (Ad və Soyad)</h3>
+  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+    <input type="text" id="participant-name-input" placeholder="Adınızı və soyadınızı yazın" style="flex:1; min-width:200px; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.95rem;">
+    <button type="button" class="btn-purple" onclick="saveParticipantName()">Yadda saxla</button>
+  </div>
+  <div id="participant-name-status" style="margin-top:6px; font-size:0.85rem; color:#475569;"></div>
+</div>
+
+<div style="margin-top:20px; background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:16px;">
+  <h3 style="margin:0 0 10px; font-size:1rem;">Ümumi Reytinq Cədvəli</h3>
+  <div id="leaderboard-box"></div>
+</div>
+
+<script>
+function saveParticipantName() {
+  const inp = document.getElementById("participant-name-input");
+  const st = document.getElementById("participant-name-status");
+  if (!inp) return;
+  const val = inp.value.trim();
+  if (!val) {
+    alert("Zəhmət olmasa ad və soyadınızı yazın!");
+    return;
+  }
+  localStorage.setItem("bilik_arenasi_user_name", val);
+  if (st) st.textContent = "Aktiv iştirakçı: " + val;
+}
+
+function renderLeaderboard() {
+  const box = document.getElementById("leaderboard-box");
+  if (!box) return;
+  const rows = JSON.parse(localStorage.getItem("bilik_arenasi_leaderboard_v1") || "[]");
+  if (!rows.length) {
+    box.innerHTML = "<div style='color:#64748b; font-size:0.9rem;'>Hələ nəticə qeyd olunmayıb.</div>";
+    return;
+  }
+  let html = "<div style='overflow-x:auto;'><table style='width:100%; border-collapse:collapse; font-size:0.88rem;'>";
+  html += "<tr style='background:#f8fafc; text-align:left; border-bottom:1px solid #e2e8f0;'><th style='padding:8px;'>#</th><th style='padding:8px;'>Ad Soyad</th><th style='padding:8px;'>Sınaq</th><th style='padding:8px;'>Bal</th><th style='padding:8px;'>Tarix</th></tr>";
+  rows.slice(0, 20).forEach((r, idx) => {
+    html += `<tr style='border-bottom:1px solid #f1f5f9;'><td style='padding:8px;'>${idx + 1}</td><td style='padding:8px; font-weight:600;'>${r.name || "İştirakçı"}</td><td style='padding:8px;'>${r.test || ""}</td><td style='padding:8px; font-weight:700;'>${r.score} / ${r.maxScore}</td><td style='padding:8px; color:#64748b;'>${r.date || ""}</td></tr>`;
+  });
+  html += "</table></div>";
+  box.innerHTML = html;
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  const savedName = localStorage.getItem("bilik_arenasi_user_name") || "";
+  const inp = document.getElementById("participant-name-input");
+  const st = document.getElementById("participant-name-status");
+  if (inp && savedName) inp.value = savedName;
+  if (st && savedName) st.textContent = "Aktiv iştirakçı: " + savedName;
+  renderLeaderboard();
+});
+</script>
+
 
     <div id="quiz-view" class="quiz-card" style="display:none;">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding-bottom:12px; border-bottom:1px solid #e2e8f0;">
@@ -4125,8 +4179,26 @@
           wrongCount++;
         }
       });
+const participantName = (localStorage.getItem("bilik_arenasi_user_name") || "İştirakçı").trim();
+const examTitle = (currentTest && currentTest.title ? currentTest.title : "Sınaq").trim();
+const boardKey = "bilik_arenasi_leaderboard_v1";
+const oldBoard = JSON.parse(localStorage.getItem(boardKey) || "[]");
+oldBoard.push({
+  name: participantName,
+  test: examTitle,
+  score: earnedPoints,
+  maxScore: maxPoints,
+  correct: correctCount,
+  wrong: wrongCount,
+  date: new Date().toLocaleString("az-AZ")
+});
+oldBoard.sort((a, b) => b.score - a.score);
+localStorage.setItem(boardKey, JSON.stringify(oldBoard.slice(0, 100)));
+if (typeof renderLeaderboard === "function") renderLeaderboard();
 
       document.getElementById("quiz-view").style.display = "none";
+
+      
       document.getElementById("result-view").style.display = "block";
       document.getElementById("result-summary").textContent = `${currentTest.title} — Nəticəniz:`;
       document.getElementById("result-stats").innerHTML = `
