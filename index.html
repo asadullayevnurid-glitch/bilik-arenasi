@@ -4162,5 +4162,18 @@
     initSiteViews();
     renderHome();
   </script>
+  <script>
+const BILIK_SHEET_URL = "https://script.google.com/macros/s/AKfycbybpm80va2IeR4fH5aZmxK5jV_OaEf_9UgumtIsP9US7f9CwrXTgLJSMewvaZ7FPWQR/exec";
+function sendResultToSheet(entry) {
+  if (!BILIK_SHEET_URL || BILIK_SHEET_URL.includes("BURA_WEB_APP_URL")) return;  
+  fetch(BILIK_SHEET_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(entry)
+  }).catch(() => {});
+}
+</script>
+
 </body>
   </html>
