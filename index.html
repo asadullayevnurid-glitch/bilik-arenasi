@@ -4158,6 +4158,17 @@
         `;
       }).join("");
     }
+  if (typeof sendResultToSheet === "function") {
+    sendResultToSheet({
+      name: "İştirakçı",
+      test: document.title || "Sınaq",
+      score: typeof earnedPoints !== "undefined" ? earnedPoints : 0,
+      maxScore: typeof maxPoints !== "undefined" ? maxPoints : 0,
+      correct: typeof correctCount !== "undefined" ? correctCount : 0,
+      wrong: typeof wrongCount !== "undefined" ? wrongCount : 0,
+      date: new Date().toLocaleString("az-AZ")
+    });
+  }
 
     initSiteViews();
     renderHome();
