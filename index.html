@@ -4188,6 +4188,31 @@ function sendResultToSheet(entry) {
     body: JSON.stringify(entry)
   }).catch(() => {});
 }
+    async function verifyAndStartExam(studentName, code) {
+  const cleanName = String(studentName || "").trim();
+  const cleanCode = String(code || "").trim().toUpperCase();
+
+  if (!cleanName || !cleanCode) {
+    return { ok: false, msg: "Ad, soyad və tək-istifadəlik kodu daxil edin." };
+  }
+
+  try {
+    const url = `${BILIK_SHEET_URL}?code=${encodeURIComponent(cleanCode)}`;
+    const res = await fetch(url, { method: "GET" });
+    const data = await res.json();
+
+    if (!data.ok) {
+      return { ok: false, msg: data.msg || "Kod yanlışdır və ya artıq istifadə olunub." };
+    }
+
+    sessionStorage.setItem("bilik_access_code", cleanCode);
+    sessionStorage.setItem("bilik_student_name", cleanName);
+    return { ok: true, sinif: data.sinif || "" };
+  } catch (err) {
+    return { ok: false, msg: "Bağlantı xətası baş verdi. Yenidən yoxlayın." };
+  }
+}
+
 </script>
 
 </body>
