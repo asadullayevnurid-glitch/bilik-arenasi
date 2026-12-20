@@ -4157,10 +4157,10 @@
           </div>
         `;
       }).join("");
-    }
-  if (typeof sendResultToSheet === "function") {
+        if (typeof sendResultToSheet === "function") {
     sendResultToSheet({
-      name: "İştirakçı",
+      code: (sessionStorage.getItem("bilik_access_code") || "").trim().toUpperCase(),
+      name: (sessionStorage.getItem("bilik_student_name") || "İştirakçı").trim(),
       test: document.title || "Sınaq",
       score: typeof earnedPoints !== "undefined" ? earnedPoints : 0,
       maxScore: typeof maxPoints !== "undefined" ? maxPoints : 0,
@@ -4170,11 +4170,15 @@
     });
   }
 
+    }
+  
+
     initSiteViews();
     renderHome();
   </script>
   <script>
-const BILIK_SHEET_URL = "https://script.google.com/macros/s/AKfycbybpm80va2IeR4fH5aZmxK5jV_OaEf_9UgumtIsP9US7f9CwrXTgLJSMewvaZ7FPWQR/exec";
+const BILIK_SHEET_URL = "https://script.google.com/macros/s/AKfycbwv9NUV5k7EkiZYDf1d3YPPX6dn5Yyuopv2rOi-BpzWqmyS6NbPmBaSoRHcU2NlSZhx/exec";
+
 function sendResultToSheet(entry) {
   if (!BILIK_SHEET_URL || BILIK_SHEET_URL.includes("BURA_WEB_APP_URL")) return;  
   fetch(BILIK_SHEET_URL, {
